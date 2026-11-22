@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.22)
-project(dm_arm_config)
+project(dm_armx_config)
 
 find_package(ament_cmake REQUIRED)
 

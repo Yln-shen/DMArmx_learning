@@ -1,0 +1,5 @@
+rm_detector:
+  ros__parameters:
+    # ---- 图像处理参数 ----
+    binary_val: 120
+    

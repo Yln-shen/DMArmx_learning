@@ -1,0 +1,16 @@
+# 夹爪抓取：位置目标 + 夹紧力上限，走 gripper_controller(JTC) + gripper_force_controller(effort)
+# 与 MTC 的臂轨迹完全解耦：MTC 只负责把臂送到位，夹爪用它自己的 action。
+
+# goal
+float32 force_n        # 夹紧力上限（N），抓取用 10.0；<=0 表示沿用硬件默认力
+float32 target_pos     # finger_left 目标位置（m）：0.0=闭合，0.05=全开
+float32 timeout_s      # 超时（s），默认 8.0
+---
+# result
+bool success
+float32 final_pos      # 结束时的实际位置（被物体挡住时会停在半路）
+string message
+---
+# feedback
+float32 current_pos
+float32 stall_time     # 已连续静止的时间（s），用于判断"夹到东西停住"

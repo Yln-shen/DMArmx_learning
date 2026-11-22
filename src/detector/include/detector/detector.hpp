@@ -31,7 +31,7 @@ public:
     cv::Mat img_binary;
     cv::Mat img_cube;
 
-    int binary_val = 100;
+    int binary_val;
 
     Params params;  // 每个 CubeDetector 对象按值持有一份完整的检测参数配置
 

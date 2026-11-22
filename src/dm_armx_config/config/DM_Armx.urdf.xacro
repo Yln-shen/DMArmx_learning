@@ -11,7 +11,7 @@
 
     <!-- 串口：默认 ttyACM0；设备重新枚举成 ACM1 时用 launch 参数覆盖，
          或直接用稳定路径 /dev/serial/by-id/usb-HDSC_CDC_Device_00000000050C-if00 -->
-    <xacro:arg name="serial_port" default="/dev/ttyACM0" />
+    <xacro:arg name="serial_port" default="/dev/dm_can" />
 
     <!-- Import DM_Armx urdf file -->
     <xacro:include filename="$(find dm_armx_description)/urdf/arm.urdf" />

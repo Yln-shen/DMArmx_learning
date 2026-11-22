@@ -79,8 +79,8 @@ ERR_TEXT = {
 # 配置里 offset/dir 的默认查找顺序：源码目录优先，其次上次构建留下的 install
 K_CONFIG_CANDIDATES = (
     "src/dm_armx_config/config/DM_Armx.ros2_control.xacro",
-    "src/dm_arm_config/config/DM_Armx.ros2_control.xacro",
-    "install/dm_arm_config/share/dm_arm_config/config/DM_Armx.ros2_control.xacro",
+    "src/dm_armx_config/config/DM_Armx.ros2_control.xacro",
+    "install/dm_armx_config/share/dm_armx_config/config/DM_Armx.ros2_control.xacro",
     "install/dm_armx_config/share/dm_armx_config/config/DM_Armx.ros2_control.xacro",
 )
 

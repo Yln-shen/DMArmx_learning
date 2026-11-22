@@ -1,0 +1,41 @@
+# MTC 抓取的全部可调参数。改这里不用重编，重启节点即可生效。
+# 由 pick_place_demo.launch.py 同时喂给 mtc_tutorial 和 gripper_grasp_server。
+
+mtc_node:
+  ros__parameters:
+    # ---- 抓取目标（base_link 坐标系，米）----
+    cube_xyz: [-0.044, -0.318, 0.015]   # 方块中心：桌面 = base_link 平面(z=0)，3cm 方块 ⇒ 0.015
+    cube_size: 0.03
+
+    # ---- 各位姿偏移（米）----
+    approach_height: 0.05   # 预抓取点比方块高多少。⚠️ 该点顶抓可达高度上限约 z≈0.17，别超 0.06
+    lift_height: 0.04       # 抓起后抬高。⚠️ 同上，0.10 会越界
+    place_height: 0.05      # 放置点上方多高开始下降
+
+    # ---- 末端几何 ----
+    tcp_offset: 0.16539     # link6 → 两指中心（沿 link6 +Z）：end_joint 0.15539 + 指尖 0.010
+    grasp_yaw: 1.5707963    # 绕世界 Z 的开口朝向；工具朝下是 Ry(180)，yaw=90° 实测可解
+
+    # ---- 夹爪 ----
+    gripper_open: 0.05      # finger_left 张开位置（m，单指行程 0~0.05）
+    gripper_close: 0.0      # 闭合目标；夹到方块时会停在 ~0.015
+    grasp_force: 10.0       # 到位/夹稳后保持的夹紧力（N）
+
+    # ---- 规划/执行 ----
+    vel_scale: 0.1          # × joint_limits.yaml 的 0.5 rad/s
+    acc_scale: 0.1
+    stage_timeout: 10.0     # 单段规划超时（s）
+    gripper_timeout: 6.0    # 夹爪动作超时（s）
+    max_solutions: 5
+    # 运行时开关不放这里（会和 launch 参数打架），用 launch arg：
+    #   execute:=true  真机执行
+    #   dry_run:=true  只打印分段不执行
+
+gripper_grasp_server:
+  ros__parameters:
+    joint: finger_left
+    move_force_n: 45.0      # 运动时的力上限：闭合端静摩擦约 15 N，10 N 根本拉不动
+    reach_tol: 0.002        # 视为"到位"的位置误差（m）
+    stall_vel: 0.002        # （保留）瞬时速度阈值
+    stall_time: 0.3         # 连续静止多久算"夹稳"
+    grace_time: 0.5         # 开始判静止前的宽限

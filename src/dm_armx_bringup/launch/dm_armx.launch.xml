@@ -1,11 +1,11 @@
 <launch>
-  <arg name="serial_port" default="/dev/ttyACM0"
+  <arg name="serial_port" default="/dev/dm_can"
        description="U2CAN 串口；设备变成 ACM1 时覆盖"/>
   <let name="urdf_path"
-       value="$(find-pkg-share dm_arm_config)/config/DM_Armx.urdf.xacro" />
+       value="$(find-pkg-share dm_armx_config)/config/DM_Armx.urdf.xacro" />
 
   <let name="rviz_config_path"
-       value="$(find-pkg-share dm_arm_config)/config/moveit.rviz" />
+       value="$(find-pkg-share dm_armx_config)/config/moveit.rviz" />
 
   <node pkg="robot_state_publisher" exec="robot_state_publisher" output="screen">
     <param name="robot_description"
@@ -13,6 +13,9 @@
            type="str"/>
   </node>
 
+  <!-- ⚠️ ros2_control 6 是订阅 /robot_description 话题拿模型的（传 param 也照订），
+       所以开跑前必须保证只有一个 robot_state_publisher 在跑，否则会拿到别的机器人的模型：
+       ps -ef | grep [r]obot_state_publisher -->
   <node pkg="controller_manager" exec="ros2_control_node">
     <param from="$(find-pkg-share dm_armx_bringup)/config/ros2_controllers.yaml" />
   </node>
@@ -22,8 +25,8 @@
   <node pkg="controller_manager" exec="spawner" args="gripper_controller --param-file $(find-pkg-share dm_armx_bringup)/config/ros2_controllers.yaml" />
   <node pkg="controller_manager" exec="spawner" args="gripper_force_controller --param-file $(find-pkg-share dm_armx_bringup)/config/ros2_controllers.yaml" />
 
-  <include file="$(find-pkg-share dm_arm_config)/launch/static_virtual_joint_tfs.launch.py" />
-  <include file="$(find-pkg-share dm_arm_config)/launch/move_group.launch.py" />
+  <include file="$(find-pkg-share dm_armx_config)/launch/static_virtual_joint_tfs.launch.py" />
+  <include file="$(find-pkg-share dm_armx_config)/launch/move_group.launch.py" />
 
   <node pkg="rviz2" exec="rviz2" output="screen"
         args="-d $(var rviz_config_path)" />

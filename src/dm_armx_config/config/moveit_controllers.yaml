@@ -1,3 +1,8 @@
+# 执行起点与当前状态的允许偏差（rad）。默认 0.01 rad 太紧：臂静止时关节有
+# 几 mrad 漂移，MTC 规划完再执行会被判 "start point deviates ... more than 0.01" 直接 ABORT。
+trajectory_execution:
+  allowed_start_tolerance: 0.1
+
 # MoveIt uses this configuration for controller management
 
 moveit_controller_manager: moveit_simple_controller_manager/MoveItSimpleControllerManager

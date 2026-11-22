@@ -11,10 +11,17 @@
 
   <depend>rclcpp</depend>
   <depend>moveit_ros_planning_interface</depend>
+  <depend>moveit_task_constructor_core</depend>
   <depend>example_interfaces</depend>
   <depend>geometry_msgs</depend>
   <depend>moveit_msgs</depend>
   <depend>tf2</depend>
+  <depend>tf2_eigen</depend>
+  <depend>rclcpp_action</depend>
+  <depend>control_msgs</depend>
+  <depend>sensor_msgs</depend>
+  <depend>std_msgs</depend>
+  <depend>trajectory_msgs</depend>
   <depend>dm_armx_interfaces</depend>
 
   <test_depend>ament_lint_auto</test_depend>
