@@ -1,5 +1,10 @@
-rm_detector:
+detector:
   ros__parameters:
-    # ---- 图像处理参数 ----
-    binary_val: 120
-    
+    # ---- 图像处理参数（HSV 色窗）----
+    # 绿色方块实测：H≈90, S≈82, V≈228；白桌面 S≈4，所以 S≥50 足以分开
+    hue_min: 75
+    hue_max: 105
+    sat_min: 50
+    val_min: 100
+    # 日志/FPS 打印周期（ms）
+    print_period_ms: 1000

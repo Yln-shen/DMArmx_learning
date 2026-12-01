@@ -1,0 +1,9 @@
+# 视觉抓取的一次运行请求
+# target: base_link 下的方块中心；orientation 只承载绕 Z 的 yaw
+#         （工具朝下的抓取姿态 Rz(yaw)*Ry(pi) 由 MTC 自己组）
+# cube_size: 方块边长（m），用于规划场景里的方块
+geometry_msgs/PoseStamped target
+float32 cube_size
+---
+bool success
+string message

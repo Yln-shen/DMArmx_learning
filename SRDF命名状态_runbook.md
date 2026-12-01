@@ -59,7 +59,7 @@ pixi run python src/test/snapshot_srdf_state.py --name transport
 
 ```bash
 pixi run python src/test/check_srdf_states.py       # 退出码 0 才能往下走
-pixi run colcon build --packages-select dm_arm_config
+pixi run colcon build --packages-select dm_armx_config
 ```
 
 `check_srdf_states.py` 查：关节名是否存在、是否属于该 group、**有没有漏写关节**
@@ -86,7 +86,7 @@ pixi run colcon build --packages-select dm_arm_config
 
 | 现象 | 原因 | 处理 |
 |---|---|---|
-| 改完 SRDF 不生效 | install 是复制安装；旧 move_group 残留 | `colcon build --packages-select dm_arm_config`；`pgrep -af move_group` 清残留 |
+| 改完 SRDF 不生效 | install 是复制安装；旧 move_group 残留 | `colcon build --packages-select dm_armx_config`；`pgrep -af move_group` 清残留 |
 | SRDF 解析失败 | XML 注释里出现连续两个减号 | 注释里禁止写 `--` |
 | 状态里写了 `finger_right` | 它是 mimic（`multiplier=-1`） | 只写 `finger_left` |
 | 状态漏了某个关节 | MoveIt 静默按 0 处理，不报错 | 用快照脚本生成，或跑校验脚本 |

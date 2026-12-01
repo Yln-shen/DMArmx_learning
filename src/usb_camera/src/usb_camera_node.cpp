@@ -103,7 +103,9 @@ public:
 
         // 发布图像 & camera_info
         // 与 usb_cam 保持一致使用 reliable，否则现有可靠 QoS 订阅端（手眼/ArUco 脚本）收不到图像
-        auto qos = rclcpp::QoS(rclcpp::KeepLast(10));
+        // 图像流用 SensorDataQoS（best effort）：921 KB/帧、~28 Hz 下用 RELIABLE
+        // 会让 BEST_EFFORT 订阅端只拿到 ~0.2 Hz（2026-11-26 实测），detector 直接哑火
+        auto qos = rclcpp::SensorDataQoS();
         image_pub_ = this->create_publisher<sensor_msgs::msg::Image>("image_raw", qos);
         cinfo_pub_ = this->create_publisher<sensor_msgs::msg::CameraInfo>("camera_info", qos);
 

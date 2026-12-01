@@ -1,0 +1,220 @@
+[INFO] [launch]: All log files can be found below /home/ylnn/DMArmx_learning/.run/log/2026-11-22-16-14-06-845584-ylnn-ThinkBook-16-G8-IPH-244397
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [mtc_tutorial-1]: process started with pid [244415]
+[INFO] [gripper_grasp_server-2]: process started with pid [244417]
+[gripper_grasp_server-2] [INFO] [1795335247.392943997] [gripper_grasp_server]: gripper_grasp_server 就绪：joint=finger_left stall=0.300s
+[mtc_tutorial-1] [INFO] [1795335247.767363552] [mtc_tutorial]: 参数: cube=(-0.044,-0.318,0.015) size=0.030 approach=0.050 lift=0.040 place=0.050 tcp=0.16539 yaw=1.571 force=10.0 vel=0.10 open=0.050 close=0.000
+[mtc_tutorial-1] [INFO] [1795335248.541135736] [planning_scene_interface_109620074364384.moveit.moveit.ros.rdf_loader]: Loaded robot model in 0.0270927 seconds
+[mtc_tutorial-1] [INFO] [1795335248.541254667] [planning_scene_interface_109620074364384.moveit.moveit.core.robot_model]: Loading robot model 'DM_Armx'...
+[mtc_tutorial-1] [WARN] [1795335249.591054298] [kdl_parser]: The root link base_link has an inertia specified in the URDF, but KDL does not support a root link with an inertia.  As a workaround, you can add an extra dummy link to your URDF.
+[mtc_tutorial-1] [INFO] [1795335249.591190127] [planning_scene_interface_109620074364384.moveit.moveit.kinematics.kdl_kinematics_plugin]: Joint weights for group 'arm': 1 1 1 1 1 1
+[mtc_tutorial-1] [INFO] [1795335249.602884725] [mtc_tutorial]: place TCP: (-0.408, -0.119, 0.056) in base_link
+[mtc_tutorial-1] [INFO] [1795335249.608433460] [mtc_tutorial]: task stages: 18
+[mtc_tutorial-1] [INFO] [1795335249.711918107] [planning_scene_interface_109620074364384.moveit.moveit.ros.planning_pipeline]: Successfully loaded planner 'OMPL'
+[mtc_tutorial-1] [INFO] [1795335249.714547158] [mtc_node]: Try loading adapter 'default_planning_request_adapters/ResolveConstraintFrames'
+[mtc_tutorial-1] [INFO] [1795335249.723654748] [mtc_node]: Loaded adapter 'default_planning_request_adapters/ResolveConstraintFrames'
+[mtc_tutorial-1] [INFO] [1795335249.723702158] [mtc_node]: Try loading adapter 'default_planning_request_adapters/ValidateWorkspaceBounds'
+[mtc_tutorial-1] [INFO] [1795335249.723915003] [mtc_node]: Loaded adapter 'default_planning_request_adapters/ValidateWorkspaceBounds'
+[mtc_tutorial-1] [INFO] [1795335249.723928002] [mtc_node]: Try loading adapter 'default_planning_request_adapters/CheckStartStateBounds'
+[mtc_tutorial-1] [INFO] [1795335249.723967957] [mtc_node]: Loaded adapter 'default_planning_request_adapters/CheckStartStateBounds'
+[mtc_tutorial-1] [INFO] [1795335249.723977294] [mtc_node]: Try loading adapter 'default_planning_request_adapters/CheckStartStateCollision'
+[mtc_tutorial-1] [INFO] [1795335249.723996658] [mtc_node]: Loaded adapter 'default_planning_request_adapters/CheckStartStateCollision'
+[mtc_tutorial-1] [INFO] [1795335249.726444820] [mtc_node]: Try loading adapter 'default_planning_response_adapters/AddTimeOptimalParameterization'
+[mtc_tutorial-1] [INFO] [1795335249.739100468] [mtc_node]: Loaded adapter 'default_planning_response_adapters/AddTimeOptimalParameterization'
+[mtc_tutorial-1] [INFO] [1795335249.739131567] [mtc_node]: Try loading adapter 'default_planning_response_adapters/ValidateSolution'
+[mtc_tutorial-1] [INFO] [1795335249.745633049] [mtc_node]: Loaded adapter 'default_planning_response_adapters/ValidateSolution'
+[mtc_tutorial-1] [INFO] [1795335249.745668757] [mtc_node]: Try loading adapter 'default_planning_response_adapters/DisplayMotionPath'
+[mtc_tutorial-1] [INFO] [1795335249.746729815] [mtc_node]: Loaded adapter 'default_planning_response_adapters/DisplayMotionPath'
+[mtc_tutorial-1] [INFO] [1795335249.750241881] [planning_scene_interface_109620074364384.moveit.moveit.ros.planning_pipeline]: Successfully loaded planner 'OMPL'
+[mtc_tutorial-1] [INFO] [1795335249.752556684] [mtc_node]: Try loading adapter 'default_planning_request_adapters/ResolveConstraintFrames'
+[mtc_tutorial-1] [INFO] [1795335249.752825510] [mtc_node]: Loaded adapter 'default_planning_request_adapters/ResolveConstraintFrames'
+[mtc_tutorial-1] [INFO] [1795335249.752837763] [mtc_node]: Try loading adapter 'default_planning_request_adapters/ValidateWorkspaceBounds'
+[mtc_tutorial-1] [INFO] [1795335249.752888053] [mtc_node]: Loaded adapter 'default_planning_request_adapters/ValidateWorkspaceBounds'
+[mtc_tutorial-1] [INFO] [1795335249.752895426] [mtc_node]: Try loading adapter 'default_planning_request_adapters/CheckStartStateBounds'
+[mtc_tutorial-1] [INFO] [1795335249.752923782] [mtc_node]: Loaded adapter 'default_planning_request_adapters/CheckStartStateBounds'
+[mtc_tutorial-1] [INFO] [1795335249.752931119] [mtc_node]: Try loading adapter 'default_planning_request_adapters/CheckStartStateCollision'
+[mtc_tutorial-1] [INFO] [1795335249.752949985] [mtc_node]: Loaded adapter 'default_planning_request_adapters/CheckStartStateCollision'
+[mtc_tutorial-1] [INFO] [1795335249.755123847] [mtc_node]: Try loading adapter 'default_planning_response_adapters/AddTimeOptimalParameterization'
+[mtc_tutorial-1] [INFO] [1795335249.755372314] [mtc_node]: Loaded adapter 'default_planning_response_adapters/AddTimeOptimalParameterization'
+[mtc_tutorial-1] [INFO] [1795335249.755451428] [mtc_node]: Try loading adapter 'default_planning_response_adapters/ValidateSolution'
+[mtc_tutorial-1] [INFO] [1795335249.756268806] [mtc_node]: Loaded adapter 'default_planning_response_adapters/ValidateSolution'
+[mtc_tutorial-1] [INFO] [1795335249.756297909] [mtc_node]: Try loading adapter 'default_planning_response_adapters/DisplayMotionPath'
+[mtc_tutorial-1] [INFO] [1795335249.756935545] [mtc_node]: Loaded adapter 'default_planning_response_adapters/DisplayMotionPath'
+[mtc_tutorial-1] [INFO] [1795335249.760136268] [planning_scene_interface_109620074364384.moveit.moveit.ros.planning_pipeline]: Successfully loaded planner 'OMPL'
+[mtc_tutorial-1] [INFO] [1795335249.762315350] [mtc_node]: Try loading adapter 'default_planning_request_adapters/ResolveConstraintFrames'
+[mtc_tutorial-1] [INFO] [1795335249.762551939] [mtc_node]: Loaded adapter 'default_planning_request_adapters/ResolveConstraintFrames'
+[mtc_tutorial-1] [INFO] [1795335249.762562779] [mtc_node]: Try loading adapter 'default_planning_request_adapters/ValidateWorkspaceBounds'
+[mtc_tutorial-1] [INFO] [1795335249.762607441] [mtc_node]: Loaded adapter 'default_planning_request_adapters/ValidateWorkspaceBounds'
+[mtc_tutorial-1] [INFO] [1795335249.762614984] [mtc_node]: Try loading adapter 'default_planning_request_adapters/CheckStartStateBounds'
+[mtc_tutorial-1] [INFO] [1795335249.762642322] [mtc_node]: Loaded adapter 'default_planning_request_adapters/CheckStartStateBounds'
+[mtc_tutorial-1] [INFO] [1795335249.762649980] [mtc_node]: Try loading adapter 'default_planning_request_adapters/CheckStartStateCollision'
+[mtc_tutorial-1] [INFO] [1795335249.762667904] [mtc_node]: Loaded adapter 'default_planning_request_adapters/CheckStartStateCollision'
+[mtc_tutorial-1] [INFO] [1795335249.764884233] [mtc_node]: Try loading adapter 'default_planning_response_adapters/AddTimeOptimalParameterization'
+[mtc_tutorial-1] [INFO] [1795335249.765149539] [mtc_node]: Loaded adapter 'default_planning_response_adapters/AddTimeOptimalParameterization'
+[mtc_tutorial-1] [INFO] [1795335249.765161183] [mtc_node]: Try loading adapter 'default_planning_response_adapters/ValidateSolution'
+[mtc_tutorial-1] [INFO] [1795335249.765906001] [mtc_node]: Loaded adapter 'default_planning_response_adapters/ValidateSolution'
+[mtc_tutorial-1] [INFO] [1795335249.765935489] [mtc_node]: Try loading adapter 'default_planning_response_adapters/DisplayMotionPath'
+[mtc_tutorial-1] [INFO] [1795335249.766687631] [mtc_node]: Loaded adapter 'default_planning_response_adapters/DisplayMotionPath'
+[mtc_tutorial-1] [INFO] [1795335249.769813564] [planning_scene_interface_109620074364384.moveit.moveit.ros.planning_pipeline]: Successfully loaded planner 'OMPL'
+[mtc_tutorial-1] [INFO] [1795335249.771998715] [mtc_node]: Try loading adapter 'default_planning_request_adapters/ResolveConstraintFrames'
+[mtc_tutorial-1] [INFO] [1795335249.772220150] [mtc_node]: Loaded adapter 'default_planning_request_adapters/ResolveConstraintFrames'
+[mtc_tutorial-1] [INFO] [1795335249.772230514] [mtc_node]: Try loading adapter 'default_planning_request_adapters/ValidateWorkspaceBounds'
+[mtc_tutorial-1] [INFO] [1795335249.772269129] [mtc_node]: Loaded adapter 'default_planning_request_adapters/ValidateWorkspaceBounds'
+[mtc_tutorial-1] [INFO] [1795335249.772276388] [mtc_node]: Try loading adapter 'default_planning_request_adapters/CheckStartStateBounds'
+[mtc_tutorial-1] [INFO] [1795335249.772308277] [mtc_node]: Loaded adapter 'default_planning_request_adapters/CheckStartStateBounds'
+[mtc_tutorial-1] [INFO] [1795335249.772315623] [mtc_node]: Try loading adapter 'default_planning_request_adapters/CheckStartStateCollision'
+[mtc_tutorial-1] [INFO] [1795335249.772332585] [mtc_node]: Loaded adapter 'default_planning_request_adapters/CheckStartStateCollision'
+[mtc_tutorial-1] [INFO] [1795335249.774484063] [mtc_node]: Try loading adapter 'default_planning_response_adapters/AddTimeOptimalParameterization'
+[mtc_tutorial-1] [INFO] [1795335249.774742844] [mtc_node]: Loaded adapter 'default_planning_response_adapters/AddTimeOptimalParameterization'
+[mtc_tutorial-1] [INFO] [1795335249.774755513] [mtc_node]: Try loading adapter 'default_planning_response_adapters/ValidateSolution'
+[mtc_tutorial-1] [INFO] [1795335249.775489288] [mtc_node]: Loaded adapter 'default_planning_response_adapters/ValidateSolution'
+[mtc_tutorial-1] [INFO] [1795335249.775522772] [mtc_node]: Try loading adapter 'default_planning_response_adapters/DisplayMotionPath'
+[mtc_tutorial-1] [INFO] [1795335249.776116620] [mtc_node]: Loaded adapter 'default_planning_response_adapters/DisplayMotionPath'
+[mtc_tutorial-1] [INFO] [1795335249.779266889] [planning_scene_interface_109620074364384.moveit.moveit.ros.planning_pipeline]: Successfully loaded planner 'OMPL'
+[mtc_tutorial-1] [INFO] [1795335249.781497481] [mtc_node]: Try loading adapter 'default_planning_request_adapters/ResolveConstraintFrames'
+[mtc_tutorial-1] [INFO] [1795335249.781736093] [mtc_node]: Loaded adapter 'default_planning_request_adapters/ResolveConstraintFrames'
+[mtc_tutorial-1] [INFO] [1795335249.781747494] [mtc_node]: Try loading adapter 'default_planning_request_adapters/ValidateWorkspaceBounds'
+[mtc_tutorial-1] [INFO] [1795335249.781790644] [mtc_node]: Loaded adapter 'default_planning_request_adapters/ValidateWorkspaceBounds'
+[mtc_tutorial-1] [INFO] [1795335249.781797966] [mtc_node]: Try loading adapter 'default_planning_request_adapters/CheckStartStateBounds'
+[mtc_tutorial-1] [INFO] [1795335249.781824256] [mtc_node]: Loaded adapter 'default_planning_request_adapters/CheckStartStateBounds'
+[mtc_tutorial-1] [INFO] [1795335249.781831881] [mtc_node]: Try loading adapter 'default_planning_request_adapters/CheckStartStateCollision'
+[mtc_tutorial-1] [INFO] [1795335249.781849183] [mtc_node]: Loaded adapter 'default_planning_request_adapters/CheckStartStateCollision'
+[mtc_tutorial-1] [INFO] [1795335249.784078660] [mtc_node]: Try loading adapter 'default_planning_response_adapters/AddTimeOptimalParameterization'
+[mtc_tutorial-1] [INFO] [1795335249.784341337] [mtc_node]: Loaded adapter 'default_planning_response_adapters/AddTimeOptimalParameterization'
+[mtc_tutorial-1] [INFO] [1795335249.784352902] [mtc_node]: Try loading adapter 'default_planning_response_adapters/ValidateSolution'
+[mtc_tutorial-1] [INFO] [1795335249.785038557] [mtc_node]: Loaded adapter 'default_planning_response_adapters/ValidateSolution'
+[mtc_tutorial-1] [INFO] [1795335249.785066011] [mtc_node]: Try loading adapter 'default_planning_response_adapters/DisplayMotionPath'
+[mtc_tutorial-1] [INFO] [1795335249.785620883] [mtc_node]: Loaded adapter 'default_planning_response_adapters/DisplayMotionPath'
+[mtc_tutorial-1] [INFO] [1795335253.044570510] [mtc_node]: Calling PlanningRequestAdapter 'ResolveConstraintFrames'
+[mtc_tutorial-1] [INFO] [1795335253.044708811] [mtc_node]: Calling PlanningRequestAdapter 'ValidateWorkspaceBounds'
+[mtc_tutorial-1] [WARN] [1795335253.044719943] [planning_scene_interface_109620074364384.moveit.moveit.ros.validate_workspace_bounds]: It looks like the planning volume was not specified. Using default values.
+[mtc_tutorial-1] [INFO] [1795335253.044748633] [mtc_node]: Calling PlanningRequestAdapter 'CheckStartStateBounds'
+[mtc_tutorial-1] [INFO] [1795335253.044779247] [mtc_node]: Calling PlanningRequestAdapter 'CheckStartStateCollision'
+[mtc_tutorial-1] [INFO] [1795335253.045520310] [planning_scene_interface_109620074364384.moveit.moveit.planners.ompl.model_based_planning_context]: Planner configuration 'arm' will use planner 'geometric::RRTConnect'. Additional configuration parameters will be set when the planner is constructed.
+[mtc_tutorial-1] [INFO] [1795335253.045718055] [mtc_node]: Calling Planner 'OMPL'
+[mtc_tutorial-1] [INFO] [1795335253.074865908] [mtc_node]: Calling PlanningResponseAdapter 'AddTimeOptimalParameterization'
+[mtc_tutorial-1] [INFO] [1795335253.080499450] [mtc_node]: Calling PlanningResponseAdapter 'ValidateSolution'
+[mtc_tutorial-1] [INFO] [1795335253.082169402] [mtc_node]: Calling PlanningResponseAdapter 'DisplayMotionPath'
+[mtc_tutorial-1] [WARN] [1795335253.082333933] [planning_scene_interface_109620074364384.moveit.moveit.ros.planning_pipeline]: The planner plugin did not fill out the 'planner_id' field of the MotionPlanResponse. Setting it to the planner ID name of the MotionPlanRequest assuming that the planner plugin does warn you if it does not use the requested planner.
+[mtc_tutorial-1] [INFO] [1795335253.083116169] [mtc_node]: Calling PlanningRequestAdapter 'ResolveConstraintFrames'
+[mtc_tutorial-1] [INFO] [1795335253.083275297] [mtc_node]: Calling PlanningRequestAdapter 'ValidateWorkspaceBounds'
+[mtc_tutorial-1] [WARN] [1795335253.083284170] [planning_scene_interface_109620074364384.moveit.moveit.ros.validate_workspace_bounds]: It looks like the planning volume was not specified. Using default values.
+[mtc_tutorial-1] [INFO] [1795335253.083325653] [mtc_node]: Calling PlanningRequestAdapter 'CheckStartStateBounds'
+[mtc_tutorial-1] [INFO] [1795335253.083357312] [mtc_node]: Calling PlanningRequestAdapter 'CheckStartStateCollision'
+[mtc_tutorial-1] [INFO] [1795335253.083865340] [planning_scene_interface_109620074364384.moveit.moveit.planners.ompl.model_based_planning_context]: Planner configuration 'arm' will use planner 'geometric::RRTConnect'. Additional configuration parameters will be set when the planner is constructed.
+[mtc_tutorial-1] [INFO] [1795335253.083966898] [mtc_node]: Calling Planner 'OMPL'
+[mtc_tutorial-1] [INFO] [1795335253.108205223] [mtc_node]: Calling PlanningResponseAdapter 'AddTimeOptimalParameterization'
+[mtc_tutorial-1] [INFO] [1795335253.113259189] [mtc_node]: Calling PlanningResponseAdapter 'ValidateSolution'
+[mtc_tutorial-1] [INFO] [1795335253.114592726] [mtc_node]: Calling PlanningResponseAdapter 'DisplayMotionPath'
+[mtc_tutorial-1] [WARN] [1795335253.114742039] [planning_scene_interface_109620074364384.moveit.moveit.ros.planning_pipeline]: The planner plugin did not fill out the 'planner_id' field of the MotionPlanResponse. Setting it to the planner ID name of the MotionPlanRequest assuming that the planner plugin does warn you if it does not use the requested planner.
+[mtc_tutorial-1] [INFO] [1795335253.115494569] [mtc_node]: Calling PlanningRequestAdapter 'ResolveConstraintFrames'
+[mtc_tutorial-1] [INFO] [1795335253.115642875] [mtc_node]: Calling PlanningRequestAdapter 'ValidateWorkspaceBounds'
+[mtc_tutorial-1] [WARN] [1795335253.115654937] [planning_scene_interface_109620074364384.moveit.moveit.ros.validate_workspace_bounds]: It looks like the planning volume was not specified. Using default values.
+[mtc_tutorial-1] [INFO] [1795335253.115698677] [mtc_node]: Calling PlanningRequestAdapter 'CheckStartStateBounds'
+[mtc_tutorial-1] [INFO] [1795335253.115732186] [mtc_node]: Calling PlanningRequestAdapter 'CheckStartStateCollision'
+[mtc_tutorial-1] [INFO] [1795335253.116264662] [planning_scene_interface_109620074364384.moveit.moveit.planners.ompl.model_based_planning_context]: Planner configuration 'arm' will use planner 'geometric::RRTConnect'. Additional configuration parameters will be set when the planner is constructed.
+[mtc_tutorial-1] [INFO] [1795335253.116487549] [mtc_node]: Calling Planner 'OMPL'
+[mtc_tutorial-1] [INFO] [1795335253.139731263] [mtc_node]: Calling PlanningResponseAdapter 'AddTimeOptimalParameterization'
+[mtc_tutorial-1] [INFO] [1795335253.164546894] [mtc_node]: Calling PlanningResponseAdapter 'ValidateSolution'
+[mtc_tutorial-1] [INFO] [1795335253.168531537] [mtc_node]: Calling PlanningResponseAdapter 'DisplayMotionPath'
+[mtc_tutorial-1] [WARN] [1795335253.169018337] [planning_scene_interface_109620074364384.moveit.moveit.ros.planning_pipeline]: The planner plugin did not fill out the 'planner_id' field of the MotionPlanResponse. Setting it to the planner ID name of the MotionPlanRequest assuming that the planner plugin does warn you if it does not use the requested planner.
+[mtc_tutorial-1] [INFO] [1795335253.184018337] [mtc_node]: Calling PlanningRequestAdapter 'ResolveConstraintFrames'
+[mtc_tutorial-1] [INFO] [1795335253.184195150] [mtc_node]: Calling PlanningRequestAdapter 'ValidateWorkspaceBounds'
+[mtc_tutorial-1] [WARN] [1795335253.184207500] [planning_scene_interface_109620074364384.moveit.moveit.ros.validate_workspace_bounds]: It looks like the planning volume was not specified. Using default values.
+[mtc_tutorial-1] [INFO] [1795335253.184234618] [mtc_node]: Calling PlanningRequestAdapter 'CheckStartStateBounds'
+[mtc_tutorial-1] [INFO] [1795335253.184270772] [mtc_node]: Calling PlanningRequestAdapter 'CheckStartStateCollision'
+[mtc_tutorial-1] [INFO] [1795335253.184783646] [planning_scene_interface_109620074364384.moveit.moveit.planners.ompl.model_based_planning_context]: Planner configuration 'arm' will use planner 'geometric::RRTConnect'. Additional configuration parameters will be set when the planner is constructed.
+[mtc_tutorial-1] [INFO] [1795335253.184923161] [mtc_node]: Calling Planner 'OMPL'
+[mtc_tutorial-1] [INFO] [1795335253.226209045] [mtc_node]: Calling PlanningResponseAdapter 'AddTimeOptimalParameterization'
+[mtc_tutorial-1] [INFO] [1795335253.254933941] [mtc_node]: Calling PlanningResponseAdapter 'ValidateSolution'
+[mtc_tutorial-1] [INFO] [1795335253.259124406] [mtc_node]: Calling PlanningResponseAdapter 'DisplayMotionPath'
+[mtc_tutorial-1] [WARN] [1795335253.259598226] [planning_scene_interface_109620074364384.moveit.moveit.ros.planning_pipeline]: The planner plugin did not fill out the 'planner_id' field of the MotionPlanResponse. Setting it to the planner ID name of the MotionPlanRequest assuming that the planner plugin does warn you if it does not use the requested planner.
+[mtc_tutorial-1] [INFO] [1795335253.275452857] [mtc_node]: Calling PlanningRequestAdapter 'ResolveConstraintFrames'
+[mtc_tutorial-1] [INFO] [1795335253.275591461] [mtc_node]: Calling PlanningRequestAdapter 'ValidateWorkspaceBounds'
+[mtc_tutorial-1] [WARN] [1795335253.275603263] [planning_scene_interface_109620074364384.moveit.moveit.ros.validate_workspace_bounds]: It looks like the planning volume was not specified. Using default values.
+[mtc_tutorial-1] [INFO] [1795335253.275633536] [mtc_node]: Calling PlanningRequestAdapter 'CheckStartStateBounds'
+[mtc_tutorial-1] [INFO] [1795335253.275666718] [mtc_node]: Calling PlanningRequestAdapter 'CheckStartStateCollision'
+[mtc_tutorial-1] [INFO] [1795335253.276150196] [planning_scene_interface_109620074364384.moveit.moveit.planners.ompl.model_based_planning_context]: Planner configuration 'arm' will use planner 'geometric::RRTConnect'. Additional configuration parameters will be set when the planner is constructed.
+[mtc_tutorial-1] [INFO] [1795335253.276290861] [mtc_node]: Calling Planner 'OMPL'
+[mtc_tutorial-1] [INFO] [1795335253.301159725] [mtc_node]: Calling PlanningResponseAdapter 'AddTimeOptimalParameterization'
+[mtc_tutorial-1] [INFO] [1795335253.304482263] [mtc_node]: Calling PlanningResponseAdapter 'ValidateSolution'
+[mtc_tutorial-1] [INFO] [1795335253.305192387] [mtc_node]: Calling PlanningResponseAdapter 'DisplayMotionPath'
+[mtc_tutorial-1] [WARN] [1795335253.305326319] [planning_scene_interface_109620074364384.moveit.moveit.ros.planning_pipeline]: The planner plugin did not fill out the 'planner_id' field of the MotionPlanResponse. Setting it to the planner ID name of the MotionPlanRequest assuming that the planner plugin does warn you if it does not use the requested planner.
+[mtc_tutorial-1] [INFO] [1795335253.305976413] [mtc_node]: Calling PlanningRequestAdapter 'ResolveConstraintFrames'
+[mtc_tutorial-1] [INFO] [1795335253.306104197] [mtc_node]: Calling PlanningRequestAdapter 'ValidateWorkspaceBounds'
+[mtc_tutorial-1] [WARN] [1795335253.306115550] [planning_scene_interface_109620074364384.moveit.moveit.ros.validate_workspace_bounds]: It looks like the planning volume was not specified. Using default values.
+[mtc_tutorial-1] [INFO] [1795335253.306189546] [mtc_node]: Calling PlanningRequestAdapter 'CheckStartStateBounds'
+[mtc_tutorial-1] [INFO] [1795335253.306220910] [mtc_node]: Calling PlanningRequestAdapter 'CheckStartStateCollision'
+[mtc_tutorial-1] [INFO] [1795335253.306665422] [planning_scene_interface_109620074364384.moveit.moveit.planners.ompl.model_based_planning_context]: Planner configuration 'arm' will use planner 'geometric::RRTConnect'. Additional configuration parameters will be set when the planner is constructed.
+[mtc_tutorial-1] [INFO] [1795335253.306796392] [mtc_node]: Calling Planner 'OMPL'
+[mtc_tutorial-1] [INFO] [1795335253.332165461] [mtc_node]: Calling PlanningResponseAdapter 'AddTimeOptimalParameterization'
+[mtc_tutorial-1] [INFO] [1795335253.336954740] [mtc_node]: Calling PlanningResponseAdapter 'ValidateSolution'
+[mtc_tutorial-1] [INFO] [1795335253.338404028] [mtc_node]: Calling PlanningResponseAdapter 'DisplayMotionPath'
+[mtc_tutorial-1] [WARN] [1795335253.338560549] [planning_scene_interface_109620074364384.moveit.moveit.ros.planning_pipeline]: The planner plugin did not fill out the 'planner_id' field of the MotionPlanResponse. Setting it to the planner ID name of the MotionPlanRequest assuming that the planner plugin does warn you if it does not use the requested planner.
+[mtc_tutorial-1] [INFO] [1795335253.340407523] [mtc_tutorial]: Task planning succeeded, 1 solution(s)
+[mtc_tutorial-1] [WARN] [1795335253.340474243] [mtc_tutorial]: execute=true：开始按 stage 顺序执行（真机会动）
+[mtc_tutorial-1] [INFO] [1795335253.340486178] [mtc_tutorial]: 执行计划展开为 18 段
+[mtc_tutorial-1] [INFO] [1795335253.340496534] [mtc_tutorial]: 执行 [current]（无轨迹，跳过）
+[mtc_tutorial-1] [INFO] [1795335253.340502001] [mtc_tutorial]: 执行 [allow cube collisions]（无轨迹，跳过）
+[mtc_tutorial-1] [INFO] [1795335253.340523515] [mtc_tutorial]: 执行 [home]（37 个轨迹点） first(j2=-1.098 j3=-0.436) last(j2=-0.018 j3=-0.005)
+[mtc_tutorial-1] [INFO] [1795335256.974262377] [mtc_tutorial]:   轨迹结果 code=4 error_code=1
+[mtc_tutorial-1] [INFO] [1795335256.974524661] [mtc_tutorial]:   轨迹结果 ok=1 用了 3.63 s
+[mtc_tutorial-1] [INFO] [1795335258.864463824] [mtc_tutorial]: 执行 [ready]（37 个轨迹点） first(j2=-0.018 j3=-0.005) last(j2=-1.084 j3=-0.607)
+[mtc_tutorial-1] [INFO] [1795335262.504034229] [mtc_tutorial]:   轨迹结果 code=4 error_code=1
+[mtc_tutorial-1] [INFO] [1795335262.504181358] [mtc_tutorial]:   轨迹结果 ok=1 用了 3.64 s
+[mtc_tutorial-1] [INFO] [1795335264.374721711] [mtc_tutorial]: 执行 [open gripper (prepare)]（夹爪 target=0.050 force=10.0）
+[mtc_tutorial-1] [INFO] [1795335264.375157574] [mtc_tutorial]: stage 'open gripper (prepare)': 夹爪 -> target=0.050 force=10.0N
+[gripper_grasp_server-2] [INFO] [1795335264.376343559] [gripper_grasp_server]: 设置夹紧力 45.0 N
+[gripper_grasp_server-2] [INFO] [1795335266.929141170] [gripper_grasp_server]: 设置夹紧力 10.0 N
+[gripper_grasp_server-2] [INFO] [1795335266.929410706] [gripper_grasp_server]: 成功: 到位 (final_pos=0.0480)
+[mtc_tutorial-1] [INFO] [1795335266.930035207] [mtc_tutorial]: 执行 [pre-grasp]（191 个轨迹点） first(j2=-1.084 j3=-0.607) last(j2=-1.809 j3=-1.346)
+[mtc_tutorial-1] [INFO] [1795335285.914143463] [mtc_tutorial]:   轨迹结果 code=4 error_code=1
+[mtc_tutorial-1] [INFO] [1795335285.914311881] [mtc_tutorial]:   轨迹结果 ok=1 用了 18.98 s
+[mtc_tutorial-1] [WARN] [1795335288.931219940] [mtc_tutorial]: stage [pre-grasp] 执行后姿态没完全到位（继续）
+[mtc_tutorial-1] [INFO] [1795335288.931290447] [mtc_tutorial]: 执行 [descend]（45 个轨迹点） first(j2=-1.809 j3=-1.346) last(j2=-1.872 j3=-1.215)
+[mtc_tutorial-1] [INFO] [1795335293.363818037] [mtc_tutorial]:   轨迹结果 code=4 error_code=1
+[mtc_tutorial-1] [INFO] [1795335293.363902186] [mtc_tutorial]:   轨迹结果 ok=1 用了 4.43 s
+[mtc_tutorial-1] [WARN] [1795335296.382197461] [mtc_tutorial]: stage [descend] 执行后姿态没完全到位（继续）
+[mtc_tutorial-1] [INFO] [1795335296.382261732] [mtc_tutorial]: 执行 [close gripper]（夹爪 target=0.000 force=10.0）
+[mtc_tutorial-1] [INFO] [1795335296.382642387] [mtc_tutorial]: stage 'close gripper': 夹爪 -> target=0.000 force=10.0N
+[gripper_grasp_server-2] [INFO] [1795335296.383454741] [gripper_grasp_server]: 设置夹紧力 45.0 N
+[gripper_grasp_server-2] [INFO] [1795335298.970202444] [gripper_grasp_server]: 设置夹紧力 10.0 N
+[gripper_grasp_server-2] [INFO] [1795335298.970405359] [gripper_grasp_server]: 成功: 夹到物体后停住 (final_pos=0.0148)
+[mtc_tutorial-1] [INFO] [1795335298.970886961] [mtc_tutorial]: 执行 [attach cube]（无轨迹，跳过）
+[mtc_tutorial-1] [INFO] [1795335298.970943393] [mtc_tutorial]: 执行 [lift]（38 个轨迹点） first(j2=-1.872 j3=-1.215) last(j2=-1.819 j3=-1.317)
+[mtc_tutorial-1] [INFO] [1795335302.654265587] [mtc_tutorial]:   轨迹结果 code=4 error_code=1
+[mtc_tutorial-1] [INFO] [1795335302.654403304] [mtc_tutorial]:   轨迹结果 ok=1 用了 3.68 s
+[mtc_tutorial-1] [INFO] [1795335302.654496757] [mtc_tutorial]: 执行 [pre-place]（242 个轨迹点） first(j2=-1.819 j3=-1.317) last(j2=-2.027 j3=-1.799)
+[mtc_tutorial-1] [INFO] [1795335326.794087653] [mtc_tutorial]:   轨迹结果 code=4 error_code=1
+[mtc_tutorial-1] [INFO] [1795335326.794264851] [mtc_tutorial]:   轨迹结果 ok=1 用了 24.14 s
+[mtc_tutorial-1] [INFO] [1795335326.955388170] [mtc_tutorial]: 执行 [place]（45 个轨迹点） first(j2=-2.027 j3=-1.799) last(j2=-2.049 j3=-1.628)
+[mtc_tutorial-1] [INFO] [1795335331.344147203] [mtc_tutorial]:   轨迹结果 code=4 error_code=1
+[mtc_tutorial-1] [INFO] [1795335331.344229254] [mtc_tutorial]:   轨迹结果 ok=1 用了 4.39 s
+[mtc_tutorial-1] [INFO] [1795335331.404574835] [mtc_tutorial]: 执行 [open gripper]（夹爪 target=0.050 force=10.0）
+[mtc_tutorial-1] [INFO] [1795335331.405005542] [mtc_tutorial]: stage 'open gripper': 夹爪 -> target=0.050 force=10.0N
+[gripper_grasp_server-2] [INFO] [1795335331.405878006] [gripper_grasp_server]: 设置夹紧力 45.0 N
+[gripper_grasp_server-2] [INFO] [1795335333.527182371] [gripper_grasp_server]: 设置夹紧力 10.0 N
+[gripper_grasp_server-2] [INFO] [1795335333.527433097] [gripper_grasp_server]: 成功: 到位 (final_pos=0.0482)
+[mtc_tutorial-1] [INFO] [1795335333.527984868] [mtc_tutorial]: 执行 [detach cube]（无轨迹，跳过）
+[mtc_tutorial-1] [INFO] [1795335333.528055160] [mtc_tutorial]: 执行 [retreat]（45 个轨迹点） first(j2=-2.049 j3=-1.628) last(j2=-2.028 j3=-1.799)
+[mtc_tutorial-1] [INFO] [1795335337.914183537] [mtc_tutorial]:   轨迹结果 code=4 error_code=1
+[mtc_tutorial-1] [INFO] [1795335337.914344338] [mtc_tutorial]:   轨迹结果 ok=1 用了 4.39 s
+[mtc_tutorial-1] [WARN] [1795335340.930457723] [mtc_tutorial]: stage [retreat] 执行后姿态没完全到位（继续）
+[mtc_tutorial-1] [INFO] [1795335340.930530597] [mtc_tutorial]: 执行 [ready (return)]（30 个轨迹点） first(j2=-2.028 j3=-1.799) last(j2=-1.084 j3=-0.606)
+[mtc_tutorial-1] [INFO] [1795335343.864121610] [mtc_tutorial]:   轨迹结果 code=4 error_code=1
+[mtc_tutorial-1] [INFO] [1795335343.864285296] [mtc_tutorial]:   轨迹结果 ok=1 用了 2.93 s
+[mtc_tutorial-1] [WARN] [1795335346.880227589] [mtc_tutorial]: stage [ready (return)] 执行后姿态没完全到位（继续）
+[mtc_tutorial-1] [INFO] [1795335346.880331564] [mtc_tutorial]: 执行 [home (return)]（37 个轨迹点） first(j2=-1.084 j3=-0.606) last(j2=-0.017 j3=-0.005)
+[mtc_tutorial-1] [INFO] [1795335350.513964637] [mtc_tutorial]:   轨迹结果 code=4 error_code=1
+[mtc_tutorial-1] [INFO] [1795335350.514086946] [mtc_tutorial]:   轨迹结果 ok=1 用了 3.63 s
+[mtc_tutorial-1] [WARN] [1795335353.530162596] [mtc_tutorial]: stage [home (return)] 执行后姿态没完全到位（继续）
+[mtc_tutorial-1] [INFO] [1795335353.530224461] [mtc_tutorial]: 执行 [close gripper (home)]（夹爪 target=0.000 force=10.0）
+[mtc_tutorial-1] [INFO] [1795335353.530579429] [mtc_tutorial]: stage 'close gripper (home)': 夹爪 -> target=0.000 force=10.0N
+[gripper_grasp_server-2] [INFO] [1795335353.531233964] [gripper_grasp_server]: 设置夹紧力 45.0 N
+[gripper_grasp_server-2] [INFO] [1795335356.085035544] [gripper_grasp_server]: 设置夹紧力 10.0 N
+[gripper_grasp_server-2] [INFO] [1795335356.085196449] [gripper_grasp_server]: 成功: 到位 (final_pos=0.0020)
+[mtc_tutorial-1] [INFO] [1795335356.085650148] [mtc_tutorial]: 整条任务执行完成
+[mtc_tutorial-1] [INFO] [1795335560.235037650] [rclcpp]: signal_handler(signum=2)
+[gripper_grasp_server-2] [INFO] [1795335560.235089698] [rclcpp]: signal_handler(signum=2)
+[INFO] [gripper_grasp_server-2]: process has finished cleanly [pid 244417]
+[INFO] [mtc_tutorial-1]: process has finished cleanly [pid 244415]

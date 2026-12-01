@@ -22,7 +22,6 @@
 | 进入环境 | `cd /home/ylnn/DMArmx_learning && pixi shell`（activation 会自动 source `install/setup.bash`） |
 | 构建 | `colcon build`。**注意：当前 install 是复制安装，不是 `--symlink-install`**，改完 C++/xacro 必须重新 build 才生效 |
 | 启动 | 见 `常用命令.md`：`ros2 launch dm_armx_bringup dm_armx.launch.xml`，另一终端 `ros2 run dm_armx_commander commander_template` |
-| 包名陷阱 | 目录 `src/dm_armx_config` 的 package 名是 **`dm_arm_config`**（少一个 x）。launch 里全用 `dm_arm_config`，别按目录名找 |
 
 ---
 
@@ -76,7 +75,7 @@
 | 包（目录） | 职责 |
 |---|---|
 | `dm_armx_description` | URDF/xacro/meshes/rviz；`urdf/arm.urdf` 是**展开后的真机模型（已含夹爪）** |
-| `dm_arm_config`（`src/dm_armx_config`） | MoveIt 配置 + **真机 ros2_control.xacro** + launch；`config/DM_Armx.ros2_control.xacro` 才是真机插件声明 |
+| `dm_armx_config`（`src/dm_armx_config`） | MoveIt 配置 + **真机 ros2_control.xacro** + launch；`config/DM_Armx.ros2_control.xacro` 才是真机插件声明 |
 | `dm_armx_hardware` | ros2_control SystemInterface 插件 + 协议栈（唯一碰串口的包） |
 | `dm_armx_bringup` | 顶层 launch + controller 配置（`dm_armx.launch.xml`、`test_motors.launch.xml`） |
 | `dm_armx_commander` | MoveIt 封装节点，订阅 `/open_gripper`，用 named target 开合夹爪 |
@@ -142,7 +141,7 @@ dm_armx_hardware_interface  ros2_control 生命周期 + read()/write()
 - 插件：`on_init` 解析新参数；`on_configure` 按关节期望模式检查 0x0A；`on_activate` 设置 effort 初值；`read()` 导出 effort、夹爪故障不返回 ERROR；`write()` 按模式分支。
 - xacro：`finger_left`（ID 7 / mode 4 / direction −1 / offset 6.560426 / scale 119.3103 / vlim 0.08 / 0..0.05 m / **20N 默认 / 40N 上限** / `fatal_on_error=false`）。
 - `ros2_controllers.yaml`：gripper JTC 只声明 position 命令 + position/velocity/effort 状态 + 终点 2mm / 路径 10mm 容差；新增 `gripper_force_controller`，并在 launch 里自动 spawn。
-- 已编译通过（`colcon build --packages-select dm_armx_hardware dm_arm_config dm_armx_bringup`），xacro 展开检查通过。
+- 已编译通过（`colcon build --packages-select dm_armx_hardware dm_armx_config dm_armx_bringup`），xacro 展开检查通过。
 
 ### 5.3 调力流程（自动起）
 
@@ -183,7 +182,7 @@ ros2 topic pub --once /gripper_force_controller/commands \
    直连实测：0.0124 完全不动，0.02 能动但迟滞大，0.025~0.03 全行程稳定。
 
 修复：`grip_force_default 20→30`、`grip_force_max 40→45`、`current_per_force 0.00062→0.0009`（`DM_Armx.ros2_control.xacro`），
-重建 `dm_arm_config` 后复验通过。另：`pvt_motor_test.py` 新增 `--disable`，用于节点被强杀后把还使能着的电机放掉。
+重建 `dm_armx_config` 后复验通过。另：`pvt_motor_test.py` 新增 `--disable`，用于节点被强杀后把还使能着的电机放掉。
 
 ---
 

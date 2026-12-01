@@ -1,0 +1,34 @@
+# 视觉抓取链路参数。两个节点共用一个文件。
+#
+# ⚠️ cube_size 只有 vision_bridge 里有一份：orchestrator 用 2*z 反推尺寸，
+#    所以改尺寸只需要改这里一处。
+
+vision_bridge:
+  ros__parameters:
+    cube_size: 0.03           # 方块边长（m）；目标中心 z = cube_size/2
+
+    # 手眼：dm_armx_handeye_fixed_corrected.calib（2026-11-12）
+    # T_base_camera_optical，相机系 = optical frame（x 右 / y 下 / z 前）
+    he_translation: [0.14915930999143573, -0.4325509616685196, 0.6747890949987367]
+    he_quaternion: [0.9951319669951081, -0.009391715041287121, -0.09333913617231916, -0.030198834607242542]
+
+    cube_topic: /detector/cube_info
+    camera_info_topic: /camera_info
+    target_topic: /vision/target
+
+    ray_len_min: 0.30         # 交点距相机的合理范围（m）
+    ray_len_max: 1.20
+    max_xy_radius: 0.75       # 交点距 base_link 原点的上限（m），工作空间护栏
+    yaw_step_px: 10.0         # 求 yaw 时沿边方向的像素步长
+
+pick_place_orchestrator:
+  ros__parameters:
+    target_topic: /vision/target
+    service_name: /pick_place/run
+
+    stable_frames: 5
+    stable_pos_tol: 0.005     # m，五帧内的位置散布上限
+    stable_yaw_tol: 0.087     # rad（5°）
+
+    wait_timeout: 10.0        # 等目标稳定的总超时（s）
+    service_wait: 120.0       # 预留：等 MTC 结果的超时（当前由 MTC 侧决定）

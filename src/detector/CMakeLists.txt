@@ -7,7 +7,12 @@ endif()
 
 # find dependencies
 find_package(ament_cmake REQUIRED)
-find_package(OpenCV REQUIRED COMPONENTS core imgproc)
+find_package(OpenCV REQUIRED COMPONENTS core imgproc geometry)
+# 检测节点（发布 /detector/cube_info）
+find_package(rclcpp REQUIRED)
+find_package(sensor_msgs REQUIRED)
+find_package(cv_bridge REQUIRED)
+find_package(dm_armx_interfaces REQUIRED)
 
 # ---- 检测算法库 ----
 add_library(detector SHARED src/detector.cpp)
@@ -34,6 +39,20 @@ install(
 install(DIRECTORY include/ DESTINATION include)
 
 ament_export_targets(export_detector HAS_LIBRARY_TARGET)
+
+# ---- 检测节点 ----
+add_executable(cube_detector_node src/cube_detector_node.cpp)
+target_include_directories(cube_detector_node PRIVATE ${OpenCV_INCLUDE_DIRS})
+target_link_libraries(cube_detector_node
+  detector
+  rclcpp::rclcpp
+  sensor_msgs::sensor_msgs
+  cv_bridge::cv_bridge
+  dm_armx_interfaces::dm_armx_interfaces
+)
+install(TARGETS cube_detector_node DESTINATION lib/${PROJECT_NAME})
+
+ament_export_dependencies(rclcpp sensor_msgs cv_bridge dm_armx_interfaces)
 
 if(BUILD_TESTING)
   find_package(ament_lint_auto REQUIRED)

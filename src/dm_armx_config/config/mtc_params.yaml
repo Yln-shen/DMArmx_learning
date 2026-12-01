@@ -3,8 +3,9 @@
 
 mtc_node:
   ros__parameters:
-    # ---- 抓取目标（base_link 坐标系，米）----
-    cube_xyz: [-0.044, -0.318, 0.015]   # 方块中心：桌面 = base_link 平面(z=0)，3cm 方块 ⇒ 0.015
+    # ---- 抓取目标 ----
+    # 目标不再写在这里：由视觉链路经 /pick_place/run 服务传入（base_link 位姿 + 尺寸）
+    # 手动调试：ros2 service call /pick_place/run dm_armx_interfaces/srv/PickPlace "{...}"
     cube_size: 0.03
 
     # ---- 各位姿偏移（米）----
@@ -14,7 +15,6 @@ mtc_node:
 
     # ---- 末端几何 ----
     tcp_offset: 0.16539     # link6 → 两指中心（沿 link6 +Z）：end_joint 0.15539 + 指尖 0.010
-    grasp_yaw: 1.5707963    # 绕世界 Z 的开口朝向；工具朝下是 Ry(180)，yaw=90° 实测可解
 
     # ---- 夹爪 ----
     gripper_open: 0.05      # finger_left 张开位置（m，单指行程 0~0.05）

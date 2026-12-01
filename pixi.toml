@@ -46,6 +46,11 @@ ros-lyrical-rqt-graph = ">=1.8.5,<2"
 opencv = ">=5.0.0,<6"
 ros-lyrical-usb-cam = ">=0.8.1,<0.9"
 ros-lyrical-camera-calibration = ">=7.1.7,<8"
+ros-lyrical-moveit-task-constructor-core = ">=0.2.0,<0.3"
+ros-lyrical-moveit-task-constructor-msgs = ">=0.2.0,<0.3"
+ros-lyrical-moveit-task-constructor-capabilities = ">=0.2.0,<0.3"
+ros-lyrical-moveit-task-constructor-visualization = ">=0.2.0,<0.3"
+ros-lyrical-moveit-task-constructor-demo = ">=0.2.0,<0.3"
 
 [target.linux-64.dependencies]
 libgl-devel = "*"

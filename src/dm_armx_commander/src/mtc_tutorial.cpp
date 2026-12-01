@@ -20,6 +20,8 @@
 
 #include <functional>
 #include <future>
+#include <algorithm>
+#include <cmath>
 
 #include <geometry_msgs/msg/pose_stamped.hpp>
 #include <moveit_msgs/action/execute_trajectory.hpp>
@@ -29,6 +31,7 @@
 #include <rclcpp_action/rclcpp_action.hpp>
 
 #include <dm_armx_interfaces/action/gripper_grasp.hpp>
+#include <dm_armx_interfaces/srv/pick_place.hpp>
 
 static const rclcpp::Logger LOGGER = rclcpp::get_logger("mtc_tutorial");
 namespace mtc = moveit::task_constructor;
@@ -71,22 +74,13 @@ static T getParamOr(const rclcpp::Node::SharedPtr& node, const std::string& name
 
 static void loadMtcParams(const rclcpp::Node::SharedPtr& node)
 {
-  if (node->has_parameter("cube_xyz"))
-  {
-    const auto v = node->get_parameter("cube_xyz").as_double_array();
-    if (v.size() == 3)
-    {
-      P.cube_x = v[0];
-      P.cube_y = v[1];
-      P.cube_z = v[2];
-    }
-  }
+  // cube_xyz / grasp_yaw 不再从参数读：每次由 /pick_place/run 服务传入
+  // （视觉链路：config/visual_grasp.yaml → vision_bridge → orchestrator → srv）
   P.cube_size = getParamOr<double>(node, "cube_size", P.cube_size);
   P.approach_h = getParamOr<double>(node, "approach_height", P.approach_h);
   P.lift_h = getParamOr<double>(node, "lift_height", P.lift_h);
   P.place_h = getParamOr<double>(node, "place_height", P.place_h);
   P.tcp_offset = getParamOr<double>(node, "tcp_offset", P.tcp_offset);
-  P.grasp_yaw = getParamOr<double>(node, "grasp_yaw", P.grasp_yaw);
   P.vel_scale = getParamOr<double>(node, "vel_scale", P.vel_scale);
   P.acc_scale = getParamOr<double>(node, "acc_scale", P.acc_scale);
   P.gripper_open = getParamOr<double>(node, "gripper_open", P.gripper_open);
@@ -208,19 +202,31 @@ public:
 
   rclcpp::node_interfaces::NodeBaseInterface::SharedPtr getNodeBaseInterface();
 
-  void doTask();
+  bool doTask();
 
-  void setupPlanningScene();
+  // 规划场景里的方块必须与本次目标同源，否则碰撞检查用的是"幽灵方块"
+  void setupPlanningScene(const geometry_msgs::msg::PoseStamped& target, double size);
 
   // 按 stage 顺序执行：MoveTo 段发给 move_group，GripperGrasp 段调夹爪 action
   bool executeChain(const mtc::SolutionBase& solution);
   bool runSubTrajectory(const mtc::SolutionBase& solution);
 
 private:
+  // /pick_place/run：带目标跑一次。忙时直接拒绝，不排队
+  void handlePickPlace(
+      const std::shared_ptr<dm_armx_interfaces::srv::PickPlace::Request> request,
+      std::shared_ptr<dm_armx_interfaces::srv::PickPlace::Response> response);
+
   // Compose an MTC task from a series of stages.
   mtc::Task createTask();
   mtc::Task task_;
   rclcpp::Node::SharedPtr node_;
+  rclcpp::Service<dm_armx_interfaces::srv::PickPlace>::SharedPtr pick_place_srv_;
+  // 服务与 /joint_states 必须分属不同回调组：服务回调会阻塞几十秒，
+  // 而 executeChain() 靠 /joint_states 判到位，同组会让每段都超时
+  rclcpp::CallbackGroup::SharedPtr srv_cb_group_;
+  std::mutex run_mtx_;          // 一次只允许一条任务
+  std::string last_message_{ "ok" };
   rclcpp_action::Client<moveit_msgs::action::ExecuteTrajectory>::SharedPtr exec_client_;
   bool dry_run_{ false };  // true = 只打印分段，不执行
   rclcpp::Subscription<sensor_msgs::msg::JointState>::SharedPtr js_sub_;
@@ -248,6 +254,15 @@ MTCTaskNode::MTCTaskNode(const rclcpp::NodeOptions& options)
         for (size_t i = 0; i < msg->name.size() && i < msg->position.size(); ++i)
           js_pos_[msg->name[i]] = msg->position[i];
       });
+
+  // 服务放独立回调组（见 srv_cb_group_ 的注释）
+  srv_cb_group_ = node_->create_callback_group(rclcpp::CallbackGroupType::MutuallyExclusive);
+  pick_place_srv_ = node_->create_service<dm_armx_interfaces::srv::PickPlace>(
+      "/pick_place/run",
+      std::bind(&MTCTaskNode::handlePickPlace, this,
+                std::placeholders::_1, std::placeholders::_2),
+      rclcpp::ServicesQoS(), srv_cb_group_);
+  RCLCPP_INFO(LOGGER, "已就绪：等待 /pick_place/run（不再于启动时规划）");
 }
 
 // 此类方法用于设置示例中使用的规划场景。
@@ -256,22 +271,23 @@ MTCTaskNode::MTCTaskNode(const rclcpp::NodeOptions& options)
 // 可以尝试更改这些数字以调整尺寸并移动物体。
 // 如果将物体移出机器人的触手可及,规划就会失败。
 //
-// DM_Armx: 方块 3cm x 3cm x 3cm,中心在 base_link 的 (-0.044, -0.318, 0.118)。
+// DM_Armx: 方块由调用方给出（视觉链路算好的 base_link 位姿），
+// 尺寸跟着给，保证规划场景里的方块与真实目标一致。
 // 第一版不建桌面 collision box（见 MTC抓取_runbook.md §0 决策 2）。
-void MTCTaskNode::setupPlanningScene()
+void MTCTaskNode::setupPlanningScene(const geometry_msgs::msg::PoseStamped& target, double size)
 {
   moveit_msgs::msg::CollisionObject object;
   object.id = "cube";
-  object.header.frame_id = "base_link";
+  object.header.frame_id = target.header.frame_id.empty() ? "base_link" : target.header.frame_id;
   object.primitives.resize(1);
   object.primitives[0].type = shape_msgs::msg::SolidPrimitive::BOX;
-  object.primitives[0].dimensions = { 0.03, 0.03, 0.03 };
+  object.primitives[0].dimensions = { size, size, size };
 
   geometry_msgs::msg::Pose pose;
-  pose.position.x = -0.044;
-  pose.position.y = -0.318;
-  pose.position.z = 0.118;
-  pose.orientation.w = 1.0;
+  pose.position.x = target.pose.position.x;
+  pose.position.y = target.pose.position.y;
+  pose.position.z = target.pose.position.z;
+  pose.orientation.w = 1.0;   // 方块用轴对齐包围盒，不跟 yaw 转
   object.pose = pose;
 
   moveit::planning_interface::PlanningSceneInterface psi;
@@ -285,8 +301,8 @@ void MTCTaskNode::setupPlanningScene()
 // 下一行发布要在 RViz 中可视化的解决方案——如果您不考虑可视化,可以删除此行。
 // 最后,task.execute() 执行计划。执行通过使用 RViz 插件的操作服务器接口进行。
 //
-// DM_Armx: 第一版只规划不执行（M1~M4），execute 留到 M5。
-void MTCTaskNode::doTask()
+// DM_Armx: 由 /pick_place/run 调用；execute 参数控制是否驱动真机。
+bool MTCTaskNode::doTask()
 {
   task_ = createTask();
 
@@ -297,13 +313,15 @@ void MTCTaskNode::doTask()
   catch (mtc::InitStageException& e)
   {
     RCLCPP_ERROR_STREAM(LOGGER, e);
-    return;
+    last_message_ = "init failed";
+    return false;
   }
 
   if (!task_.plan(P.max_solutions))
   {
     RCLCPP_ERROR_STREAM(LOGGER, "Task planning failed");
-    return;
+    last_message_ = "planning failed";
+    return false;
   }
   task_.introspection().publishSolution(*task_.solutions().front());
 
@@ -314,16 +332,63 @@ void MTCTaskNode::doTask()
   if (!do_execute)
   {
     RCLCPP_INFO(LOGGER, "execute=false：只规划，不驱动真机");
-    return;
+    last_message_ = "planned only (execute=false)";
+    return true;
   }
   RCLCPP_WARN(LOGGER, "execute=true：开始按 stage 顺序执行（真机会动）");
   if (!executeChain(*task_.solutions().front()))
   {
     RCLCPP_ERROR(LOGGER, "执行中断");
-    return;
+    last_message_ = "execution failed";
+    return false;
   }
   RCLCPP_INFO(LOGGER, "整条任务执行完成");
-  return;
+  last_message_ = "ok";
+  return true;
+}
+
+// /pick_place/run 的服务端：一次只跑一条任务，忙时直接拒绝。
+void MTCTaskNode::handlePickPlace(
+    const std::shared_ptr<dm_armx_interfaces::srv::PickPlace::Request> request,
+    std::shared_ptr<dm_armx_interfaces::srv::PickPlace::Response> response)
+{
+  std::unique_lock<std::mutex> lock(run_mtx_, std::try_to_lock);
+  if (!lock.owns_lock())
+  {
+    response->success = false;
+    response->message = "busy";
+    RCLCPP_WARN(LOGGER, "上一条任务还在跑，拒绝本次请求");
+    return;
+  }
+
+  const auto& pos = request->target.pose.position;
+  const auto& q = request->target.pose.orientation;
+  const double yaw = std::atan2(2.0 * (q.w * q.z), 1.0 - 2.0 * (q.z * q.z));
+
+  if (pos.z <= 0.0)
+  {
+    response->success = false;
+    response->message = "invalid target z";
+    RCLCPP_ERROR(LOGGER, "目标 z=%.4f 不合法（应在桌面之上）", pos.z);
+    return;
+  }
+
+  P.cube_x = pos.x;
+  P.cube_y = pos.y;
+  P.cube_z = pos.z;
+  P.cube_size = std::max<double>(request->cube_size, 0.005);
+  P.grasp_yaw = yaw;
+  P.update();
+
+  RCLCPP_INFO(LOGGER, "收到抓取请求: (%.4f, %.4f, %.4f) yaw=%.1f° size=%.3f",
+              P.cube_x, P.cube_y, P.cube_z, yaw * 180.0 / M_PI, P.cube_size);
+
+  setupPlanningScene(request->target, P.cube_size);
+
+  const bool ok = doTask();
+  response->success = ok;
+  response->message = last_message_;
+  RCLCPP_INFO(LOGGER, "请求结束: success=%d message=%s", ok, response->message.c_str());
 }
 
 // 按 stage 顺序执行整条解：
@@ -666,9 +731,7 @@ int main(int argc, char** argv)
     executor.remove_node(mtc_task_node->getNodeBaseInterface());
   });
 
-  mtc_task_node->setupPlanningScene();
-  mtc_task_node->doTask();
-
+  // 不再在启动时规划：由 /pick_place/run 携带目标触发（视觉链路）
   spin_thread->join();
   rclcpp::shutdown();
   return 0;

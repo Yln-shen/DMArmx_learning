@@ -1,0 +1,1185 @@
+[INFO] [launch]: All log files can be found below /home/ylnn/DMArmx_learning/.run/log/2026-11-21-23-20-07-310647-ylnn-ThinkBook-16-G8-IPH-211231
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [robot_state_publisher-1]: process started with pid [211250]
+[INFO] [ros2_control_node-2]: process started with pid [211252]
+[INFO] [spawner-3]: process started with pid [211254]
+[INFO] [spawner-4]: process started with pid [211256]
+[INFO] [spawner-5]: process started with pid [211258]
+[INFO] [spawner-6]: process started with pid [211260]
+[INFO] [static_transform_publisher-7]: process started with pid [211262]
+[INFO] [move_group-8]: process started with pid [211264]
+[INFO] [rviz2-9]: process started with pid [211266]
+[static_transform_publisher-7] [INFO] [1795274408.364047527] [static_transform_publisher0]: Spinning until stopped - publishing transform
+[static_transform_publisher-7] translation: ('0.000000', '0.000000', '0.000000')
+[static_transform_publisher-7] rotation: ('0.000000', '0.000000', '0.000000', '1.000000')
+[static_transform_publisher-7] from 'world' to 'base_link'
+[robot_state_publisher-1] [WARN] [1795274408.366511297] [kdl_parser]: The root link base_link has an inertia specified in the URDF, but KDL does not support a root link with an inertia.  As a workaround, you can add an extra dummy link to your URDF.
+[robot_state_publisher-1] [INFO] [1795274408.366670634] [robot_state_publisher]: Robot initialized
+[ros2_control_node-2] [INFO] [1795274408.413820844] [controller_manager]: Using Steady (Monotonic) clock for triggering controller manager cycles.
+[ros2_control_node-2] [INFO] [1795274408.433148815] [controller_manager]: Subscribing to '/robot_description' topic for robot description.
+[ros2_control_node-2] [INFO] [1795274408.433278384] [controller_manager]: update rate is 100 Hz
+[ros2_control_node-2] [INFO] [1795274408.433293656] [controller_manager]: Overruns handling is : enabled
+[ros2_control_node-2] [INFO] [1795274408.433304586] [controller_manager]: Spawning controller_manager RT thread with scheduler priority: 50
+[ros2_control_node-2] [WARN] [1795274408.433512940] [controller_manager]: Could not enable FIFO RT scheduling policy: with error number <1>(Operation not permitted). See [https://control.ros.org/master/doc/ros2_control/controller_manager/doc/userdoc.html] for details on how to enable realtime scheduling.
+[move_group-8] [INFO] [1795274408.507307833] [move_group.moveit.moveit.ros.rdf_loader]: Loaded robot model in 0.0149623 seconds
+[move_group-8] [INFO] [1795274408.507465367] [move_group.moveit.moveit.core.robot_model]: Loading robot model 'DM_Armx'...
+[ros2_control_node-2] [INFO] [1795274408.532644664] [controller_manager]: Received robot description from topic.
+[ros2_control_node-2] [INFO] [1795274408.532817341] [controller_manager]: Enforcing command limits is enabled...
+[ros2_control_node-2] [INFO] [1795274408.543856859] [controller_manager]: Using JointLimiter for joint 'joint6' in hardware 'DmArmxSystem' : '  has position limits: true [-3.14, 3.14]
+[ros2_control_node-2]   has velocity limits: true [200]
+[ros2_control_node-2]   has acceleration limits: false [nan]
+[ros2_control_node-2]   has deceleration limits: false [nan]
+[ros2_control_node-2]   has jerk limits: false [nan]
+[ros2_control_node-2]   has effort limits: true [7]
+[ros2_control_node-2]   angle wraparound: false'
+[ros2_control_node-2] [INFO] [1795274408.543921804] [controller_manager]: Creating JointSaturationLimiter for joint 'joint6' in hardware 'DmArmxSystem'
+[ros2_control_node-2] [INFO] [1795274408.543950236] [controller_manager]: Using JointLimiter for joint 'finger_left' in hardware 'DmArmxSystem' : '  has position limits: true [-0.002, 0.052]
+[ros2_control_node-2]   has velocity limits: true [0.08]
+[ros2_control_node-2]   has acceleration limits: false [nan]
+[ros2_control_node-2]   has deceleration limits: false [nan]
+[ros2_control_node-2]   has jerk limits: false [nan]
+[ros2_control_node-2]   has effort limits: true [50]
+[ros2_control_node-2]   angle wraparound: false'
+[ros2_control_node-2] [INFO] [1795274408.543961263] [controller_manager]: Creating JointSaturationLimiter for joint 'finger_left' in hardware 'DmArmxSystem'
+[ros2_control_node-2] [INFO] [1795274408.543978291] [controller_manager]: Using JointLimiter for joint 'joint5' in hardware 'DmArmxSystem' : '  has position limits: true [-1.57, 1.57]
+[ros2_control_node-2]   has velocity limits: true [200]
+[ros2_control_node-2]   has acceleration limits: false [nan]
+[ros2_control_node-2]   has deceleration limits: false [nan]
+[ros2_control_node-2]   has jerk limits: false [nan]
+[ros2_control_node-2]   has effort limits: true [7]
+[ros2_control_node-2]   angle wraparound: false'
+[ros2_control_node-2] [INFO] [1795274408.543988213] [controller_manager]: Creating JointSaturationLimiter for joint 'joint5' in hardware 'DmArmxSystem'
+[ros2_control_node-2] [INFO] [1795274408.544003869] [controller_manager]: Using JointLimiter for joint 'joint3' in hardware 'DmArmxSystem' : '  has position limits: true [-3.14, 0.05]
+[ros2_control_node-2]   has velocity limits: true [50]
+[ros2_control_node-2]   has acceleration limits: false [nan]
+[ros2_control_node-2]   has deceleration limits: false [nan]
+[ros2_control_node-2]   has jerk limits: false [nan]
+[ros2_control_node-2]   has effort limits: true [27]
+[ros2_control_node-2]   angle wraparound: false'
+[ros2_control_node-2] [INFO] [1795274408.544013009] [controller_manager]: Creating JointSaturationLimiter for joint 'joint3' in hardware 'DmArmxSystem'
+[ros2_control_node-2] [INFO] [1795274408.544027410] [controller_manager]: Using JointLimiter for joint 'joint2' in hardware 'DmArmxSystem' : '  has position limits: true [-3.14, 0.06]
+[ros2_control_node-2]   has velocity limits: true [50]
+[ros2_control_node-2]   has acceleration limits: false [nan]
+[ros2_control_node-2]   has deceleration limits: false [nan]
+[ros2_control_node-2]   has jerk limits: false [nan]
+[ros2_control_node-2]   has effort limits: true [27]
+[ros2_control_node-2]   angle wraparound: false'
+[ros2_control_node-2] [INFO] [1795274408.544036376] [controller_manager]: Creating JointSaturationLimiter for joint 'joint2' in hardware 'DmArmxSystem'
+[ros2_control_node-2] [INFO] [1795274408.544050591] [controller_manager]: Using JointLimiter for joint 'joint4' in hardware 'DmArmxSystem' : '  has position limits: true [-1.87, 1.57]
+[ros2_control_node-2]   has velocity limits: true [200]
+[ros2_control_node-2]   has acceleration limits: false [nan]
+[ros2_control_node-2]   has deceleration limits: false [nan]
+[ros2_control_node-2]   has jerk limits: false [nan]
+[ros2_control_node-2]   has effort limits: true [7]
+[ros2_control_node-2]   angle wraparound: false'
+[ros2_control_node-2] [INFO] [1795274408.544059559] [controller_manager]: Creating JointSaturationLimiter for joint 'joint4' in hardware 'DmArmxSystem'
+[ros2_control_node-2] [INFO] [1795274408.544072556] [controller_manager]: Using JointLimiter for joint 'joint1' in hardware 'DmArmxSystem' : '  has position limits: true [-2.95, 2.95]
+[ros2_control_node-2]   has velocity limits: true [50]
+[ros2_control_node-2]   has acceleration limits: false [nan]
+[ros2_control_node-2]   has deceleration limits: false [nan]
+[ros2_control_node-2]   has jerk limits: false [nan]
+[ros2_control_node-2]   has effort limits: true [27]
+[ros2_control_node-2]   angle wraparound: false'
+[ros2_control_node-2] [INFO] [1795274408.544148003] [controller_manager]: Creating JointSaturationLimiter for joint 'joint1' in hardware 'DmArmxSystem'
+[ros2_control_node-2] [INFO] [1795274408.547592296] [controller_manager]: Loading hardware 'DmArmxSystem' 
+[ros2_control_node-2] [INFO] [1795274408.617224992] [controller_manager]: Loaded hardware 'DmArmxSystem' from plugin 'dm_armx_hardware/DmArmxHardwareInterface'
+[ros2_control_node-2] [INFO] [1795274408.617384072] [controller_manager]: Initialize hardware 'DmArmxSystem' 
+[ros2_control_node-2] [INFO] [1795274408.642161273] [controller_manager.hardware_component.system.DmArmxSystem]: 关节 joint1 -> 电机 0x01（direction=1, offset=0.069, scale=1.000, mode=2）
+[ros2_control_node-2] [INFO] [1795274408.642249820] [controller_manager.hardware_component.system.DmArmxSystem]: 关节 joint2 -> 电机 0x02（direction=1, offset=1.803, scale=1.000, mode=2）
+[ros2_control_node-2] [INFO] [1795274408.642268758] [controller_manager.hardware_component.system.DmArmxSystem]: 关节 joint3 -> 电机 0x03（direction=1, offset=-0.297, scale=1.000, mode=2）
+[ros2_control_node-2] [INFO] [1795274408.642289017] [controller_manager.hardware_component.system.DmArmxSystem]: 关节 joint4 -> 电机 0x04（direction=1, offset=1.859, scale=1.000, mode=2）
+[ros2_control_node-2] [INFO] [1795274408.642302363] [controller_manager.hardware_component.system.DmArmxSystem]: 关节 joint5 -> 电机 0x05（direction=1, offset=1.300, scale=1.000, mode=2）
+[ros2_control_node-2] [INFO] [1795274408.642315312] [controller_manager.hardware_component.system.DmArmxSystem]: 关节 joint6 -> 电机 0x06（direction=1, offset=-0.265, scale=1.000, mode=2）
+[ros2_control_node-2] [INFO] [1795274408.642333968] [controller_manager.hardware_component.system.DmArmxSystem]: 关节 finger_left -> 电机 0x07（direction=-1, offset=0.298, scale=119.310, mode=4）
+[ros2_control_node-2] [INFO] [1795274408.642348570] [controller_manager.hardware_component.system.DmArmxSystem]: 串口 /dev/ttyACM0 @ 921600 bps，关节数 7，默认限速 0.50 rad/s
+[ros2_control_node-2] [INFO] [1795274408.642373824] [controller_manager]: Successful initialization of hardware 'DmArmxSystem'
+[ros2_control_node-2] [INFO] [1795274408.642736148] [controller_manager]: Activating component 'DmArmxSystem'.
+[ros2_control_node-2] [INFO] [1795274408.642752554] [resource_manager]: 'configure' hardware 'DmArmxSystem' 
+[ros2_control_node-2] [INFO] [1795274408.713478469] [controller_manager.hardware_component.system.DmArmxSystem]: 关节 joint1：CTRL_MODE=2（位置速度）
+[ros2_control_node-2] [INFO] [1795274408.714215047] [controller_manager.hardware_component.system.DmArmxSystem]: 关节 joint2：CTRL_MODE=2（位置速度）
+[ros2_control_node-2] [INFO] [1795274408.714975138] [controller_manager.hardware_component.system.DmArmxSystem]: 关节 joint3：CTRL_MODE=2（位置速度）
+[ros2_control_node-2] [INFO] [1795274408.715731094] [controller_manager.hardware_component.system.DmArmxSystem]: 关节 joint4：CTRL_MODE=2（位置速度）
+[ros2_control_node-2] [INFO] [1795274408.716610772] [controller_manager.hardware_component.system.DmArmxSystem]: 关节 joint5：CTRL_MODE=2（位置速度）
+[ros2_control_node-2] [INFO] [1795274408.717238719] [controller_manager.hardware_component.system.DmArmxSystem]: 关节 joint6：CTRL_MODE=2（位置速度）
+[ros2_control_node-2] [INFO] [1795274408.720461254] [controller_manager.hardware_component.system.DmArmxSystem]: 关节 finger_left：CTRL_MODE=4（力位混控）
+[ros2_control_node-2] [INFO] [1795274408.720483444] [controller_manager.hardware_component.system.DmArmxSystem]: 串口已打开，7 台电机都有反馈
+[ros2_control_node-2] [INFO] [1795274408.720512075] [resource_manager]: Successful 'configure' of hardware 'DmArmxSystem'
+[ros2_control_node-2] [INFO] [1795274408.720532911] [resource_manager]: 'activate' hardware 'DmArmxSystem' 
+[ros2_control_node-2] [INFO] [1795274408.753228971] [controller_manager.hardware_component.system.DmArmxSystem]: 关节 joint1：2π 展开 +0.0000 rad（区间 [-2.900, 3.040]），关节位置 -1.1986
+[ros2_control_node-2] [INFO] [1795274408.753322314] [controller_manager.hardware_component.system.DmArmxSystem]: 启动位置：joint1 = -1.1986（关节侧单位，电机 0x01）
+[ros2_control_node-2] [INFO] [1795274408.753421773] [controller_manager.hardware_component.system.DmArmxSystem]: 关节 joint2：2π 展开 +0.0000 rad（区间 [-1.360, 1.880]），关节位置 -0.0111
+[ros2_control_node-2] [INFO] [1795274408.753524238] [controller_manager.hardware_component.system.DmArmxSystem]: 启动位置：joint2 = -0.0111（关节侧单位，电机 0x02）
+[ros2_control_node-2] [INFO] [1795274408.753549670] [controller_manager.hardware_component.system.DmArmxSystem]: 关节 joint3：2π 展开 +0.0000 rad（区间 [-3.460, -0.230]），关节位置 +0.0000
+[ros2_control_node-2] [INFO] [1795274408.753563181] [controller_manager.hardware_component.system.DmArmxSystem]: 启动位置：joint3 = +0.0000（关节侧单位，电机 0x03）
+[ros2_control_node-2] [INFO] [1795274408.753592284] [controller_manager.hardware_component.system.DmArmxSystem]: 关节 joint4：2π 展开 +0.0000 rad（区间 [-0.030, 3.450]），关节位置 -0.0053
+[ros2_control_node-2] [INFO] [1795274408.753604528] [controller_manager.hardware_component.system.DmArmxSystem]: 启动位置：joint4 = -0.0053（关节侧单位，电机 0x04）
+[ros2_control_node-2] [INFO] [1795274408.753643112] [controller_manager.hardware_component.system.DmArmxSystem]: 关节 joint5：2π 展开 +0.0000 rad（区间 [-0.290, 2.890]），关节位置 +0.0008
+[ros2_control_node-2] [INFO] [1795274408.753654811] [controller_manager.hardware_component.system.DmArmxSystem]: 启动位置：joint5 = +0.0008（关节侧单位，电机 0x05）
+[ros2_control_node-2] [INFO] [1795274408.753694283] [controller_manager.hardware_component.system.DmArmxSystem]: 关节 joint6：2π 展开 +0.0000 rad（区间 [-3.390, 2.860]），关节位置 +0.2211
+[ros2_control_node-2] [INFO] [1795274408.753705753] [controller_manager.hardware_component.system.DmArmxSystem]: 启动位置：joint6 = +0.2211（关节侧单位，电机 0x06）
+[ros2_control_node-2] [INFO] [1795274408.753744134] [controller_manager.hardware_component.system.DmArmxSystem]: 关节 finger_left：2π 展开 +0.0000 rad（区间 [-5.800, 0.300]），关节位置 +0.0001
+[ros2_control_node-2] [INFO] [1795274408.753756531] [controller_manager.hardware_component.system.DmArmxSystem]: 启动位置：finger_left = +0.0001（关节侧单位，电机 0x07）
+[ros2_control_node-2] [INFO] [1795274408.753810237] [resource_manager]: Successful 'activate' of hardware 'DmArmxSystem'
+[ros2_control_node-2] [INFO] [1795274408.753859579] [controller_manager]: Registering statistics for : DmArmxSystem
+[ros2_control_node-2] [INFO] [1795274408.754004493] [controller_manager]: Resource Manager has been successfully initialized. Starting Controller Manager services...
+[spawner-3] [INFO] [1795274409.226048198] [spawner_joint_state_broadcaster]: waiting for service /controller_manager/list_controllers to become available...
+[ros2_control_node-2] [INFO] [1795274409.480564823] [controller_manager]: Loading controller : 'joint_state_broadcaster' of type 'joint_state_broadcaster/JointStateBroadcaster'
+[ros2_control_node-2] [INFO] [1795274409.480661748] [controller_manager]: Loading controller 'joint_state_broadcaster'
+[spawner-3] [INFO] [1795274409.506572302] [spawner_joint_state_broadcaster]: Loaded joint_state_broadcaster
+[ros2_control_node-2] [INFO] [1795274409.509206057] [controller_manager]: Configuring controller: 'joint_state_broadcaster'
+[ros2_control_node-2] [INFO] [1795274409.509320982] [joint_state_broadcaster]: 'joints' or 'interfaces' parameter is empty. Will try to publish all available state interfaces of the URDF joints.
+[ros2_control_node-2] [INFO] [1795274409.527725715] [controller_manager]: Activating controllers: [ joint_state_broadcaster ]
+[ros2_control_node-2] [INFO] [1795274409.533923627] [controller_manager]: Requested controller switch from non-realtime loop
+[ros2_control_node-2] [INFO] [1795274409.534090943] [controller_manager]: Successfully switched controllers!
+[spawner-3] [INFO] [1795274409.546340241] [spawner_joint_state_broadcaster]: Configured and activated joint_state_broadcaster
+[move_group-8] [WARN] [1795274409.558321583] [kdl_parser]: The root link base_link has an inertia specified in the URDF, but KDL does not support a root link with an inertia.  As a workaround, you can add an extra dummy link to your URDF.
+[move_group-8] [INFO] [1795274409.558437665] [move_group.moveit.moveit.kinematics.kdl_kinematics_plugin]: Joint weights for group 'arm': 1 1 1 1 1 1
+[rviz2-9] [INFO] [1795274409.654333024] [rviz2]: Stereo is NOT SUPPORTED
+[rviz2-9] [INFO] [1795274409.654429812] [rviz2]: OpenGl version: 4.6 (GLSL 4.6)
+[spawner-5] [INFO] [1795274409.680950383] [spawner_gripper_controller]: waiting for service /controller_manager/list_controllers to become available...
+[rviz2-9] [INFO] [1795274409.684546924] [rviz2]: Stereo is NOT SUPPORTED
+[INFO] [spawner-3]: process has finished cleanly [pid 211254]
+[rviz2-9] Warning: class_loader.impl: SEVERE WARNING!!! A namespace collision has occurred with plugin factory for class rviz_default_plugins::displays::InteractiveMarkerDisplay. New factory will OVERWRITE existing one. This situation occurs when libraries containing plugins are directly linked against an executable (the one running right now generating this message). Please separate plugins out into their own library or just don't link against the library and use either class_loader::ClassLoader/MultiLibraryClassLoader to open.
+[rviz2-9]          at line 322 in /home/ylnn/DMArmx_learning/.pixi/envs/default/include/class_loader/class_loader/class_loader_core.hpp
+[spawner-5] [INFO] [1795274410.194369933] [spawner_gripper_controller]: Setting controller param "params_file" to "['/home/ylnn/DMArmx_learning/install/dm_armx_bringup/share/dm_armx_bringup/config/ros2_controllers.yaml']" for gripper_controller
+[ros2_control_node-2] [INFO] [1795274410.206393559] [controller_manager]: Loading controller : 'gripper_controller' of type 'joint_trajectory_controller/JointTrajectoryController'
+[ros2_control_node-2] [INFO] [1795274410.206499629] [controller_manager]: Loading controller 'gripper_controller'
+[ros2_control_node-2] [INFO] [1795274410.211104688] [controller_manager]: Controller 'gripper_controller' node arguments: '--ros-args --params-file /home/ylnn/DMArmx_learning/install/dm_armx_bringup/share/dm_armx_bringup/config/ros2_controllers.yaml'
+[spawner-5] [INFO] [1795274410.236746662] [spawner_gripper_controller]: Loaded gripper_controller
+[ros2_control_node-2] [INFO] [1795274410.239491354] [controller_manager]: Configuring controller: 'gripper_controller'
+[ros2_control_node-2] [INFO] [1795274410.239756773] [gripper_controller]: No specific joint names are used for command interfaces. Using 'joints' parameter.
+[ros2_control_node-2] [INFO] [1795274410.239797731] [gripper_controller]: Command interfaces are [position] and state interfaces are [position velocity].
+[ros2_control_node-2] [INFO] [1795274410.239831929] [gripper_controller]: Using 'splines' interpolation method.
+[ros2_control_node-2] [INFO] [1795274410.245227538] [gripper_controller]: Action status changes will be monitored at 20.00 Hz.
+[ros2_control_node-2] [INFO] [1795274410.257809603] [gripper_controller]: Setting initial scaling factor to 1.000000
+[ros2_control_node-2] [INFO] [1795274410.257940104] [gripper_controller]: No scaling interface set. This controller will not read speed scaling from the hardware.
+[ros2_control_node-2] [INFO] [1795274410.268188210] [controller_manager]: Activating controllers: [ gripper_controller ]
+[ros2_control_node-2] [INFO] [1795274410.273960347] [controller_manager]: Requested controller switch from non-realtime loop
+[ros2_control_node-2] [INFO] [1795274410.274170329] [controller_manager]: Successfully switched controllers!
+[spawner-5] [INFO] [1795274410.286724117] [spawner_gripper_controller]: Configured and activated gripper_controller
+[spawner-4] [INFO] [1795274410.388273993] [spawner_arm_controller]: waiting for service /controller_manager/list_controllers to become available...
+[INFO] [spawner-5]: process has finished cleanly [pid 211258]
+[spawner-4] [INFO] [1795274410.651604241] [spawner_arm_controller]: Setting controller param "params_file" to "['/home/ylnn/DMArmx_learning/install/dm_armx_bringup/share/dm_armx_bringup/config/ros2_controllers.yaml']" for arm_controller
+[ros2_control_node-2] [INFO] [1795274410.664018122] [controller_manager]: Loading controller : 'arm_controller' of type 'joint_trajectory_controller/JointTrajectoryController'
+[ros2_control_node-2] [INFO] [1795274410.664108868] [controller_manager]: Loading controller 'arm_controller'
+[ros2_control_node-2] [INFO] [1795274410.664543515] [controller_manager]: Controller 'arm_controller' node arguments: '--ros-args --params-file /home/ylnn/DMArmx_learning/install/dm_armx_bringup/share/dm_armx_bringup/config/ros2_controllers.yaml'
+[spawner-4] [INFO] [1795274410.686758701] [spawner_arm_controller]: Loaded arm_controller
+[ros2_control_node-2] [INFO] [1795274410.689578145] [controller_manager]: Configuring controller: 'arm_controller'
+[ros2_control_node-2] [INFO] [1795274410.689918404] [arm_controller]: No specific joint names are used for command interfaces. Using 'joints' parameter.
+[ros2_control_node-2] [INFO] [1795274410.689952825] [arm_controller]: Command interfaces are [position] and state interfaces are [position velocity].
+[ros2_control_node-2] [INFO] [1795274410.689973360] [arm_controller]: Using 'splines' interpolation method.
+[ros2_control_node-2] [INFO] [1795274410.692075180] [arm_controller]: Action status changes will be monitored at 20.00 Hz.
+[ros2_control_node-2] [INFO] [1795274410.698898045] [arm_controller]: Setting initial scaling factor to 1.000000
+[ros2_control_node-2] [INFO] [1795274410.698948073] [arm_controller]: No scaling interface set. This controller will not read speed scaling from the hardware.
+[ros2_control_node-2] [INFO] [1795274410.708638659] [controller_manager]: Activating controllers: [ arm_controller ]
+[ros2_control_node-2] [INFO] [1795274410.714041308] [controller_manager]: Requested controller switch from non-realtime loop
+[ros2_control_node-2] [INFO] [1795274410.714437701] [controller_manager]: Successfully switched controllers!
+[spawner-4] [INFO] [1795274410.726392885] [spawner_arm_controller]: Configured and activated arm_controller
+[INFO] [spawner-4]: process has finished cleanly [pid 211256]
+[spawner-6] [INFO] [1795274411.491158039] [spawner_gripper_force_controller]: waiting for service /controller_manager/list_controllers to become available...
+[spawner-6] [INFO] [1795274412.562907736] [spawner_gripper_force_controller]: Setting controller param "params_file" to "['/home/ylnn/DMArmx_learning/install/dm_armx_bringup/share/dm_armx_bringup/config/ros2_controllers.yaml']" for gripper_force_controller
+[ros2_control_node-2] [INFO] [1795274412.573919691] [controller_manager]: Loading controller : 'gripper_force_controller' of type 'forward_command_controller/ForwardCommandController'
+[ros2_control_node-2] [INFO] [1795274412.574069061] [controller_manager]: Loading controller 'gripper_force_controller'
+[ros2_control_node-2] [INFO] [1795274412.576752010] [controller_manager]: Controller 'gripper_force_controller' node arguments: '--ros-args --params-file /home/ylnn/DMArmx_learning/install/dm_armx_bringup/share/dm_armx_bringup/config/ros2_controllers.yaml'
+[spawner-6] [INFO] [1795274412.596322697] [spawner_gripper_force_controller]: Loaded gripper_force_controller
+[ros2_control_node-2] [INFO] [1795274412.598591349] [controller_manager]: Configuring controller: 'gripper_force_controller'
+[ros2_control_node-2] [INFO] [1795274412.600037796] [gripper_force_controller]: configure successful
+[ros2_control_node-2] [INFO] [1795274412.607478015] [controller_manager]: Activating controllers: [ gripper_force_controller ]
+[ros2_control_node-2] [INFO] [1795274412.614002516] [controller_manager]: Requested controller switch from non-realtime loop
+[ros2_control_node-2] [INFO] [1795274412.614138791] [gripper_force_controller]: activate successful
+[ros2_control_node-2] [INFO] [1795274412.614186469] [controller_manager]: Successfully switched controllers!
+[spawner-6] [INFO] [1795274412.626476236] [spawner_gripper_force_controller]: Configured and activated gripper_force_controller
+[move_group-8] [INFO] [1795274412.874473420] [move_group.moveit.moveit.ros.planning_scene_monitor]: Publishing maintained planning scene on 'monitored_planning_scene'
+[move_group-8] [INFO] [1795274412.874766472] [move_group.moveit.moveit.ros.moveit_cpp]: Listening to 'joint_states' for joint states
+[move_group-8] [INFO] [1795274412.876475207] [move_group.moveit.moveit.ros.current_state_monitor]: Listening to joint states on topic 'joint_states'
+[move_group-8] [INFO] [1795274412.877060339] [move_group.moveit.moveit.ros.planning_scene_monitor]: Listening to '/attached_collision_object' for attached collision objects
+[move_group-8] [INFO] [1795274412.877076977] [move_group.moveit.moveit.ros.planning_scene_monitor]: Stopping existing planning scene publisher.
+[move_group-8] [INFO] [1795274412.877210543] [move_group.moveit.moveit.ros.planning_scene_monitor]: Stopped publishing maintained planning scene.
+[move_group-8] [INFO] [1795274412.877692183] [move_group.moveit.moveit.ros.planning_scene_monitor]: Publishing maintained planning scene on 'monitored_planning_scene'
+[move_group-8] [INFO] [1795274412.877796873] [move_group.moveit.moveit.ros.planning_scene_monitor]: Starting planning scene monitor
+[move_group-8] [INFO] [1795274412.878279666] [move_group.moveit.moveit.ros.planning_scene_monitor]: Listening to '/planning_scene'
+[move_group-8] [INFO] [1795274412.878295374] [move_group.moveit.moveit.ros.planning_scene_monitor]: Starting world geometry update monitor for collision objects, attached objects, octomap updates.
+[move_group-8] [INFO] [1795274412.879545590] [move_group.moveit.moveit.ros.planning_scene_monitor]: Listening to 'collision_object'
+[move_group-8] [INFO] [1795274412.880160439] [move_group.moveit.moveit.ros.planning_scene_monitor]: Listening to 'planning_scene_world' for planning scene world geometry
+[move_group-8] [WARN] [1795274412.880507442] [move_group.moveit.moveit.ros.occupancy_map_monitor]: Resolution not specified for Octomap. Assuming resolution = 0.1 instead
+[move_group-8] [ERROR] [1795274412.880529573] [move_group.moveit.moveit.ros.occupancy_map_monitor]: No 3D sensor plugin(s) defined for octomap updates
+[INFO] [spawner-6]: process has finished cleanly [pid 211260]
+[rviz2-9] [ERROR] [1795274413.018141735] [moveit_3617703205.moveit.ros.motion_planning_frame]: Action server: /recognize_objects not available
+[rviz2-9] [INFO] [1795274413.041674330] [moveit_3617703205.moveit.ros.motion_planning_frame]: MoveGroup namespace changed: / -> . Reloading params.
+[rviz2-9] [INFO] [1795274413.186190515] [moveit_3617703205.moveit.ros.rdf_loader]: Loaded robot model in 0.0674133 seconds
+[rviz2-9] [INFO] [1795274413.186303007] [moveit_3617703205.moveit.core.robot_model]: Loading robot model 'DM_Armx'...
+[rviz2-9] [WARN] [1795274414.207328457] [moveit_3617703205.moveit.ros.robot_model_loader]: No kinematics plugins defined. Fill and load kinematics.yaml!
+[rviz2-9] [INFO] [1795274417.472050611] [moveit_3617703205.moveit.ros.planning_scene_monitor]: Starting planning scene monitor
+[rviz2-9] [INFO] [1795274417.473371820] [moveit_3617703205.moveit.ros.planning_scene_monitor]: Listening to '/monitored_planning_scene'
+[rviz2-9] [INFO] [1795274422.740406604] [interactive_marker_display_97169344315664]: Connected on namespace: /rviz_moveit_motion_planning_display/robot_interaction_interactive_marker_topic
+[rviz2-9] [INFO] [1795274422.745302411] [moveit_3617703205.moveit.ros.robot_interaction]: No active joints or end effectors found for group 'arm'. Make sure that kinematics.yaml is loaded in this node's namespace.
+[rviz2-9] [WARN] [1795274422.745697061] [kdl_parser]: The root link base_link has an inertia specified in the URDF, but KDL does not support a root link with an inertia.  As a workaround, you can add an extra dummy link to your URDF.
+[rviz2-9] [INFO] [1795274422.745860029] [moveit_3617703205.moveit.ros.robot_interaction]: No active joints or end effectors found for group 'arm'. Make sure that kinematics.yaml is loaded in this node's namespace.
+[rviz2-9] [INFO] [1795274422.790101846] [interactive_marker_display_97169344315664]: Sending request for interactive markers
+[rviz2-9] [INFO] [1795274422.824795682] [interactive_marker_display_97169344315664]: Service response received for initialization
+[move_group-8] [INFO] [1795274422.942483789] [move_group.moveit.moveit.planners.pilz.joint_limits_aggregator]: Reading limits from namespace robot_description_planning
+[move_group-8] [INFO] [1795274422.944913280] [move_group.moveit.moveit.planners.pilz.command_planner]: Available plugins: pilz_industrial_motion_planner/PlanningContextLoaderCIRC pilz_industrial_motion_planner/PlanningContextLoaderLIN pilz_industrial_motion_planner/PlanningContextLoaderPTP pilz_industrial_motion_planner/PlanningContextLoaderPolyline 
+[move_group-8] [INFO] [1795274422.944945439] [move_group.moveit.moveit.planners.pilz.command_planner]: About to load: pilz_industrial_motion_planner/PlanningContextLoaderCIRC
+[move_group-8] [INFO] [1795274422.947484254] [move_group.moveit.moveit.planners.pilz.command_planner]: Registered Algorithm [CIRC]
+[move_group-8] [INFO] [1795274422.947506827] [move_group.moveit.moveit.planners.pilz.command_planner]: About to load: pilz_industrial_motion_planner/PlanningContextLoaderLIN
+[move_group-8] [INFO] [1795274422.949158056] [move_group.moveit.moveit.planners.pilz.command_planner]: Registered Algorithm [LIN]
+[move_group-8] [INFO] [1795274422.949176619] [move_group.moveit.moveit.planners.pilz.command_planner]: About to load: pilz_industrial_motion_planner/PlanningContextLoaderPTP
+[move_group-8] [INFO] [1795274422.950737387] [move_group.moveit.moveit.planners.pilz.command_planner]: Registered Algorithm [PTP]
+[move_group-8] [INFO] [1795274422.950756890] [move_group.moveit.moveit.planners.pilz.command_planner]: About to load: pilz_industrial_motion_planner/PlanningContextLoaderPolyline
+[move_group-8] [INFO] [1795274422.952355141] [move_group.moveit.moveit.planners.pilz.command_planner]: Registered Algorithm [POLYLINE]
+[move_group-8] [INFO] [1795274422.952378210] [move_group.moveit.moveit.ros.planning_pipeline]: Successfully loaded planner 'Pilz Industrial Motion Planner'
+[move_group-8] [INFO] [1795274422.954401529] [move_group]: Try loading adapter 'default_planning_request_adapters/ResolveConstraintFrames'
+[move_group-8] [INFO] [1795274422.955862260] [move_group]: Loaded adapter 'default_planning_request_adapters/ResolveConstraintFrames'
+[move_group-8] [INFO] [1795274422.955875818] [move_group]: Try loading adapter 'default_planning_request_adapters/ValidateWorkspaceBounds'
+[move_group-8] [INFO] [1795274422.956034902] [move_group]: Loaded adapter 'default_planning_request_adapters/ValidateWorkspaceBounds'
+[move_group-8] [INFO] [1795274422.956043974] [move_group]: Try loading adapter 'default_planning_request_adapters/CheckStartStateBounds'
+[move_group-8] [INFO] [1795274422.956069940] [move_group]: Loaded adapter 'default_planning_request_adapters/CheckStartStateBounds'
+[move_group-8] [INFO] [1795274422.956075787] [move_group]: Try loading adapter 'default_planning_request_adapters/CheckStartStateCollision'
+[move_group-8] [INFO] [1795274422.956096717] [move_group]: Loaded adapter 'default_planning_request_adapters/CheckStartStateCollision'
+[move_group-8] [INFO] [1795274422.958054900] [move_group]: Try loading adapter 'default_planning_response_adapters/ValidateSolution'
+[move_group-8] [INFO] [1795274422.967488296] [move_group]: Loaded adapter 'default_planning_response_adapters/ValidateSolution'
+[move_group-8] [INFO] [1795274422.967527455] [move_group]: Try loading adapter 'default_planning_response_adapters/DisplayMotionPath'
+[move_group-8] [INFO] [1795274422.969324253] [move_group]: Loaded adapter 'default_planning_response_adapters/DisplayMotionPath'
+[move_group-8] [INFO] [1795274422.979828628] [move_group.moveit.moveit.ros.planning_pipeline]: Successfully loaded planner 'CHOMP'
+[move_group-8] [INFO] [1795274422.981784975] [move_group]: Try loading adapter 'default_planning_request_adapters/ResolveConstraintFrames'
+[move_group-8] [INFO] [1795274422.981997715] [move_group]: Loaded adapter 'default_planning_request_adapters/ResolveConstraintFrames'
+[move_group-8] [INFO] [1795274422.982006866] [move_group]: Try loading adapter 'default_planning_request_adapters/ValidateWorkspaceBounds'
+[move_group-8] [INFO] [1795274422.982213971] [move_group]: Loaded adapter 'default_planning_request_adapters/ValidateWorkspaceBounds'
+[move_group-8] [INFO] [1795274422.982222243] [move_group]: Try loading adapter 'default_planning_request_adapters/CheckStartStateBounds'
+[move_group-8] [INFO] [1795274422.982248106] [move_group]: Loaded adapter 'default_planning_request_adapters/CheckStartStateBounds'
+[move_group-8] [INFO] [1795274422.982253817] [move_group]: Try loading adapter 'default_planning_request_adapters/CheckStartStateCollision'
+[move_group-8] [INFO] [1795274422.982324547] [move_group]: Loaded adapter 'default_planning_request_adapters/CheckStartStateCollision'
+[move_group-8] [INFO] [1795274422.984101491] [move_group]: Try loading adapter 'default_planning_response_adapters/AddTimeOptimalParameterization'
+[move_group-8] [INFO] [1795274422.984565510] [move_group]: Loaded adapter 'default_planning_response_adapters/AddTimeOptimalParameterization'
+[move_group-8] [INFO] [1795274422.984577079] [move_group]: Try loading adapter 'default_planning_response_adapters/ValidateSolution'
+[move_group-8] [INFO] [1795274422.985469760] [move_group]: Loaded adapter 'default_planning_response_adapters/ValidateSolution'
+[move_group-8] [INFO] [1795274422.985491286] [move_group]: Try loading adapter 'default_planning_response_adapters/DisplayMotionPath'
+[move_group-8] [INFO] [1795274422.986071138] [move_group]: Loaded adapter 'default_planning_response_adapters/DisplayMotionPath'
+[move_group-8] [INFO] [1795274422.992745915] [move_group.moveit.moveit.ros.planning_pipeline]: Successfully loaded planner 'STOMP'
+[move_group-8] [INFO] [1795274422.994789445] [move_group]: Try loading adapter 'default_planning_request_adapters/ResolveConstraintFrames'
+[move_group-8] [INFO] [1795274422.995011117] [move_group]: Loaded adapter 'default_planning_request_adapters/ResolveConstraintFrames'
+[move_group-8] [INFO] [1795274422.995020118] [move_group]: Try loading adapter 'default_planning_request_adapters/ValidateWorkspaceBounds'
+[move_group-8] [INFO] [1795274422.995145256] [move_group]: Loaded adapter 'default_planning_request_adapters/ValidateWorkspaceBounds'
+[move_group-8] [INFO] [1795274422.995152767] [move_group]: Try loading adapter 'default_planning_request_adapters/CheckStartStateBounds'
+[move_group-8] [INFO] [1795274422.995178305] [move_group]: Loaded adapter 'default_planning_request_adapters/CheckStartStateBounds'
+[move_group-8] [INFO] [1795274422.995183966] [move_group]: Try loading adapter 'default_planning_request_adapters/CheckStartStateCollision'
+[move_group-8] [INFO] [1795274422.995198819] [move_group]: Loaded adapter 'default_planning_request_adapters/CheckStartStateCollision'
+[move_group-8] [INFO] [1795274422.997020885] [move_group]: Try loading adapter 'default_planning_response_adapters/AddTimeOptimalParameterization'
+[move_group-8] [INFO] [1795274422.997347294] [move_group]: Loaded adapter 'default_planning_response_adapters/AddTimeOptimalParameterization'
+[move_group-8] [INFO] [1795274422.997357680] [move_group]: Try loading adapter 'default_planning_response_adapters/ValidateSolution'
+[move_group-8] [INFO] [1795274422.998046211] [move_group]: Loaded adapter 'default_planning_response_adapters/ValidateSolution'
+[move_group-8] [INFO] [1795274422.998058190] [move_group]: Try loading adapter 'default_planning_response_adapters/DisplayMotionPath'
+[move_group-8] [INFO] [1795274422.998584976] [move_group]: Loaded adapter 'default_planning_response_adapters/DisplayMotionPath'
+[move_group-8] [INFO] [1795274423.031183481] [move_group.moveit.moveit.ros.planning_pipeline]: Successfully loaded planner 'OMPL'
+[move_group-8] [INFO] [1795274423.033313003] [move_group]: Try loading adapter 'default_planning_request_adapters/ResolveConstraintFrames'
+[move_group-8] [INFO] [1795274423.033540879] [move_group]: Loaded adapter 'default_planning_request_adapters/ResolveConstraintFrames'
+[move_group-8] [INFO] [1795274423.033550154] [move_group]: Try loading adapter 'default_planning_request_adapters/ValidateWorkspaceBounds'
+[move_group-8] [INFO] [1795274423.033809247] [move_group]: Loaded adapter 'default_planning_request_adapters/ValidateWorkspaceBounds'
+[move_group-8] [INFO] [1795274423.033817252] [move_group]: Try loading adapter 'default_planning_request_adapters/CheckStartStateBounds'
+[move_group-8] [INFO] [1795274423.033843533] [move_group]: Loaded adapter 'default_planning_request_adapters/CheckStartStateBounds'
+[move_group-8] [INFO] [1795274423.033850021] [move_group]: Try loading adapter 'default_planning_request_adapters/CheckStartStateCollision'
+[move_group-8] [INFO] [1795274423.033867864] [move_group]: Loaded adapter 'default_planning_request_adapters/CheckStartStateCollision'
+[move_group-8] [INFO] [1795274423.035827844] [move_group]: Try loading adapter 'default_planning_response_adapters/AddTimeOptimalParameterization'
+[move_group-8] [INFO] [1795274423.036231335] [move_group]: Loaded adapter 'default_planning_response_adapters/AddTimeOptimalParameterization'
+[move_group-8] [INFO] [1795274423.036240954] [move_group]: Try loading adapter 'default_planning_response_adapters/ValidateSolution'
+[move_group-8] [INFO] [1795274423.037181437] [move_group]: Loaded adapter 'default_planning_response_adapters/ValidateSolution'
+[move_group-8] [INFO] [1795274423.037200385] [move_group]: Try loading adapter 'default_planning_response_adapters/DisplayMotionPath'
+[move_group-8] [INFO] [1795274423.037764330] [move_group]: Loaded adapter 'default_planning_response_adapters/DisplayMotionPath'
+[move_group-8] [INFO] [1795274423.092923533] [move_group.moveit.moveit.plugins.simple_controller_manager]: Added FollowJointTrajectory controller for arm_controller
+[move_group-8] [INFO] [1795274423.096083003] [move_group.moveit.moveit.plugins.simple_controller_manager]: Added FollowJointTrajectory controller for gripper_controller
+[move_group-8] [INFO] [1795274423.096368534] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 2 controllers in list
+[move_group-8] [INFO] [1795274423.096403253] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 2 controllers in list
+[move_group-8] [INFO] [1795274423.096923904] [move_group.moveit.moveit.ros.trajectory_execution_manager]: Trajectory execution is managing controllers
+[move_group-8] [INFO] [1795274423.096943396] [move_group]: MoveGroup debug mode is ON
+[rviz2-9] [INFO] [1795274423.125116667] [moveit_3617703205.moveit.ros.motion_planning_frame]: group arm
+[rviz2-9] [INFO] [1795274423.125180997] [moveit_3617703205.moveit.ros.motion_planning_frame]: Constructing new MoveGroup connection for group 'arm' in namespace ''
+[move_group-8] [INFO] [1795274423.149398968] [move_group.moveit.moveit.planners.pilz.move_group_sequence_action]: initialize move group sequence action
+[move_group-8] [INFO] [1795274423.156635463] [move_group.moveit.moveit.planners.pilz.joint_limits_aggregator]: Reading limits from namespace robot_description_planning
+[move_group-8] [INFO] [1795274423.156970140] [move_group.moveit.moveit.planners.pilz.joint_limits_aggregator]: Reading limits from namespace robot_description_planning
+[move_group-8] [INFO] [1795274423.158562526] [move_group.moveit.moveit.ros.move_group.executable]: 
+[move_group-8] 
+[move_group-8] ********************************************************
+[move_group-8] * MoveGroup using: 
+[move_group-8] *     - apply_planning_scene_service
+[move_group-8] *     - clear_octomap_service
+[move_group-8] *     - get_group_urdf
+[move_group-8] *     - load_geometry_from_file
+[move_group-8] *     - CartesianPathService
+[move_group-8] *     - execute_trajectory_action
+[move_group-8] *     - get_planning_scene_service
+[move_group-8] *     - kinematics_service
+[move_group-8] *     - move_action
+[move_group-8] *     - motion_plan_service
+[move_group-8] *     - query_planners_service
+[move_group-8] *     - state_validation_service
+[move_group-8] *     - save_geometry_to_file
+[move_group-8] *     - SequenceAction
+[move_group-8] *     - SequenceService
+[move_group-8] ********************************************************
+[move_group-8] 
+[move_group-8] [INFO] [1795274423.158618515] [move_group.moveit.moveit.ros.move_group.context]: MoveGroup context using pipeline ompl
+[move_group-8] [INFO] [1795274423.158634595] [move_group.moveit.moveit.ros.move_group.context]: MoveGroup context initialization complete
+[move_group-8] [96mLoading 'move_group/ApplyPlanningSceneService'...[0m
+[move_group-8] [96mLoading 'move_group/ClearOctomapService'...[0m
+[move_group-8] [96mLoading 'move_group/GetUrdfService'...[0m
+[move_group-8] [96mLoading 'move_group/LoadGeometryFromFileService'...[0m
+[move_group-8] [96mLoading 'move_group/MoveGroupCartesianPathService'...[0m
+[move_group-8] [96mLoading 'move_group/MoveGroupExecuteTrajectoryAction'...[0m
+[move_group-8] [96mLoading 'move_group/MoveGroupGetPlanningSceneService'...[0m
+[move_group-8] [96mLoading 'move_group/MoveGroupKinematicsService'...[0m
+[move_group-8] [96mLoading 'move_group/MoveGroupMoveAction'...[0m
+[move_group-8] [96mLoading 'move_group/MoveGroupPlanService'...[0m
+[move_group-8] [96mLoading 'move_group/MoveGroupQueryPlannersService'...[0m
+[move_group-8] [96mLoading 'move_group/MoveGroupStateValidationService'...[0m
+[move_group-8] [96mLoading 'move_group/SaveGeometryToFileService'...[0m
+[move_group-8] [96mLoading 'pilz_industrial_motion_planner/MoveGroupSequenceAction'...[0m
+[move_group-8] [96mLoading 'pilz_industrial_motion_planner/MoveGroupSequenceService'...[0m
+[move_group-8] 
+[move_group-8] [92mYou can start planning now![0m
+[move_group-8] 
+[rviz2-9] [INFO] [1795274423.251202730] [moveit_3617703205.moveit.ros.move_group_interface]: Ready to take commands for planning group arm.
+[rviz2-9] [INFO] [1795274423.252019657] [moveit_3617703205.moveit.ros.motion_planning_frame]: group arm
+[move_group-8] [INFO] [1795274545.261521851] [move_group.moveit.moveit.ros.move_group.clear_octomap_service]: Execution request received
+[move_group-8] [INFO] [1795274545.261640094] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 2 controllers in list
+[move_group-8] [INFO] [1795274545.261679112] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 2 controllers in list
+[move_group-8] [INFO] [1795274545.261786095] [move_group.moveit.moveit.ros.trajectory_execution_manager]: Validating trajectory with allowed_start_tolerance 0.1
+[move_group-8] [INFO] [1795274545.264739265] [move_group.moveit.moveit.ros.trajectory_execution_manager]: Starting trajectory execution ...
+[move_group-8] [INFO] [1795274545.264931900] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 2 controllers in list
+[move_group-8] [INFO] [1795274545.264968705] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 2 controllers in list
+[move_group-8] [INFO] [1795274545.265254751] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: sending trajectory to arm_controller
+[ros2_control_node-2] [INFO] [1795274545.265767841] [arm_controller]: Received new action goal
+[ros2_control_node-2] [INFO] [1795274545.265823720] [arm_controller]: Accepted new action goal
+[move_group-8] [INFO] [1795274545.266078904] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: arm_controller started execution
+[move_group-8] [INFO] [1795274545.266119230] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: Goal request accepted!
+[ros2_control_node-2] [INFO] [1795274546.313997699] [arm_controller]: Goal reached, success!
+[move_group-8] [INFO] [1795274546.317008587] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: Controller 'arm_controller' successfully finished
+[move_group-8] [INFO] [1795274546.344420678] [move_group.moveit.moveit.ros.trajectory_execution_manager]: Completed trajectory execution with status SUCCEEDED ...
+[move_group-8] [INFO] [1795274546.344671700] [move_group.moveit.moveit.ros.move_group.clear_octomap_service]: Execution completed: SUCCEEDED
+[move_group-8] [WARN] [1795274546.344843301] [rclcpp_action]: publish_feedback() called on a goal handle not in executing state, ignoring
+[move_group-8] [INFO] [1795274546.346753140] [move_group.moveit.moveit.ros.move_group.clear_octomap_service]: Execution request received
+[move_group-8] [INFO] [1795274546.346864630] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 2 controllers in list
+[move_group-8] [INFO] [1795274546.346900466] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 2 controllers in list
+[move_group-8] [INFO] [1795274546.347049439] [move_group.moveit.moveit.ros.trajectory_execution_manager]: Validating trajectory with allowed_start_tolerance 0.1
+[move_group-8] [INFO] [1795274546.354773810] [move_group.moveit.moveit.ros.trajectory_execution_manager]: Starting trajectory execution ...
+[move_group-8] [INFO] [1795274546.354895284] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 2 controllers in list
+[move_group-8] [INFO] [1795274546.354931474] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 2 controllers in list
+[move_group-8] [INFO] [1795274546.355354933] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: sending trajectory to arm_controller
+[ros2_control_node-2] [INFO] [1795274546.356161953] [arm_controller]: Received new action goal
+[ros2_control_node-2] [INFO] [1795274546.356290936] [arm_controller]: Accepted new action goal
+[move_group-8] [INFO] [1795274546.356713400] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: arm_controller started execution
+[move_group-8] [INFO] [1795274546.356744270] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: Goal request accepted!
+[ros2_control_node-2] [INFO] [1795274549.953904788] [arm_controller]: Goal reached, success!
+[move_group-8] [INFO] [1795274549.957321542] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: Controller 'arm_controller' successfully finished
+[move_group-8] [INFO] [1795274549.984623470] [move_group.moveit.moveit.ros.trajectory_execution_manager]: Completed trajectory execution with status SUCCEEDED ...
+[move_group-8] [INFO] [1795274549.984953584] [move_group.moveit.moveit.ros.move_group.clear_octomap_service]: Execution completed: SUCCEEDED
+[move_group-8] [WARN] [1795274549.985189674] [rclcpp_action]: publish_feedback() called on a goal handle not in executing state, ignoring
+[move_group-8] [INFO] [1795274549.987185535] [move_group.moveit.moveit.ros.move_group.clear_octomap_service]: Execution request received
+[move_group-8] [INFO] [1795274549.987311787] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 2 controllers in list
+[move_group-8] [INFO] [1795274549.987344976] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 2 controllers in list
+[move_group-8] [INFO] [1795274549.987603768] [move_group.moveit.moveit.ros.trajectory_execution_manager]: Validating trajectory with allowed_start_tolerance 0.1
+[move_group-8] [ERROR] [1795274549.994420975] [move_group.moveit.moveit.ros.trajectory_execution_manager]: Invalid Trajectory: start point deviates from current robot state more than 0.1 at joint 'joint2'.
+[move_group-8] Enable DEBUG for detailed state info.
+[move_group-8] [INFO] [1795274549.994600275] [move_group.moveit.moveit.ros.move_group.clear_octomap_service]: Execution completed: ABORTED
+[move_group-8] [WARN] [1795274549.994721327] [rclcpp_action]: publish_feedback() called on a goal handle not in executing state, ignoring
+[move_group-8] [INFO] [1795274990.857407713] [move_group.moveit.moveit.ros.move_group.clear_octomap_service]: Execution request received
+[move_group-8] [INFO] [1795274990.857534234] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 2 controllers in list
+[move_group-8] [INFO] [1795274990.857568368] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 2 controllers in list
+[move_group-8] [INFO] [1795274990.857701559] [move_group.moveit.moveit.ros.trajectory_execution_manager]: Validating trajectory with allowed_start_tolerance 0.1
+[move_group-8] [INFO] [1795274990.864782251] [move_group.moveit.moveit.ros.trajectory_execution_manager]: Starting trajectory execution ...
+[move_group-8] [INFO] [1795274990.864954615] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 2 controllers in list
+[move_group-8] [INFO] [1795274990.864993086] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 2 controllers in list
+[move_group-8] [INFO] [1795274990.865310891] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: sending trajectory to arm_controller
+[ros2_control_node-2] [INFO] [1795274990.865733541] [arm_controller]: Received new action goal
+[ros2_control_node-2] [INFO] [1795274990.865810852] [arm_controller]: Accepted new action goal
+[move_group-8] [INFO] [1795274990.866121437] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: arm_controller started execution
+[move_group-8] [INFO] [1795274990.866149112] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: Goal request accepted!
+[ros2_control_node-2] [INFO] [1795274994.463937233] [arm_controller]: Goal reached, success!
+[move_group-8] [INFO] [1795274994.466855534] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: Controller 'arm_controller' successfully finished
+[move_group-8] [INFO] [1795274994.494636763] [move_group.moveit.moveit.ros.trajectory_execution_manager]: Completed trajectory execution with status SUCCEEDED ...
+[move_group-8] [INFO] [1795274994.494939111] [move_group.moveit.moveit.ros.move_group.clear_octomap_service]: Execution completed: SUCCEEDED
+[move_group-8] [WARN] [1795274994.495155298] [rclcpp_action]: publish_feedback() called on a goal handle not in executing state, ignoring
+[move_group-8] [INFO] [1795274997.513324205] [move_group.moveit.moveit.ros.move_group.clear_octomap_service]: Execution request received
+[move_group-8] [INFO] [1795274997.513437026] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 2 controllers in list
+[move_group-8] [INFO] [1795274997.513488244] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 2 controllers in list
+[move_group-8] [INFO] [1795274997.513625349] [move_group.moveit.moveit.ros.trajectory_execution_manager]: Validating trajectory with allowed_start_tolerance 0.1
+[move_group-8] [INFO] [1795274997.514409027] [move_group.moveit.moveit.ros.trajectory_execution_manager]: Starting trajectory execution ...
+[move_group-8] [INFO] [1795274997.514557114] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 2 controllers in list
+[move_group-8] [INFO] [1795274997.514597947] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 2 controllers in list
+[move_group-8] [INFO] [1795274997.515051915] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: sending trajectory to arm_controller
+[ros2_control_node-2] [INFO] [1795274997.515713809] [arm_controller]: Received new action goal
+[ros2_control_node-2] [INFO] [1795274997.515785429] [arm_controller]: Accepted new action goal
+[move_group-8] [INFO] [1795274997.516260016] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: arm_controller started execution
+[move_group-8] [INFO] [1795274997.516325106] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: Goal request accepted!
+[ros2_control_node-2] [INFO] [1795275001.113984226] [arm_controller]: Goal reached, success!
+[move_group-8] [INFO] [1795275001.116621907] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: Controller 'arm_controller' successfully finished
+[move_group-8] [INFO] [1795275001.144576096] [move_group.moveit.moveit.ros.trajectory_execution_manager]: Completed trajectory execution with status SUCCEEDED ...
+[move_group-8] [INFO] [1795275001.144958467] [move_group.moveit.moveit.ros.move_group.clear_octomap_service]: Execution completed: SUCCEEDED
+[move_group-8] [WARN] [1795275001.145179747] [rclcpp_action]: publish_feedback() called on a goal handle not in executing state, ignoring
+[move_group-8] [INFO] [1795275004.164353573] [move_group.moveit.moveit.ros.move_group.clear_octomap_service]: Execution request received
+[move_group-8] [INFO] [1795275004.164515036] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 2 controllers in list
+[move_group-8] [INFO] [1795275004.164551321] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 2 controllers in list
+[move_group-8] [INFO] [1795275004.164756045] [move_group.moveit.moveit.ros.trajectory_execution_manager]: Validating trajectory with allowed_start_tolerance 0.1
+[move_group-8] [INFO] [1795275004.174995046] [move_group.moveit.moveit.ros.trajectory_execution_manager]: Starting trajectory execution ...
+[move_group-8] [INFO] [1795275004.175153908] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 2 controllers in list
+[move_group-8] [INFO] [1795275004.175196430] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 2 controllers in list
+[move_group-8] [INFO] [1795275004.175660803] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: sending trajectory to arm_controller
+[ros2_control_node-2] [INFO] [1795275004.176745464] [arm_controller]: Received new action goal
+[ros2_control_node-2] [INFO] [1795275004.176863818] [arm_controller]: Accepted new action goal
+[move_group-8] [INFO] [1795275004.177380836] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: arm_controller started execution
+[move_group-8] [INFO] [1795275004.177416103] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: Goal request accepted!
+[ros2_control_node-2] [INFO] [1795275023.123915428] [arm_controller]: Goal reached, success!
+[move_group-8] [INFO] [1795275023.127958607] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: Controller 'arm_controller' successfully finished
+[move_group-8] [INFO] [1795275023.164658652] [move_group.moveit.moveit.ros.trajectory_execution_manager]: Completed trajectory execution with status SUCCEEDED ...
+[move_group-8] [INFO] [1795275023.165052815] [move_group.moveit.moveit.ros.move_group.clear_octomap_service]: Execution completed: SUCCEEDED
+[move_group-8] [WARN] [1795275023.165274543] [rclcpp_action]: publish_feedback() called on a goal handle not in executing state, ignoring
+[move_group-8] [INFO] [1795275026.183159375] [move_group.moveit.moveit.ros.move_group.clear_octomap_service]: Execution request received
+[move_group-8] [INFO] [1795275026.183269323] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 2 controllers in list
+[move_group-8] [INFO] [1795275026.183300801] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 2 controllers in list
+[move_group-8] [INFO] [1795275026.183419587] [move_group.moveit.moveit.ros.trajectory_execution_manager]: Validating trajectory with allowed_start_tolerance 0.1
+[move_group-8] [INFO] [1795275026.184639064] [move_group.moveit.moveit.ros.trajectory_execution_manager]: Starting trajectory execution ...
+[move_group-8] [INFO] [1795275026.184754373] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 2 controllers in list
+[move_group-8] [INFO] [1795275026.184791185] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 2 controllers in list
+[move_group-8] [INFO] [1795275026.185130252] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: sending trajectory to arm_controller
+[ros2_control_node-2] [INFO] [1795275026.185502548] [arm_controller]: Received new action goal
+[ros2_control_node-2] [INFO] [1795275026.185620156] [arm_controller]: Accepted new action goal
+[move_group-8] [INFO] [1795275026.185924880] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: arm_controller started execution
+[move_group-8] [INFO] [1795275026.185954200] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: Goal request accepted!
+[ros2_control_node-2] [INFO] [1795275030.573968356] [arm_controller]: Goal reached, success!
+[move_group-8] [INFO] [1795275030.586565283] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: Controller 'arm_controller' successfully finished
+[move_group-8] [INFO] [1795275030.624471817] [move_group.moveit.moveit.ros.trajectory_execution_manager]: Completed trajectory execution with status SUCCEEDED ...
+[move_group-8] [INFO] [1795275030.624793849] [move_group.moveit.moveit.ros.move_group.clear_octomap_service]: Execution completed: SUCCEEDED
+[move_group-8] [WARN] [1795275030.624996402] [rclcpp_action]: publish_feedback() called on a goal handle not in executing state, ignoring
+[ros2_control_node-2] [INFO] [1795275033.645085202] [gripper_controller]: Received new action goal
+[ros2_control_node-2] [INFO] [1795275033.645156068] [gripper_controller]: Accepted new action goal
+[ros2_control_node-2] [INFO] [1795275033.645437353] [gripper_controller]: Received new action goal
+[ros2_control_node-2] [INFO] [1795275033.645519337] [gripper_controller]: Accepted new action goal
+[ros2_control_node-2] [INFO] [1795275033.646556234] [gripper_controller]: Got request to cancel goal
+[ros2_control_node-2] [INFO] [1795275033.646603005] [gripper_controller]: Canceling active action goal because cancel callback received.
+[move_group-8] [INFO] [1795275033.647330689] [move_group.moveit.moveit.ros.move_group.clear_octomap_service]: Execution request received
+[move_group-8] [INFO] [1795275033.647422776] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 2 controllers in list
+[move_group-8] [INFO] [1795275033.647470780] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 2 controllers in list
+[move_group-8] [INFO] [1795275033.647595181] [move_group.moveit.moveit.ros.trajectory_execution_manager]: Validating trajectory with allowed_start_tolerance 0.1
+[move_group-8] [INFO] [1795275033.654455436] [move_group.moveit.moveit.ros.trajectory_execution_manager]: Starting trajectory execution ...
+[move_group-8] [INFO] [1795275033.654574463] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 2 controllers in list
+[move_group-8] [INFO] [1795275033.654618828] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 2 controllers in list
+[move_group-8] [INFO] [1795275033.654946187] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: sending trajectory to arm_controller
+[ros2_control_node-2] [INFO] [1795275033.655600959] [arm_controller]: Received new action goal
+[ros2_control_node-2] [INFO] [1795275033.655713134] [arm_controller]: Accepted new action goal
+[move_group-8] [INFO] [1795275033.656154349] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: arm_controller started execution
+[move_group-8] [INFO] [1795275033.656182284] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: Goal request accepted!
+[ros2_control_node-2] [INFO] [1795275037.274012103] [arm_controller]: Goal reached, success!
+[move_group-8] [INFO] [1795275037.306687656] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: Controller 'arm_controller' successfully finished
+[move_group-8] [INFO] [1795275037.334294952] [move_group.moveit.moveit.ros.trajectory_execution_manager]: Completed trajectory execution with status SUCCEEDED ...
+[move_group-8] [INFO] [1795275037.334525986] [move_group.moveit.moveit.ros.move_group.clear_octomap_service]: Execution completed: SUCCEEDED
+[move_group-8] [WARN] [1795275037.334736858] [rclcpp_action]: publish_feedback() called on a goal handle not in executing state, ignoring
+[move_group-8] [INFO] [1795275040.353346530] [move_group.moveit.moveit.ros.move_group.clear_octomap_service]: Execution request received
+[move_group-8] [INFO] [1795275040.353516692] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 2 controllers in list
+[move_group-8] [INFO] [1795275040.353553192] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 2 controllers in list
+[move_group-8] [INFO] [1795275040.353868861] [move_group.moveit.moveit.ros.trajectory_execution_manager]: Validating trajectory with allowed_start_tolerance 0.1
+[move_group-8] [INFO] [1795275040.354424040] [move_group.moveit.moveit.ros.trajectory_execution_manager]: Starting trajectory execution ...
+[move_group-8] [INFO] [1795275040.354523015] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 2 controllers in list
+[move_group-8] [INFO] [1795275040.354562452] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 2 controllers in list
+[move_group-8] [INFO] [1795275040.355001493] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: sending trajectory to arm_controller
+[ros2_control_node-2] [INFO] [1795275040.355801983] [arm_controller]: Received new action goal
+[ros2_control_node-2] [INFO] [1795275040.355889566] [arm_controller]: Accepted new action goal
+[move_group-8] [INFO] [1795275040.356184671] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: arm_controller started execution
+[move_group-8] [INFO] [1795275040.356217516] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: Goal request accepted!
+[ros2_control_node-2] [INFO] [1795275064.413990322] [arm_controller]: Goal reached, success!
+[move_group-8] [INFO] [1795275064.456722394] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: Controller 'arm_controller' successfully finished
+[move_group-8] [INFO] [1795275064.484756276] [move_group.moveit.moveit.ros.trajectory_execution_manager]: Completed trajectory execution with status SUCCEEDED ...
+[move_group-8] [INFO] [1795275064.485124005] [move_group.moveit.moveit.ros.move_group.clear_octomap_service]: Execution completed: SUCCEEDED
+[move_group-8] [WARN] [1795275064.485362532] [rclcpp_action]: publish_feedback() called on a goal handle not in executing state, ignoring
+[move_group-8] [INFO] [1795275067.504190034] [move_group.moveit.moveit.ros.move_group.clear_octomap_service]: Execution request received
+[move_group-8] [INFO] [1795275067.504310584] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 2 controllers in list
+[move_group-8] [INFO] [1795275067.504343732] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 2 controllers in list
+[move_group-8] [INFO] [1795275067.504495498] [move_group.moveit.moveit.ros.trajectory_execution_manager]: Validating trajectory with allowed_start_tolerance 0.1
+[move_group-8] [INFO] [1795275067.515032327] [move_group.moveit.moveit.ros.trajectory_execution_manager]: Starting trajectory execution ...
+[move_group-8] [INFO] [1795275067.515183073] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 2 controllers in list
+[move_group-8] [INFO] [1795275067.515226375] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 2 controllers in list
+[move_group-8] [INFO] [1795275067.515681745] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: sending trajectory to arm_controller
+[ros2_control_node-2] [INFO] [1795275067.516230026] [arm_controller]: Received new action goal
+[ros2_control_node-2] [INFO] [1795275067.516299731] [arm_controller]: Accepted new action goal
+[move_group-8] [INFO] [1795275067.516828929] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: arm_controller started execution
+[move_group-8] [INFO] [1795275067.516864265] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: Goal request accepted!
+[ros2_control_node-2] [INFO] [1795275071.853936158] [arm_controller]: Goal reached, success!
+[move_group-8] [INFO] [1795275071.867375630] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: Controller 'arm_controller' successfully finished
+[move_group-8] [INFO] [1795275071.894391249] [move_group.moveit.moveit.ros.trajectory_execution_manager]: Completed trajectory execution with status SUCCEEDED ...
+[move_group-8] [INFO] [1795275071.894617453] [move_group.moveit.moveit.ros.move_group.clear_octomap_service]: Execution completed: SUCCEEDED
+[move_group-8] [WARN] [1795275071.894807134] [rclcpp_action]: publish_feedback() called on a goal handle not in executing state, ignoring
+[ros2_control_node-2] [INFO] [1795275074.913782815] [gripper_controller]: Received new action goal
+[ros2_control_node-2] [INFO] [1795275074.913872199] [gripper_controller]: Accepted new action goal
+[ros2_control_node-2] [INFO] [1795275074.914276484] [gripper_controller]: Received new action goal
+[ros2_control_node-2] [INFO] [1795275074.914332945] [gripper_controller]: Accepted new action goal
+[ros2_control_node-2] [INFO] [1795275080.921708986] [gripper_controller]: Got request to cancel goal
+[ros2_control_node-2] [INFO] [1795275080.921779486] [gripper_controller]: Canceling active action goal because cancel callback received.
+[ros2_control_node-2] [ERROR] [1795275080.924111999] [controller_manager]: Command of at least one joint is out of limits (throttled log). Joint: 'finger_left', (actual: [Joint: 'finger_left', position: 0.000058, velocity: -0.000061, effort: 10.780174], command: [Joint: 'finger_left', position: 0.000058], limited: [Joint: 'finger_left', position: 0.049200]) with desired period : 0.010000 sec.
+[move_group-8] [INFO] [1795275185.260463770] [move_group.moveit.moveit.ros.move_group.clear_octomap_service]: Execution request received
+[move_group-8] [INFO] [1795275185.260570610] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 2 controllers in list
+[move_group-8] [INFO] [1795275185.260602644] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 2 controllers in list
+[move_group-8] [INFO] [1795275185.260727090] [move_group.moveit.moveit.ros.trajectory_execution_manager]: Validating trajectory with allowed_start_tolerance 0.1
+[move_group-8] [INFO] [1795275185.264564803] [move_group.moveit.moveit.ros.trajectory_execution_manager]: Starting trajectory execution ...
+[move_group-8] [INFO] [1795275185.264834773] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 2 controllers in list
+[move_group-8] [INFO] [1795275185.264876618] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 2 controllers in list
+[move_group-8] [INFO] [1795275185.265318080] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: sending trajectory to arm_controller
+[ros2_control_node-2] [INFO] [1795275185.265928543] [arm_controller]: Received new action goal
+[ros2_control_node-2] [INFO] [1795275185.266029659] [arm_controller]: Accepted new action goal
+[move_group-8] [INFO] [1795275185.266323242] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: arm_controller started execution
+[move_group-8] [INFO] [1795275185.266349565] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: Goal request accepted!
+[ros2_control_node-2] [INFO] [1795275189.833947117] [arm_controller]: Goal reached, success!
+[move_group-8] [INFO] [1795275189.866976345] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: Controller 'arm_controller' successfully finished
+[move_group-8] [INFO] [1795275189.894503818] [move_group.moveit.moveit.ros.trajectory_execution_manager]: Completed trajectory execution with status SUCCEEDED ...
+[move_group-8] [INFO] [1795275189.894826613] [move_group.moveit.moveit.ros.move_group.clear_octomap_service]: Execution completed: SUCCEEDED
+[move_group-8] [WARN] [1795275189.895024909] [rclcpp_action]: publish_feedback() called on a goal handle not in executing state, ignoring
+[move_group-8] [INFO] [1795275192.913948808] [move_group.moveit.moveit.ros.move_group.clear_octomap_service]: Execution request received
+[move_group-8] [INFO] [1795275192.914140543] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 2 controllers in list
+[move_group-8] [INFO] [1795275192.914187110] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 2 controllers in list
+[move_group-8] [INFO] [1795275192.914335929] [move_group.moveit.moveit.ros.trajectory_execution_manager]: Validating trajectory with allowed_start_tolerance 0.1
+[move_group-8] [INFO] [1795275192.924794632] [move_group.moveit.moveit.ros.trajectory_execution_manager]: Starting trajectory execution ...
+[move_group-8] [INFO] [1795275192.924927136] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 2 controllers in list
+[move_group-8] [INFO] [1795275192.924966487] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 2 controllers in list
+[move_group-8] [INFO] [1795275192.925410723] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: sending trajectory to arm_controller
+[ros2_control_node-2] [INFO] [1795275192.925872118] [arm_controller]: Received new action goal
+[ros2_control_node-2] [INFO] [1795275192.925946255] [arm_controller]: Accepted new action goal
+[move_group-8] [INFO] [1795275192.926337214] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: arm_controller started execution
+[move_group-8] [INFO] [1795275192.926360996] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: Goal request accepted!
+[ros2_control_node-2] [INFO] [1795275196.513928375] [arm_controller]: Goal reached, success!
+[move_group-8] [INFO] [1795275196.526853196] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: Controller 'arm_controller' successfully finished
+[move_group-8] [INFO] [1795275196.564666622] [move_group.moveit.moveit.ros.trajectory_execution_manager]: Completed trajectory execution with status SUCCEEDED ...
+[move_group-8] [INFO] [1795275196.565124937] [move_group.moveit.moveit.ros.move_group.clear_octomap_service]: Execution completed: SUCCEEDED
+[move_group-8] [WARN] [1795275196.565415886] [rclcpp_action]: publish_feedback() called on a goal handle not in executing state, ignoring
+[ros2_control_node-2] [INFO] [1795275199.585523286] [gripper_controller]: Received new action goal
+[ros2_control_node-2] [INFO] [1795275199.585591973] [gripper_controller]: Accepted new action goal
+[ros2_control_node-2] [INFO] [1795275199.586605890] [gripper_controller]: Received new action goal
+[ros2_control_node-2] [INFO] [1795275199.586657335] [gripper_controller]: Accepted new action goal
+[ros2_control_node-2] [INFO] [1795275200.584059992] [gripper_controller]: Goal reached, success!
+[move_group-8] [INFO] [1795275200.902772504] [move_group.moveit.moveit.ros.move_group.clear_octomap_service]: Execution request received
+[move_group-8] [INFO] [1795275200.902910656] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 2 controllers in list
+[move_group-8] [INFO] [1795275200.902946698] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 2 controllers in list
+[move_group-8] [INFO] [1795275200.903125482] [move_group.moveit.moveit.ros.trajectory_execution_manager]: Validating trajectory with allowed_start_tolerance 0.1
+[move_group-8] [INFO] [1795275200.904681747] [move_group.moveit.moveit.ros.trajectory_execution_manager]: Starting trajectory execution ...
+[move_group-8] [INFO] [1795275200.904851105] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 2 controllers in list
+[move_group-8] [INFO] [1795275200.904894826] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 2 controllers in list
+[move_group-8] [INFO] [1795275200.905343180] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: sending trajectory to arm_controller
+[ros2_control_node-2] [INFO] [1795275200.906253110] [arm_controller]: Received new action goal
+[ros2_control_node-2] [INFO] [1795275200.906335463] [arm_controller]: Accepted new action goal
+[move_group-8] [INFO] [1795275200.906631257] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: arm_controller started execution
+[move_group-8] [INFO] [1795275200.906657561] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: Goal request accepted!
+[ros2_control_node-2] [INFO] [1795275219.853964003] [arm_controller]: Goal reached, success!
+[move_group-8] [INFO] [1795275219.857394389] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: Controller 'arm_controller' successfully finished
+[move_group-8] [INFO] [1795275219.884846270] [move_group.moveit.moveit.ros.trajectory_execution_manager]: Completed trajectory execution with status SUCCEEDED ...
+[move_group-8] [INFO] [1795275219.885214637] [move_group.moveit.moveit.ros.move_group.clear_octomap_service]: Execution completed: SUCCEEDED
+[move_group-8] [WARN] [1795275219.885400972] [rclcpp_action]: publish_feedback() called on a goal handle not in executing state, ignoring
+[move_group-8] [INFO] [1795275222.903645766] [move_group.moveit.moveit.ros.move_group.clear_octomap_service]: Execution request received
+[move_group-8] [INFO] [1795275222.903747180] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 2 controllers in list
+[move_group-8] [INFO] [1795275222.903779854] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 2 controllers in list
+[move_group-8] [INFO] [1795275222.903902090] [move_group.moveit.moveit.ros.trajectory_execution_manager]: Validating trajectory with allowed_start_tolerance 0.1
+[move_group-8] [INFO] [1795275222.904420634] [move_group.moveit.moveit.ros.trajectory_execution_manager]: Starting trajectory execution ...
+[move_group-8] [INFO] [1795275222.904528768] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 2 controllers in list
+[move_group-8] [INFO] [1795275222.904565319] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 2 controllers in list
+[move_group-8] [INFO] [1795275222.904890686] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: sending trajectory to arm_controller
+[ros2_control_node-2] [INFO] [1795275222.905470860] [arm_controller]: Received new action goal
+[ros2_control_node-2] [INFO] [1795275222.905534538] [arm_controller]: Accepted new action goal
+[move_group-8] [INFO] [1795275222.905847385] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: arm_controller started execution
+[move_group-8] [INFO] [1795275222.905885745] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: Goal request accepted!
+[ros2_control_node-2] [INFO] [1795275227.293962917] [arm_controller]: Goal reached, success!
+[move_group-8] [INFO] [1795275227.306341979] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: Controller 'arm_controller' successfully finished
+[move_group-8] [INFO] [1795275227.334547575] [move_group.moveit.moveit.ros.trajectory_execution_manager]: Completed trajectory execution with status SUCCEEDED ...
+[move_group-8] [INFO] [1795275227.334886972] [move_group.moveit.moveit.ros.move_group.clear_octomap_service]: Execution completed: SUCCEEDED
+[move_group-8] [WARN] [1795275227.335180532] [rclcpp_action]: publish_feedback() called on a goal handle not in executing state, ignoring
+[ros2_control_node-2] [INFO] [1795275230.354871332] [gripper_controller]: Received new action goal
+[ros2_control_node-2] [INFO] [1795275230.355026740] [gripper_controller]: Accepted new action goal
+[ros2_control_node-2] [INFO] [1795275230.355520178] [gripper_controller]: Received new action goal
+[ros2_control_node-2] [INFO] [1795275230.355577266] [gripper_controller]: Accepted new action goal
+[ros2_control_node-2] [ERROR] [1795275230.364007829] [controller_manager]: Command of at least one joint is out of limits (throttled log). Joint: 'finger_left', (actual: [Joint: 'finger_left', position: 0.048648, velocity: 0.000184, effort: 10.780174], command: [Joint: 'finger_left', position: 0.048161], limited: [Joint: 'finger_left', position: 0.049200]) with desired period : 0.010000 sec.
+[ros2_control_node-2] [INFO] [1795275236.363681961] [gripper_controller]: Got request to cancel goal
+[ros2_control_node-2] [INFO] [1795275236.363786411] [gripper_controller]: Canceling active action goal because cancel callback received.
+[ros2_control_node-2] [ERROR] [1795275236.364159123] [controller_manager]: Command of at least one joint is out of limits (throttled log). Joint: 'finger_left', (actual: [Joint: 'finger_left', position: 0.014749, velocity: 0.000061, effort: -47.491035], command: [Joint: 'finger_left', position: 0.014749], limited: [Joint: 'finger_left', position: 0.000800]) with desired period : 0.010000 sec.
+[ros2_control_node-2] [INFO] [1795275300.714591920] [gripper_controller]: Received new action goal
+[ros2_control_node-2] [INFO] [1795275300.714672274] [gripper_controller]: Accepted new action goal
+[ros2_control_node-2] [INFO] [1795275300.714882760] [gripper_controller]: Received new action goal
+[ros2_control_node-2] [INFO] [1795275300.714912519] [gripper_controller]: Accepted new action goal
+[ros2_control_node-2] [ERROR] [1795275306.723984005] [tolerances]: State tolerances failed for joint 0:
+[ros2_control_node-2] [ERROR] [1795275306.724110465] [tolerances]: Position Error: 0.035212, Position Tolerance: 0.010000
+[ros2_control_node-2] [WARN] [1795275306.724137055] [gripper_controller]: Aborted due to goal_time_tolerance exceeding by 5.000046 seconds
+[ros2_control_node-2] [ERROR] [1795275306.734025618] [controller_manager]: Command of at least one joint is out of limits (throttled log). Joint: 'finger_left', (actual: [Joint: 'finger_left', position: 0.014788, velocity: 0.000061, effort: 10.780174], command: [Joint: 'finger_left', position: 0.014788], limited: [Joint: 'finger_left', position: 0.049200]) with desired period : 0.010000 sec.
+[move_group-8] [INFO] [1795275396.569305947] [move_group.moveit.moveit.ros.move_group.clear_octomap_service]: Execution request received
+[move_group-8] [INFO] [1795275396.569391635] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 2 controllers in list
+[move_group-8] [INFO] [1795275396.569414934] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 2 controllers in list
+[move_group-8] [INFO] [1795275396.569513712] [move_group.moveit.moveit.ros.trajectory_execution_manager]: Validating trajectory with allowed_start_tolerance 0.1
+[move_group-8] [ERROR] [1795275396.574423839] [move_group.moveit.moveit.ros.trajectory_execution_manager]: Invalid Trajectory: start point deviates from current robot state more than 0.1 at joint 'joint2'.
+[move_group-8] Enable DEBUG for detailed state info.
+[move_group-8] [INFO] [1795275396.574591227] [move_group.moveit.moveit.ros.move_group.clear_octomap_service]: Execution completed: ABORTED
+[move_group-8] [WARN] [1795275396.574715807] [rclcpp_action]: publish_feedback() called on a goal handle not in executing state, ignoring
+[ros2_control_node-2] [INFO] [1795275700.902044296] [gripper_controller]: Received new action goal
+[ros2_control_node-2] [INFO] [1795275700.902121431] [gripper_controller]: Accepted new action goal
+[ros2_control_node-2] [INFO] [1795275702.903929666] [gripper_controller]: Goal reached, success!
+[move_group-8] [INFO] [1795275897.209109862] [move_group.moveit.moveit.ros.move_group.clear_octomap_service]: Execution request received
+[move_group-8] [INFO] [1795275897.209207535] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 2 controllers in list
+[move_group-8] [INFO] [1795275897.209233815] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 2 controllers in list
+[move_group-8] [INFO] [1795275897.209354524] [move_group.moveit.moveit.ros.trajectory_execution_manager]: Validating trajectory with allowed_start_tolerance 0.1
+[move_group-8] [INFO] [1795275897.214589901] [move_group.moveit.moveit.ros.trajectory_execution_manager]: Starting trajectory execution ...
+[move_group-8] [INFO] [1795275897.214723016] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 2 controllers in list
+[move_group-8] [INFO] [1795275897.214764734] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 2 controllers in list
+[move_group-8] [INFO] [1795275897.215058933] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: sending trajectory to arm_controller
+[ros2_control_node-2] [INFO] [1795275897.215650825] [arm_controller]: Received new action goal
+[ros2_control_node-2] [INFO] [1795275897.215721775] [arm_controller]: Accepted new action goal
+[move_group-8] [INFO] [1795275897.216119122] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: arm_controller started execution
+[move_group-8] [INFO] [1795275897.216147257] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: Goal request accepted!
+[ros2_control_node-2] [INFO] [1795275901.423958718] [arm_controller]: Goal reached, success!
+[move_group-8] [INFO] [1795275901.466840769] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: Controller 'arm_controller' successfully finished
+[move_group-8] [INFO] [1795275901.494498467] [move_group.moveit.moveit.ros.trajectory_execution_manager]: Completed trajectory execution with status SUCCEEDED ...
+[move_group-8] [INFO] [1795275901.494765372] [move_group.moveit.moveit.ros.move_group.clear_octomap_service]: Execution completed: SUCCEEDED
+[move_group-8] [WARN] [1795275901.494910418] [rclcpp_action]: publish_feedback() called on a goal handle not in executing state, ignoring
+[move_group-8] [INFO] [1795275903.366482395] [move_group.moveit.moveit.ros.move_group.clear_octomap_service]: Execution request received
+[move_group-8] [INFO] [1795275903.366586228] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 2 controllers in list
+[move_group-8] [INFO] [1795275903.366618755] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 2 controllers in list
+[move_group-8] [INFO] [1795275903.366727210] [move_group.moveit.moveit.ros.trajectory_execution_manager]: Validating trajectory with allowed_start_tolerance 0.1
+[move_group-8] [INFO] [1795275903.374557634] [move_group.moveit.moveit.ros.trajectory_execution_manager]: Starting trajectory execution ...
+[move_group-8] [INFO] [1795275903.374677527] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 2 controllers in list
+[move_group-8] [INFO] [1795275903.374717872] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 2 controllers in list
+[move_group-8] [INFO] [1795275903.375081244] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: sending trajectory to arm_controller
+[ros2_control_node-2] [INFO] [1795275903.375923427] [arm_controller]: Received new action goal
+[ros2_control_node-2] [INFO] [1795275903.376093393] [arm_controller]: Accepted new action goal
+[move_group-8] [INFO] [1795275903.376607406] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: arm_controller started execution
+[move_group-8] [INFO] [1795275903.376644859] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: Goal request accepted!
+[ros2_control_node-2] [INFO] [1795275906.963907790] [arm_controller]: Goal reached, success!
+[move_group-8] [INFO] [1795275906.977252634] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: Controller 'arm_controller' successfully finished
+[move_group-8] [INFO] [1795275907.004572020] [move_group.moveit.moveit.ros.trajectory_execution_manager]: Completed trajectory execution with status SUCCEEDED ...
+[move_group-8] [INFO] [1795275907.005013088] [move_group.moveit.moveit.ros.move_group.clear_octomap_service]: Execution completed: SUCCEEDED
+[move_group-8] [WARN] [1795275907.005206188] [rclcpp_action]: publish_feedback() called on a goal handle not in executing state, ignoring
+[ros2_control_node-2] [INFO] [1795275908.857075969] [gripper_controller]: Received new action goal
+[ros2_control_node-2] [INFO] [1795275908.857152489] [gripper_controller]: Accepted new action goal
+[ros2_control_node-2] [INFO] [1795275908.858109001] [gripper_controller]: Got request to cancel goal
+[ros2_control_node-2] [INFO] [1795275908.858197878] [gripper_controller]: Canceling active action goal because cancel callback received.
+[move_group-8] [INFO] [1795275908.859650885] [move_group.moveit.moveit.ros.move_group.clear_octomap_service]: Execution request received
+[move_group-8] [INFO] [1795275908.859846715] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 2 controllers in list
+[move_group-8] [INFO] [1795275908.859881756] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 2 controllers in list
+[move_group-8] [INFO] [1795275908.860062449] [move_group.moveit.moveit.ros.trajectory_execution_manager]: Validating trajectory with allowed_start_tolerance 0.1
+[ros2_control_node-2] [ERROR] [1795275908.863975181] [controller_manager]: Command of at least one joint is out of limits (throttled log). Joint: 'finger_left', (actual: [Joint: 'finger_left', position: 0.048644, velocity: 0.000061, effort: 10.780174], command: [Joint: 'finger_left', position: 0.048644], limited: [Joint: 'finger_left', position: 0.049200]) with desired period : 0.010000 sec.
+[move_group-8] [INFO] [1795275908.864939529] [move_group.moveit.moveit.ros.trajectory_execution_manager]: Starting trajectory execution ...
+[move_group-8] [INFO] [1795275908.865088737] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 2 controllers in list
+[move_group-8] [INFO] [1795275908.865133661] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 2 controllers in list
+[move_group-8] [INFO] [1795275908.865516482] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: sending trajectory to arm_controller
+[ros2_control_node-2] [INFO] [1795275908.866318643] [arm_controller]: Received new action goal
+[ros2_control_node-2] [INFO] [1795275908.866421488] [arm_controller]: Accepted new action goal
+[move_group-8] [INFO] [1795275908.866826207] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: arm_controller started execution
+[move_group-8] [INFO] [1795275908.866864206] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: Goal request accepted!
+[ros2_control_node-2] [INFO] [1795275927.813990992] [arm_controller]: Goal reached, success!
+[move_group-8] [INFO] [1795275927.817223533] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: Controller 'arm_controller' successfully finished
+[move_group-8] [INFO] [1795275927.844605150] [move_group.moveit.moveit.ros.trajectory_execution_manager]: Completed trajectory execution with status SUCCEEDED ...
+[move_group-8] [INFO] [1795275927.845009224] [move_group.moveit.moveit.ros.move_group.clear_octomap_service]: Execution completed: SUCCEEDED
+[move_group-8] [WARN] [1795275927.845228043] [rclcpp_action]: publish_feedback() called on a goal handle not in executing state, ignoring
+[move_group-8] [INFO] [1795275928.068165901] [move_group.moveit.moveit.ros.move_group.clear_octomap_service]: Execution request received
+[move_group-8] [INFO] [1795275928.068294927] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 2 controllers in list
+[move_group-8] [INFO] [1795275928.068326847] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 2 controllers in list
+[move_group-8] [INFO] [1795275928.068465990] [move_group.moveit.moveit.ros.trajectory_execution_manager]: Validating trajectory with allowed_start_tolerance 0.1
+[move_group-8] [INFO] [1795275928.074758386] [move_group.moveit.moveit.ros.trajectory_execution_manager]: Starting trajectory execution ...
+[move_group-8] [INFO] [1795275928.074929589] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 2 controllers in list
+[move_group-8] [INFO] [1795275928.074976719] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 2 controllers in list
+[move_group-8] [INFO] [1795275928.075351966] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: sending trajectory to arm_controller
+[ros2_control_node-2] [INFO] [1795275928.075891127] [arm_controller]: Received new action goal
+[ros2_control_node-2] [INFO] [1795275928.075961944] [arm_controller]: Accepted new action goal
+[move_group-8] [INFO] [1795275928.076313045] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: arm_controller started execution
+[move_group-8] [INFO] [1795275928.076353130] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: Goal request accepted!
+[ros2_control_node-2] [INFO] [1795275932.473928233] [arm_controller]: Goal reached, success!
+[move_group-8] [INFO] [1795275932.476949576] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: Controller 'arm_controller' successfully finished
+[move_group-8] [INFO] [1795275932.504457838] [move_group.moveit.moveit.ros.trajectory_execution_manager]: Completed trajectory execution with status SUCCEEDED ...
+[move_group-8] [INFO] [1795275932.504883987] [move_group.moveit.moveit.ros.move_group.clear_octomap_service]: Execution completed: SUCCEEDED
+[move_group-8] [WARN] [1795275932.505085923] [rclcpp_action]: publish_feedback() called on a goal handle not in executing state, ignoring
+[ros2_control_node-2] [INFO] [1795275932.507366520] [gripper_controller]: Received new action goal
+[ros2_control_node-2] [INFO] [1795275932.507466930] [gripper_controller]: Accepted new action goal
+[ros2_control_node-2] [INFO] [1795275934.943964416] [gripper_controller]: Goal reached, success!
+[move_group-8] [INFO] [1795275935.074506764] [move_group.moveit.moveit.ros.move_group.clear_octomap_service]: Execution request received
+[move_group-8] [INFO] [1795275935.074624220] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 2 controllers in list
+[move_group-8] [INFO] [1795275935.074652970] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 2 controllers in list
+[move_group-8] [INFO] [1795275935.074760545] [move_group.moveit.moveit.ros.trajectory_execution_manager]: Validating trajectory with allowed_start_tolerance 0.1
+[move_group-8] [INFO] [1795275935.084657794] [move_group.moveit.moveit.ros.trajectory_execution_manager]: Starting trajectory execution ...
+[move_group-8] [INFO] [1795275935.084815450] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 2 controllers in list
+[move_group-8] [INFO] [1795275935.084856094] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 2 controllers in list
+[move_group-8] [INFO] [1795275935.085224775] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: sending trajectory to arm_controller
+[ros2_control_node-2] [INFO] [1795275935.085844261] [arm_controller]: Received new action goal
+[ros2_control_node-2] [INFO] [1795275935.085917688] [arm_controller]: Accepted new action goal
+[move_group-8] [INFO] [1795275935.086300274] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: arm_controller started execution
+[move_group-8] [INFO] [1795275935.086331536] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: Goal request accepted!
+[ros2_control_node-2] [INFO] [1795275938.703939067] [arm_controller]: Goal reached, success!
+[move_group-8] [INFO] [1795275938.736910703] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: Controller 'arm_controller' successfully finished
+[move_group-8] [INFO] [1795275938.764642249] [move_group.moveit.moveit.ros.trajectory_execution_manager]: Completed trajectory execution with status SUCCEEDED ...
+[move_group-8] [INFO] [1795275938.764917511] [move_group.moveit.moveit.ros.move_group.clear_octomap_service]: Execution completed: SUCCEEDED
+[move_group-8] [WARN] [1795275938.765125155] [rclcpp_action]: publish_feedback() called on a goal handle not in executing state, ignoring
+[move_group-8] [INFO] [1795275941.783301690] [move_group.moveit.moveit.ros.move_group.clear_octomap_service]: Execution request received
+[move_group-8] [INFO] [1795275941.783438623] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 2 controllers in list
+[move_group-8] [INFO] [1795275941.783488791] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 2 controllers in list
+[move_group-8] [INFO] [1795275941.783673570] [move_group.moveit.moveit.ros.trajectory_execution_manager]: Validating trajectory with allowed_start_tolerance 0.1
+[move_group-8] [INFO] [1795275941.784566559] [move_group.moveit.moveit.ros.trajectory_execution_manager]: Starting trajectory execution ...
+[move_group-8] [INFO] [1795275941.784694021] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 2 controllers in list
+[move_group-8] [INFO] [1795275941.784733098] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 2 controllers in list
+[move_group-8] [INFO] [1795275941.785025090] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: sending trajectory to arm_controller
+[ros2_control_node-2] [INFO] [1795275941.785892179] [arm_controller]: Received new action goal
+[ros2_control_node-2] [INFO] [1795275941.785970206] [arm_controller]: Accepted new action goal
+[move_group-8] [INFO] [1795275941.786343905] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: arm_controller started execution
+[move_group-8] [INFO] [1795275941.786373945] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: Goal request accepted!
+[ros2_control_node-2] [INFO] [1795275965.843916869] [arm_controller]: Goal reached, success!
+[move_group-8] [INFO] [1795275965.886780191] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: Controller 'arm_controller' successfully finished
+[move_group-8] [INFO] [1795275965.914685281] [move_group.moveit.moveit.ros.trajectory_execution_manager]: Completed trajectory execution with status SUCCEEDED ...
+[move_group-8] [INFO] [1795275965.915109501] [move_group.moveit.moveit.ros.move_group.clear_octomap_service]: Execution completed: SUCCEEDED
+[move_group-8] [WARN] [1795275965.915312491] [rclcpp_action]: publish_feedback() called on a goal handle not in executing state, ignoring
+[move_group-8] [INFO] [1795275968.934356200] [move_group.moveit.moveit.ros.move_group.clear_octomap_service]: Execution request received
+[move_group-8] [INFO] [1795275968.934493080] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 2 controllers in list
+[move_group-8] [INFO] [1795275968.934528440] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 2 controllers in list
+[move_group-8] [INFO] [1795275968.934648104] [move_group.moveit.moveit.ros.trajectory_execution_manager]: Validating trajectory with allowed_start_tolerance 0.1
+[move_group-8] [INFO] [1795275968.944779138] [move_group.moveit.moveit.ros.trajectory_execution_manager]: Starting trajectory execution ...
+[move_group-8] [INFO] [1795275968.944902920] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 2 controllers in list
+[move_group-8] [INFO] [1795275968.944945428] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 2 controllers in list
+[move_group-8] [INFO] [1795275968.945313935] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: sending trajectory to arm_controller
+[ros2_control_node-2] [INFO] [1795275968.945937260] [arm_controller]: Received new action goal
+[ros2_control_node-2] [INFO] [1795275968.946032716] [arm_controller]: Accepted new action goal
+[move_group-8] [INFO] [1795275968.946489913] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: arm_controller started execution
+[move_group-8] [INFO] [1795275968.946522165] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: Goal request accepted!
+[ros2_control_node-2] [INFO] [1795275973.294017445] [arm_controller]: Goal reached, success!
+[move_group-8] [INFO] [1795275973.297146254] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: Controller 'arm_controller' successfully finished
+[move_group-8] [INFO] [1795275973.324494867] [move_group.moveit.moveit.ros.trajectory_execution_manager]: Completed trajectory execution with status SUCCEEDED ...
+[move_group-8] [INFO] [1795275973.324934133] [move_group.moveit.moveit.ros.move_group.clear_octomap_service]: Execution completed: SUCCEEDED
+[move_group-8] [WARN] [1795275973.325152924] [rclcpp_action]: publish_feedback() called on a goal handle not in executing state, ignoring
+[ros2_control_node-2] [INFO] [1795275976.343830921] [gripper_controller]: Received new action goal
+[ros2_control_node-2] [INFO] [1795275976.343906116] [gripper_controller]: Accepted new action goal
+[ros2_control_node-2] [ERROR] [1795275976.354023935] [controller_manager]: Command of at least one joint is out of limits (throttled log). Joint: 'finger_left', (actual: [Joint: 'finger_left', position: 0.001608, velocity: 0.000184, effort: -10.197462], command: [Joint: 'finger_left', position: 0.001808], limited: [Joint: 'finger_left', position: 0.000800]) with desired period : 0.010000 sec.
+[ros2_control_node-2] [INFO] [1795275978.763970684] [gripper_controller]: Goal reached, success!
+[move_group-8] [INFO] [1795275978.912614177] [move_group.moveit.moveit.ros.move_group.clear_octomap_service]: Execution request received
+[move_group-8] [INFO] [1795275978.912724623] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 2 controllers in list
+[move_group-8] [INFO] [1795275978.912758583] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 2 controllers in list
+[move_group-8] [INFO] [1795275978.912891368] [move_group.moveit.moveit.ros.trajectory_execution_manager]: Validating trajectory with allowed_start_tolerance 0.1
+[move_group-8] [INFO] [1795275978.914667953] [move_group.moveit.moveit.ros.trajectory_execution_manager]: Starting trajectory execution ...
+[move_group-8] [INFO] [1795275978.914806102] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 2 controllers in list
+[move_group-8] [INFO] [1795275978.914847964] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 2 controllers in list
+[move_group-8] [INFO] [1795275978.915221321] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: sending trajectory to arm_controller
+[ros2_control_node-2] [INFO] [1795275978.915730482] [arm_controller]: Received new action goal
+[ros2_control_node-2] [INFO] [1795275978.915798825] [arm_controller]: Accepted new action goal
+[move_group-8] [INFO] [1795275978.916238167] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: arm_controller started execution
+[move_group-8] [INFO] [1795275978.916270505] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: Goal request accepted!
+[ros2_control_node-2] [INFO] [1795275983.264036197] [arm_controller]: Goal reached, success!
+[move_group-8] [INFO] [1795275983.266716297] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: Controller 'arm_controller' successfully finished
+[move_group-8] [INFO] [1795275983.294774496] [move_group.moveit.moveit.ros.trajectory_execution_manager]: Completed trajectory execution with status SUCCEEDED ...
+[move_group-8] [INFO] [1795275983.295096057] [move_group.moveit.moveit.ros.move_group.clear_octomap_service]: Execution completed: SUCCEEDED
+[move_group-8] [WARN] [1795275983.295311126] [rclcpp_action]: publish_feedback() called on a goal handle not in executing state, ignoring
+[move_group-8] [INFO] [1795275983.457782695] [move_group.moveit.moveit.ros.move_group.clear_octomap_service]: Execution request received
+[move_group-8] [INFO] [1795275983.457914118] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 2 controllers in list
+[move_group-8] [INFO] [1795275983.457949688] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 2 controllers in list
+[move_group-8] [INFO] [1795275983.458081316] [move_group.moveit.moveit.ros.trajectory_execution_manager]: Validating trajectory with allowed_start_tolerance 0.1
+[move_group-8] [INFO] [1795275983.464650877] [move_group.moveit.moveit.ros.trajectory_execution_manager]: Starting trajectory execution ...
+[move_group-8] [INFO] [1795275983.464794070] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 2 controllers in list
+[move_group-8] [INFO] [1795275983.464833604] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 2 controllers in list
+[move_group-8] [INFO] [1795275983.465211026] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: sending trajectory to arm_controller
+[ros2_control_node-2] [INFO] [1795275983.465880719] [arm_controller]: Received new action goal
+[ros2_control_node-2] [INFO] [1795275983.465972655] [arm_controller]: Accepted new action goal
+[move_group-8] [INFO] [1795275983.466299836] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: arm_controller started execution
+[move_group-8] [INFO] [1795275983.466334011] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: Goal request accepted!
+[ros2_control_node-2] [INFO] [1795275986.353922126] [arm_controller]: Goal reached, success!
+[move_group-8] [INFO] [1795275986.367076175] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: Controller 'arm_controller' successfully finished
+[move_group-8] [INFO] [1795275986.394476561] [move_group.moveit.moveit.ros.trajectory_execution_manager]: Completed trajectory execution with status SUCCEEDED ...
+[move_group-8] [INFO] [1795275986.394803275] [move_group.moveit.moveit.ros.move_group.clear_octomap_service]: Execution completed: SUCCEEDED
+[move_group-8] [WARN] [1795275986.395063272] [rclcpp_action]: publish_feedback() called on a goal handle not in executing state, ignoring
+[move_group-8] [INFO] [1795275988.266130764] [move_group.moveit.moveit.ros.move_group.clear_octomap_service]: Execution request received
+[move_group-8] [INFO] [1795275988.266239463] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 2 controllers in list
+[move_group-8] [INFO] [1795275988.266272345] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 2 controllers in list
+[move_group-8] [INFO] [1795275988.266387161] [move_group.moveit.moveit.ros.trajectory_execution_manager]: Validating trajectory with allowed_start_tolerance 0.1
+[move_group-8] [INFO] [1795275988.275010762] [move_group.moveit.moveit.ros.trajectory_execution_manager]: Starting trajectory execution ...
+[move_group-8] [INFO] [1795275988.275144777] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 2 controllers in list
+[move_group-8] [INFO] [1795275988.275185416] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 2 controllers in list
+[move_group-8] [INFO] [1795275988.275478133] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: sending trajectory to arm_controller
+[ros2_control_node-2] [INFO] [1795275988.275909856] [arm_controller]: Received new action goal
+[ros2_control_node-2] [INFO] [1795275988.275988738] [arm_controller]: Accepted new action goal
+[move_group-8] [INFO] [1795275988.276302314] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: arm_controller started execution
+[move_group-8] [INFO] [1795275988.276335035] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: Goal request accepted!
+[ros2_control_node-2] [INFO] [1795275991.863918254] [arm_controller]: Goal reached, success!
+[move_group-8] [INFO] [1795275991.877085137] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: Controller 'arm_controller' successfully finished
+[move_group-8] [INFO] [1795275991.904482611] [move_group.moveit.moveit.ros.trajectory_execution_manager]: Completed trajectory execution with status SUCCEEDED ...
+[move_group-8] [INFO] [1795275991.904816299] [move_group.moveit.moveit.ros.move_group.clear_octomap_service]: Execution completed: SUCCEEDED
+[move_group-8] [WARN] [1795275991.905026289] [rclcpp_action]: publish_feedback() called on a goal handle not in executing state, ignoring
+[move_group-8] [INFO] [1795276217.323184154] [move_group.moveit.moveit.ros.move_group.clear_octomap_service]: Execution request received
+[move_group-8] [INFO] [1795276217.323274199] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 2 controllers in list
+[move_group-8] [INFO] [1795276217.323305898] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 2 controllers in list
+[move_group-8] [INFO] [1795276217.323398409] [move_group.moveit.moveit.ros.trajectory_execution_manager]: Validating trajectory with allowed_start_tolerance 0.1
+[move_group-8] [INFO] [1795276217.324651450] [move_group.moveit.moveit.ros.trajectory_execution_manager]: Starting trajectory execution ...
+[move_group-8] [INFO] [1795276217.324758002] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 2 controllers in list
+[move_group-8] [INFO] [1795276217.324789387] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 2 controllers in list
+[move_group-8] [INFO] [1795276217.325154774] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: sending trajectory to arm_controller
+[ros2_control_node-2] [INFO] [1795276217.325629863] [arm_controller]: Received new action goal
+[ros2_control_node-2] [INFO] [1795276217.325702903] [arm_controller]: Accepted new action goal
+[move_group-8] [INFO] [1795276217.326079549] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: arm_controller started execution
+[move_group-8] [INFO] [1795276217.326104262] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: Goal request accepted!
+[ros2_control_node-2] [INFO] [1795276217.333922355] [arm_controller]: Goal reached, success!
+[move_group-8] [INFO] [1795276217.376715198] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: Controller 'arm_controller' successfully finished
+[move_group-8] [INFO] [1795276217.404832195] [move_group.moveit.moveit.ros.trajectory_execution_manager]: Completed trajectory execution with status SUCCEEDED ...
+[move_group-8] [INFO] [1795276217.405142255] [move_group.moveit.moveit.ros.move_group.clear_octomap_service]: Execution completed: SUCCEEDED
+[move_group-8] [WARN] [1795276217.405359628] [rclcpp_action]: publish_feedback() called on a goal handle not in executing state, ignoring
+[move_group-8] [INFO] [1795276217.406623325] [move_group.moveit.moveit.ros.move_group.clear_octomap_service]: Execution request received
+[move_group-8] [INFO] [1795276217.406691339] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 2 controllers in list
+[move_group-8] [INFO] [1795276217.406719871] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 2 controllers in list
+[move_group-8] [INFO] [1795276217.406810268] [move_group.moveit.moveit.ros.trajectory_execution_manager]: Validating trajectory with allowed_start_tolerance 0.1
+[move_group-8] [INFO] [1795276217.414901342] [move_group.moveit.moveit.ros.trajectory_execution_manager]: Starting trajectory execution ...
+[move_group-8] [INFO] [1795276217.415027552] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 2 controllers in list
+[move_group-8] [INFO] [1795276217.415067005] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 2 controllers in list
+[move_group-8] [INFO] [1795276217.415430144] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: sending trajectory to arm_controller
+[ros2_control_node-2] [INFO] [1795276217.415958162] [arm_controller]: Received new action goal
+[ros2_control_node-2] [INFO] [1795276217.416051462] [arm_controller]: Accepted new action goal
+[move_group-8] [INFO] [1795276217.416437029] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: arm_controller started execution
+[move_group-8] [INFO] [1795276217.416492833] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: Goal request accepted!
+[ros2_control_node-2] [INFO] [1795276221.003929504] [arm_controller]: Goal reached, success!
+[move_group-8] [INFO] [1795276221.017072771] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: Controller 'arm_controller' successfully finished
+[move_group-8] [INFO] [1795276221.044811200] [move_group.moveit.moveit.ros.trajectory_execution_manager]: Completed trajectory execution with status SUCCEEDED ...
+[move_group-8] [INFO] [1795276221.045068002] [move_group.moveit.moveit.ros.move_group.clear_octomap_service]: Execution completed: SUCCEEDED
+[move_group-8] [WARN] [1795276221.045269426] [rclcpp_action]: publish_feedback() called on a goal handle not in executing state, ignoring
+[ros2_control_node-2] [INFO] [1795276222.918231683] [gripper_controller]: Received new action goal
+[ros2_control_node-2] [INFO] [1795276222.918310103] [gripper_controller]: Accepted new action goal
+[ros2_control_node-2] [INFO] [1795276222.919009871] [gripper_controller]: Got request to cancel goal
+[ros2_control_node-2] [INFO] [1795276222.919062927] [gripper_controller]: Canceling active action goal because cancel callback received.
+[move_group-8] [INFO] [1795276222.921064978] [move_group.moveit.moveit.ros.move_group.clear_octomap_service]: Execution request received
+[move_group-8] [INFO] [1795276222.921200282] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 2 controllers in list
+[move_group-8] [INFO] [1795276222.921233119] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 2 controllers in list
+[move_group-8] [INFO] [1795276222.921420531] [move_group.moveit.moveit.ros.trajectory_execution_manager]: Validating trajectory with allowed_start_tolerance 0.1
+[ros2_control_node-2] [ERROR] [1795276222.924026732] [controller_manager]: Command of at least one joint is out of limits (throttled log). Joint: 'finger_left', (actual: [Joint: 'finger_left', position: 0.048644, velocity: 0.000061, effort: 10.780174], command: [Joint: 'finger_left', position: 0.048644], limited: [Joint: 'finger_left', position: 0.049200]) with desired period : 0.010000 sec.
+[move_group-8] [INFO] [1795276222.924913933] [move_group.moveit.moveit.ros.trajectory_execution_manager]: Starting trajectory execution ...
+[move_group-8] [INFO] [1795276222.925061006] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 2 controllers in list
+[move_group-8] [INFO] [1795276222.925101806] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 2 controllers in list
+[move_group-8] [INFO] [1795276222.925482416] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: sending trajectory to arm_controller
+[ros2_control_node-2] [INFO] [1795276222.926352706] [arm_controller]: Received new action goal
+[ros2_control_node-2] [INFO] [1795276222.926423640] [arm_controller]: Accepted new action goal
+[move_group-8] [INFO] [1795276222.926793303] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: arm_controller started execution
+[move_group-8] [INFO] [1795276222.926818585] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: Goal request accepted!
+[ros2_control_node-2] [INFO] [1795276241.873998031] [arm_controller]: Goal reached, success!
+[move_group-8] [INFO] [1795276241.877323084] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: Controller 'arm_controller' successfully finished
+[move_group-8] [INFO] [1795276241.904455806] [move_group.moveit.moveit.ros.trajectory_execution_manager]: Completed trajectory execution with status SUCCEEDED ...
+[move_group-8] [INFO] [1795276241.904915767] [move_group.moveit.moveit.ros.move_group.clear_octomap_service]: Execution completed: SUCCEEDED
+[move_group-8] [WARN] [1795276241.905172188] [rclcpp_action]: publish_feedback() called on a goal handle not in executing state, ignoring
+[move_group-8] [INFO] [1795276242.128288104] [move_group.moveit.moveit.ros.move_group.clear_octomap_service]: Execution request received
+[move_group-8] [INFO] [1795276242.128438716] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 2 controllers in list
+[move_group-8] [INFO] [1795276242.128498765] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 2 controllers in list
+[move_group-8] [INFO] [1795276242.128638281] [move_group.moveit.moveit.ros.trajectory_execution_manager]: Validating trajectory with allowed_start_tolerance 0.1
+[move_group-8] [INFO] [1795276242.134455936] [move_group.moveit.moveit.ros.trajectory_execution_manager]: Starting trajectory execution ...
+[move_group-8] [INFO] [1795276242.134570701] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 2 controllers in list
+[move_group-8] [INFO] [1795276242.134608353] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 2 controllers in list
+[move_group-8] [INFO] [1795276242.134881279] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: sending trajectory to arm_controller
+[ros2_control_node-2] [INFO] [1795276242.135316612] [arm_controller]: Received new action goal
+[ros2_control_node-2] [INFO] [1795276242.135382338] [arm_controller]: Accepted new action goal
+[move_group-8] [INFO] [1795276242.135645964] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: arm_controller started execution
+[move_group-8] [INFO] [1795276242.135669085] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: Goal request accepted!
+[ros2_control_node-2] [INFO] [1795276246.533988471] [arm_controller]: Goal reached, success!
+[move_group-8] [INFO] [1795276246.536363094] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: Controller 'arm_controller' successfully finished
+[move_group-8] [INFO] [1795276246.564590754] [move_group.moveit.moveit.ros.trajectory_execution_manager]: Completed trajectory execution with status SUCCEEDED ...
+[move_group-8] [INFO] [1795276246.564893714] [move_group.moveit.moveit.ros.move_group.clear_octomap_service]: Execution completed: SUCCEEDED
+[move_group-8] [WARN] [1795276246.565231113] [rclcpp_action]: publish_feedback() called on a goal handle not in executing state, ignoring
+[ros2_control_node-2] [INFO] [1795276246.567956135] [gripper_controller]: Received new action goal
+[ros2_control_node-2] [INFO] [1795276246.568053470] [gripper_controller]: Accepted new action goal
+[ros2_control_node-2] [INFO] [1795276249.136643255] [gripper_controller]: Got request to cancel goal
+[ros2_control_node-2] [INFO] [1795276249.136728480] [gripper_controller]: Canceling active action goal because cancel callback received.
+[move_group-8] [INFO] [1795276249.138059605] [move_group.moveit.moveit.ros.move_group.clear_octomap_service]: Execution request received
+[move_group-8] [INFO] [1795276249.138156701] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 2 controllers in list
+[move_group-8] [INFO] [1795276249.138192580] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 2 controllers in list
+[move_group-8] [INFO] [1795276249.138310497] [move_group.moveit.moveit.ros.trajectory_execution_manager]: Validating trajectory with allowed_start_tolerance 0.1
+[ros2_control_node-2] [ERROR] [1795276249.143967487] [controller_manager]: Command of at least one joint is out of limits (throttled log). Joint: 'finger_left', (actual: [Joint: 'finger_left', position: 0.014778, velocity: 0.000061, effort: -47.491035], command: [Joint: 'finger_left', position: 0.014775], limited: [Joint: 'finger_left', position: 0.000800]) with desired period : 0.010000 sec.
+[move_group-8] [INFO] [1795276249.144796959] [move_group.moveit.moveit.ros.trajectory_execution_manager]: Starting trajectory execution ...
+[move_group-8] [INFO] [1795276249.144927412] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 2 controllers in list
+[move_group-8] [INFO] [1795276249.144969859] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 2 controllers in list
+[move_group-8] [INFO] [1795276249.145284710] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: sending trajectory to arm_controller
+[ros2_control_node-2] [INFO] [1795276249.145853941] [arm_controller]: Received new action goal
+[ros2_control_node-2] [INFO] [1795276249.145917092] [arm_controller]: Accepted new action goal
+[move_group-8] [INFO] [1795276249.146261318] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: arm_controller started execution
+[move_group-8] [INFO] [1795276249.146303547] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: Goal request accepted!
+[ros2_control_node-2] [INFO] [1795276252.763916420] [arm_controller]: Goal reached, success!
+[move_group-8] [INFO] [1795276252.796955600] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: Controller 'arm_controller' successfully finished
+[move_group-8] [INFO] [1795276252.824519700] [move_group.moveit.moveit.ros.trajectory_execution_manager]: Completed trajectory execution with status SUCCEEDED ...
+[move_group-8] [INFO] [1795276252.824781954] [move_group.moveit.moveit.ros.move_group.clear_octomap_service]: Execution completed: SUCCEEDED
+[move_group-8] [WARN] [1795276252.824987157] [rclcpp_action]: publish_feedback() called on a goal handle not in executing state, ignoring
+[move_group-8] [INFO] [1795276255.843517733] [move_group.moveit.moveit.ros.move_group.clear_octomap_service]: Execution request received
+[move_group-8] [INFO] [1795276255.843671792] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 2 controllers in list
+[move_group-8] [INFO] [1795276255.843707295] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 2 controllers in list
+[move_group-8] [INFO] [1795276255.843905393] [move_group.moveit.moveit.ros.trajectory_execution_manager]: Validating trajectory with allowed_start_tolerance 0.1
+[move_group-8] [INFO] [1795276255.844858561] [move_group.moveit.moveit.ros.trajectory_execution_manager]: Starting trajectory execution ...
+[move_group-8] [INFO] [1795276255.844998406] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 2 controllers in list
+[move_group-8] [INFO] [1795276255.845040541] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 2 controllers in list
+[move_group-8] [INFO] [1795276255.845420126] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: sending trajectory to arm_controller
+[ros2_control_node-2] [INFO] [1795276255.846467601] [arm_controller]: Received new action goal
+[ros2_control_node-2] [INFO] [1795276255.846555875] [arm_controller]: Accepted new action goal
+[move_group-8] [INFO] [1795276255.846959589] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: arm_controller started execution
+[move_group-8] [INFO] [1795276255.846984374] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: Goal request accepted!
+[ros2_control_node-2] [INFO] [1795276279.903967646] [arm_controller]: Goal reached, success!
+[move_group-8] [INFO] [1795276279.947790916] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: Controller 'arm_controller' successfully finished
+[move_group-8] [INFO] [1795276279.974486503] [move_group.moveit.moveit.ros.trajectory_execution_manager]: Completed trajectory execution with status SUCCEEDED ...
+[move_group-8] [INFO] [1795276279.974932615] [move_group.moveit.moveit.ros.move_group.clear_octomap_service]: Execution completed: SUCCEEDED
+[move_group-8] [WARN] [1795276279.975109163] [rclcpp_action]: publish_feedback() called on a goal handle not in executing state, ignoring
+[move_group-8] [INFO] [1795276282.993914187] [move_group.moveit.moveit.ros.move_group.clear_octomap_service]: Execution request received
+[move_group-8] [INFO] [1795276282.994060085] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 2 controllers in list
+[move_group-8] [INFO] [1795276282.994103456] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 2 controllers in list
+[move_group-8] [INFO] [1795276282.994221810] [move_group.moveit.moveit.ros.trajectory_execution_manager]: Validating trajectory with allowed_start_tolerance 0.1
+[move_group-8] [INFO] [1795276283.004858664] [move_group.moveit.moveit.ros.trajectory_execution_manager]: Starting trajectory execution ...
+[move_group-8] [INFO] [1795276283.004995898] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 2 controllers in list
+[move_group-8] [INFO] [1795276283.005038372] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 2 controllers in list
+[move_group-8] [INFO] [1795276283.005407278] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: sending trajectory to arm_controller
+[move_group-8] [INFO] [1795276283.006531756] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: arm_controller started execution
+[move_group-8] [INFO] [1795276283.006564238] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: Goal request accepted!
+[ros2_control_node-2] [INFO] [1795276283.006038053] [arm_controller]: Received new action goal
+[ros2_control_node-2] [INFO] [1795276283.006116484] [arm_controller]: Accepted new action goal
+[ros2_control_node-2] [INFO] [1795276287.353952325] [arm_controller]: Goal reached, success!
+[move_group-8] [INFO] [1795276287.357078077] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: Controller 'arm_controller' successfully finished
+[move_group-8] [INFO] [1795276287.384684770] [move_group.moveit.moveit.ros.trajectory_execution_manager]: Completed trajectory execution with status SUCCEEDED ...
+[move_group-8] [INFO] [1795276287.384953748] [move_group.moveit.moveit.ros.move_group.clear_octomap_service]: Execution completed: SUCCEEDED
+[move_group-8] [WARN] [1795276287.385158864] [rclcpp_action]: publish_feedback() called on a goal handle not in executing state, ignoring
+[ros2_control_node-2] [INFO] [1795276290.403956549] [gripper_controller]: Received new action goal
+[ros2_control_node-2] [INFO] [1795276290.404060213] [gripper_controller]: Accepted new action goal
+[ros2_control_node-2] [INFO] [1795276292.414100630] [gripper_controller]: Goal reached, success!
+[move_group-8] [INFO] [1795276292.528765423] [move_group.moveit.moveit.ros.move_group.clear_octomap_service]: Execution request received
+[move_group-8] [INFO] [1795276292.528922699] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 2 controllers in list
+[move_group-8] [INFO] [1795276292.528962729] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 2 controllers in list
+[move_group-8] [INFO] [1795276292.529107028] [move_group.moveit.moveit.ros.trajectory_execution_manager]: Validating trajectory with allowed_start_tolerance 0.1
+[move_group-8] [INFO] [1795276292.534571994] [move_group.moveit.moveit.ros.trajectory_execution_manager]: Starting trajectory execution ...
+[move_group-8] [INFO] [1795276292.534681633] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 2 controllers in list
+[move_group-8] [INFO] [1795276292.534721865] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 2 controllers in list
+[move_group-8] [INFO] [1795276292.534996889] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: sending trajectory to arm_controller
+[ros2_control_node-2] [INFO] [1795276292.535399816] [arm_controller]: Received new action goal
+[ros2_control_node-2] [INFO] [1795276292.535472392] [arm_controller]: Accepted new action goal
+[move_group-8] [INFO] [1795276292.535778024] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: arm_controller started execution
+[move_group-8] [INFO] [1795276292.535806340] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: Goal request accepted!
+[ros2_control_node-2] [INFO] [1795276296.883921248] [arm_controller]: Goal reached, success!
+[move_group-8] [INFO] [1795276296.886390387] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: Controller 'arm_controller' successfully finished
+[move_group-8] [INFO] [1795276296.914499006] [move_group.moveit.moveit.ros.trajectory_execution_manager]: Completed trajectory execution with status SUCCEEDED ...
+[move_group-8] [INFO] [1795276296.914945357] [move_group.moveit.moveit.ros.move_group.clear_octomap_service]: Execution completed: SUCCEEDED
+[move_group-8] [WARN] [1795276296.915282113] [rclcpp_action]: publish_feedback() called on a goal handle not in executing state, ignoring
+[move_group-8] [INFO] [1795276297.077631089] [move_group.moveit.moveit.ros.move_group.clear_octomap_service]: Execution request received
+[move_group-8] [INFO] [1795276297.077726018] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 2 controllers in list
+[move_group-8] [INFO] [1795276297.077776328] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 2 controllers in list
+[move_group-8] [INFO] [1795276297.077955806] [move_group.moveit.moveit.ros.trajectory_execution_manager]: Validating trajectory with allowed_start_tolerance 0.1
+[move_group-8] [INFO] [1795276297.085081013] [move_group.moveit.moveit.ros.trajectory_execution_manager]: Starting trajectory execution ...
+[move_group-8] [INFO] [1795276297.085222193] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 2 controllers in list
+[move_group-8] [INFO] [1795276297.085263966] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 2 controllers in list
+[move_group-8] [INFO] [1795276297.085666808] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: sending trajectory to arm_controller
+[ros2_control_node-2] [INFO] [1795276297.086163524] [arm_controller]: Received new action goal
+[ros2_control_node-2] [INFO] [1795276297.086263559] [arm_controller]: Accepted new action goal
+[move_group-8] [INFO] [1795276297.086698781] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: arm_controller started execution
+[move_group-8] [INFO] [1795276297.086733300] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: Goal request accepted!
+[ros2_control_node-2] [INFO] [1795276299.973961176] [arm_controller]: Goal reached, success!
+[move_group-8] [INFO] [1795276299.987247714] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: Controller 'arm_controller' successfully finished
+[move_group-8] [INFO] [1795276300.014415606] [move_group.moveit.moveit.ros.trajectory_execution_manager]: Completed trajectory execution with status SUCCEEDED ...
+[move_group-8] [INFO] [1795276300.014755623] [move_group.moveit.moveit.ros.move_group.clear_octomap_service]: Execution completed: SUCCEEDED
+[move_group-8] [WARN] [1795276300.015061967] [rclcpp_action]: publish_feedback() called on a goal handle not in executing state, ignoring
+[move_group-8] [INFO] [1795276301.886042081] [move_group.moveit.moveit.ros.move_group.clear_octomap_service]: Execution request received
+[move_group-8] [INFO] [1795276301.886171242] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 2 controllers in list
+[move_group-8] [INFO] [1795276301.886203540] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 2 controllers in list
+[move_group-8] [INFO] [1795276301.886320971] [move_group.moveit.moveit.ros.trajectory_execution_manager]: Validating trajectory with allowed_start_tolerance 0.1
+[move_group-8] [INFO] [1795276301.894809203] [move_group.moveit.moveit.ros.trajectory_execution_manager]: Starting trajectory execution ...
+[move_group-8] [INFO] [1795276301.894963703] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 2 controllers in list
+[move_group-8] [INFO] [1795276301.895009734] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 2 controllers in list
+[move_group-8] [INFO] [1795276301.895385941] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: sending trajectory to arm_controller
+[move_group-8] [INFO] [1795276301.896366733] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: arm_controller started execution
+[move_group-8] [INFO] [1795276301.896404709] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: Goal request accepted!
+[ros2_control_node-2] [INFO] [1795276301.895827867] [arm_controller]: Received new action goal
+[ros2_control_node-2] [INFO] [1795276301.895892931] [arm_controller]: Accepted new action goal
+[ros2_control_node-2] [INFO] [1795276305.484140005] [arm_controller]: Goal reached, success!
+[move_group-8] [INFO] [1795276305.496691675] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: Controller 'arm_controller' successfully finished
+[move_group-8] [INFO] [1795276305.524475680] [move_group.moveit.moveit.ros.trajectory_execution_manager]: Completed trajectory execution with status SUCCEEDED ...
+[move_group-8] [INFO] [1795276305.524759033] [move_group.moveit.moveit.ros.move_group.clear_octomap_service]: Execution completed: SUCCEEDED
+[move_group-8] [WARN] [1795276305.524941046] [rclcpp_action]: publish_feedback() called on a goal handle not in executing state, ignoring
+[ros2_control_node-2] [ERROR] [1795322490.393277525] [controller_manager.hardware_component.system.DmArmxSystem]: 下发 joint1 失败：写串口失败：Input/output error
+[ros2_control_node-2] [ERROR] [1795322490.393703659] [controller_manager]: Deactivating following hardware components as their write cycle resulted in an error: [ DmArmxSystem ]
+[ros2_control_node-2] [ERROR] [1795322490.393771558] [controller_manager]: Deactivating following controllers as their hardware components write cycle resulted in an error: [ joint_state_broadcaster gripper_controller arm_controller gripper_force_controller ]
+[ros2_control_node-2] [ERROR] [1795322490.393902677] [controller_manager]: Not acceptable command interfaces combination: 
+[ros2_control_node-2] Start interfaces: 
+[ros2_control_node-2] [
+[ros2_control_node-2] ]
+[ros2_control_node-2] Stop interfaces: 
+[ros2_control_node-2] [
+[ros2_control_node-2]   finger_left/position
+[ros2_control_node-2]   joint1/position
+[ros2_control_node-2]   joint2/position
+[ros2_control_node-2]   joint3/position
+[ros2_control_node-2]   joint4/position
+[ros2_control_node-2]   joint5/position
+[ros2_control_node-2]   joint6/position
+[ros2_control_node-2]   finger_left/effort
+[ros2_control_node-2] ]
+[ros2_control_node-2] Not available: 
+[ros2_control_node-2] [
+[ros2_control_node-2]  finger_left/position
+[ros2_control_node-2]  joint1/position
+[ros2_control_node-2]  joint2/position
+[ros2_control_node-2]  joint3/position
+[ros2_control_node-2]  joint4/position
+[ros2_control_node-2]  joint5/position
+[ros2_control_node-2]  joint6/position
+[ros2_control_node-2]  finger_left/effort
+[ros2_control_node-2] ]
+[ros2_control_node-2] 
+[ros2_control_node-2] [ERROR] [1795322490.393965454] [controller_manager]: Error while attempting mode switch when deactivating controllers in write cycle!
+[ros2_control_node-2] [WARN] [1795322490.394327616] [controller_manager]: Overrun detected! The controller manager missed its desired rate of 100 Hz. The loop took 3889.352388 ms (missed cycles : 389).
+[rviz2-9] [INFO] [1795331365.183896174] [moveit_3617703205.moveit.ros.planning_scene_monitor]: Stopping planning scene monitor
+[INFO] [rviz2-9]: process has finished cleanly [pid 211266]
+[ros2_control_node-2] [INFO] [1795332195.969298241] [controller_manager]: Received robot description from topic.
+[ros2_control_node-2] [WARN] [1795332195.969402758] [controller_manager]: ResourceManager has already loaded a urdf and is initialized. Ignoring attempt to reload a robot description.
+[ros2_control_node-2] [INFO] [1795332196.307704783] [controller_manager]: Activating controllers: [ gripper_force_controller ]
+[ros2_control_node-2] [WARN] [1795332196.307811047] [controller_manager]: Unable to activate controller 'gripper_force_controller' since the command interface 'finger_left/effort' is not available.
+[ros2_control_node-2] [INFO] [1795332197.291411691] [controller_manager]: Activating controllers: [ joint_state_broadcaster ]
+[ros2_control_node-2] [INFO] [1795332197.295232317] [controller_manager]: Requested controller switch from non-realtime loop
+[ros2_control_node-2] [ERROR] [1795332197.295333751] [joint_state_broadcaster]: No state interfaces found to publish.
+[ros2_control_node-2] [ERROR] [1795332197.295397385] [joint_state_broadcaster]: Error initializing joint data. JointStateBroadcaster will not run.
+[ros2_control_node-2] [WARN] [1795332197.295417807] [joint_state_broadcaster]: Callback returned ERROR during the transition: activate
+[ros2_control_node-2] [ERROR] [1795332197.295432926] [controller_manager]: After activation, controller 'joint_state_broadcaster' is in state 'unconfigured' (1), expected 'active' (3). Releasing interfaces!
+[ros2_control_node-2] [ERROR] [1795332197.295449697] [controller_manager]: At least one controller failed to be activated. Releasing all interfaces and stopping all activated controllers because the switch strictness is set to STRICT.
+[ros2_control_node-2] [ERROR] [1795332197.295490185] [controller_manager]: Could not activate controller : 'joint_state_broadcaster'
+[ros2_control_node-2] [ERROR] [1795332197.295505921] [controller_manager]: Failed switching controllers.... 
+[ros2_control_node-2] [ERROR] [1795332197.295517551] [controller_manager]: Unable to activate controllers: [ joint_state_broadcaster  ]
+[ros2_control_node-2] [INFO] [1795332197.997147743] [controller_manager]: Loading controller : 'gripper_controller' of type 'joint_trajectory_controller/JointTrajectoryController'
+[ros2_control_node-2] [INFO] [1795332197.997216028] [controller_manager]: Loading controller 'gripper_controller'
+[ros2_control_node-2] [ERROR] [1795332197.997332946] [controller_manager]: A controller named 'gripper_controller' was already loaded inside the controller manager
+[ros2_control_node-2] [INFO] [1795332199.054115200] [controller_manager]: Loading controller : 'arm_controller' of type 'joint_trajectory_controller/JointTrajectoryController'
+[ros2_control_node-2] [INFO] [1795332199.054185928] [controller_manager]: Loading controller 'arm_controller'
+[ros2_control_node-2] [ERROR] [1795332199.054321086] [controller_manager]: A controller named 'arm_controller' was already loaded inside the controller manager
+[ERROR] [robot_state_publisher-1]: process has died [pid 211250, exit code -9, cmd '/home/ylnn/DMArmx_learning/.pixi/envs/default/lib/robot_state_publisher/robot_state_publisher --ros-args --params-file /home/ylnn/DMArmx_learning/.run/tmp/launch_params_p8vceqqo'].
+[ros2_control_node-2] [INFO] [1795332774.933651990] [controller_manager]: Received robot description from topic.
+[ros2_control_node-2] [WARN] [1795332774.933865994] [controller_manager]: ResourceManager has already loaded a urdf and is initialized. Ignoring attempt to reload a robot description.
+[ros2_control_node-2] [INFO] [1795332775.364389337] [controller_manager]: Configuring controller: 'joint_state_broadcaster'
+[ros2_control_node-2] [INFO] [1795332775.364533724] [joint_state_broadcaster]: 'joints' or 'interfaces' parameter is empty. Will try to publish all available state interfaces of the URDF joints.
+[ros2_control_node-2] [INFO] [1795332775.379013401] [controller_manager]: Activating controllers: [ joint_state_broadcaster ]
+[ros2_control_node-2] [INFO] [1795332775.385178063] [controller_manager]: Requested controller switch from non-realtime loop
+[ros2_control_node-2] [ERROR] [1795332775.385261113] [joint_state_broadcaster]: No state interfaces found to publish.
+[ros2_control_node-2] [ERROR] [1795332775.385326912] [joint_state_broadcaster]: Error initializing joint data. JointStateBroadcaster will not run.
+[ros2_control_node-2] [WARN] [1795332775.385348912] [joint_state_broadcaster]: Callback returned ERROR during the transition: activate
+[ros2_control_node-2] [ERROR] [1795332775.385364240] [controller_manager]: After activation, controller 'joint_state_broadcaster' is in state 'unconfigured' (1), expected 'active' (3). Releasing interfaces!
+[ros2_control_node-2] [ERROR] [1795332775.385384588] [controller_manager]: At least one controller failed to be activated. Releasing all interfaces and stopping all activated controllers because the switch strictness is set to STRICT.
+[ros2_control_node-2] [ERROR] [1795332775.385408620] [controller_manager]: Could not activate controller : 'joint_state_broadcaster'
+[ros2_control_node-2] [ERROR] [1795332775.385424858] [controller_manager]: Failed switching controllers.... 
+[ros2_control_node-2] [ERROR] [1795332775.385440271] [controller_manager]: Unable to activate controllers: [ joint_state_broadcaster  ]
+[ros2_control_node-2] [INFO] [1795332776.778506654] [controller_manager]: Loading controller : 'gripper_force_controller' of type 'forward_command_controller/ForwardCommandController'
+[ros2_control_node-2] [INFO] [1795332776.778560303] [controller_manager]: Loading controller 'gripper_force_controller'
+[ros2_control_node-2] [ERROR] [1795332776.778654285] [controller_manager]: A controller named 'gripper_force_controller' was already loaded inside the controller manager
+[ros2_control_node-2] [INFO] [1795332777.382791951] [controller_manager]: Activating controllers: [ arm_controller ]
+[ros2_control_node-2] [WARN] [1795332777.382894500] [controller_manager]: Unable to activate controller 'arm_controller' since the command interface 'joint1/position' is not available.
+[ros2_control_node-2] [INFO] [1795332779.090051369] [controller_manager]: Loading controller : 'gripper_controller' of type 'joint_trajectory_controller/JointTrajectoryController'
+[ros2_control_node-2] [INFO] [1795332779.090104638] [controller_manager]: Loading controller 'gripper_controller'
+[ros2_control_node-2] [ERROR] [1795332779.090353011] [controller_manager]: A controller named 'gripper_controller' was already loaded inside the controller manager
+[ros2_control_node-2] [INFO] [1795332824.237554871] [controller_manager]: Received robot description from topic.
+[ros2_control_node-2] [WARN] [1795332824.237635088] [controller_manager]: ResourceManager has already loaded a urdf and is initialized. Ignoring attempt to reload a robot description.
+[ros2_control_node-2] [INFO] [1795332825.556372175] [controller_manager]: Activating controllers: [ gripper_controller ]
+[ros2_control_node-2] [WARN] [1795332825.556469239] [controller_manager]: Unable to activate controller 'gripper_controller' since the command interface 'finger_left/position' is not available.
+[ros2_control_node-2] [INFO] [1795332826.801745561] [controller_manager]: Activating controllers: [ arm_controller ]
+[ros2_control_node-2] [WARN] [1795332826.801859599] [controller_manager]: Unable to activate controller 'arm_controller' since the command interface 'joint1/position' is not available.
+[ros2_control_node-2] [INFO] [1795332828.168032220] [controller_manager]: Activating controllers: [ gripper_force_controller ]
+[ros2_control_node-2] [WARN] [1795332828.168122122] [controller_manager]: Unable to activate controller 'gripper_force_controller' since the command interface 'finger_left/effort' is not available.
+[ros2_control_node-2] [INFO] [1795332828.865151613] [controller_manager]: Configuring controller: 'joint_state_broadcaster'
+[ros2_control_node-2] [INFO] [1795332828.865319185] [joint_state_broadcaster]: 'joints' or 'interfaces' parameter is empty. Will try to publish all available state interfaces of the URDF joints.
+[ros2_control_node-2] [INFO] [1795333390.065761742] [controller_manager]: Received robot description from topic.
+[ros2_control_node-2] [WARN] [1795333390.065870565] [controller_manager]: ResourceManager has already loaded a urdf and is initialized. Ignoring attempt to reload a robot description.
+[ros2_control_node-2] [INFO] [1795333391.297662939] [controller_manager]: Activating controllers: [ joint_state_broadcaster ]
+[ros2_control_node-2] [INFO] [1795333391.305118429] [controller_manager]: Requested controller switch from non-realtime loop
+[ros2_control_node-2] [ERROR] [1795333391.305227864] [joint_state_broadcaster]: No state interfaces found to publish.
+[ros2_control_node-2] [ERROR] [1795333391.305317336] [joint_state_broadcaster]: Error initializing joint data. JointStateBroadcaster will not run.
+[ros2_control_node-2] [WARN] [1795333391.305340925] [joint_state_broadcaster]: Callback returned ERROR during the transition: activate
+[ros2_control_node-2] [ERROR] [1795333391.305356758] [controller_manager]: After activation, controller 'joint_state_broadcaster' is in state 'unconfigured' (1), expected 'active' (3). Releasing interfaces!
+[ros2_control_node-2] [ERROR] [1795333391.305376343] [controller_manager]: At least one controller failed to be activated. Releasing all interfaces and stopping all activated controllers because the switch strictness is set to STRICT.
+[ros2_control_node-2] [ERROR] [1795333391.305403748] [controller_manager]: Could not activate controller : 'joint_state_broadcaster'
+[ros2_control_node-2] [ERROR] [1795333391.305417278] [controller_manager]: Failed switching controllers.... 
+[ros2_control_node-2] [ERROR] [1795333391.305432550] [controller_manager]: Unable to activate controllers: [ joint_state_broadcaster  ]
+[ros2_control_node-2] [INFO] [1795333392.514524708] [controller_manager]: Activating controllers: [ gripper_controller ]
+[ros2_control_node-2] [WARN] [1795333392.514668237] [controller_manager]: Unable to activate controller 'gripper_controller' since the command interface 'finger_left/position' is not available.
+[ros2_control_node-2] [INFO] [1795333393.212735023] [controller_manager]: Loading controller : 'arm_controller' of type 'joint_trajectory_controller/JointTrajectoryController'
+[ros2_control_node-2] [INFO] [1795333393.212805471] [controller_manager]: Loading controller 'arm_controller'
+[ros2_control_node-2] [ERROR] [1795333393.212907978] [controller_manager]: A controller named 'arm_controller' was already loaded inside the controller manager
+[ros2_control_node-2] [INFO] [1795333394.894288542] [controller_manager]: Loading controller : 'gripper_force_controller' of type 'forward_command_controller/ForwardCommandController'
+[ros2_control_node-2] [INFO] [1795333394.894355998] [controller_manager]: Loading controller 'gripper_force_controller'
+[ros2_control_node-2] [ERROR] [1795333394.894463418] [controller_manager]: A controller named 'gripper_force_controller' was already loaded inside the controller manager
+[ros2_control_node-2] [INFO] [1795333413.035821248] [controller_manager]: Received robot description from topic.
+[ros2_control_node-2] [WARN] [1795333413.035911361] [controller_manager]: ResourceManager has already loaded a urdf and is initialized. Ignoring attempt to reload a robot description.
+[ros2_control_node-2] [INFO] [1795333413.485525880] [controller_manager]: Activating controllers: [ arm_controller ]
+[ros2_control_node-2] [WARN] [1795333413.485641773] [controller_manager]: Unable to activate controller 'arm_controller' since the command interface 'joint1/position' is not available.
+[ros2_control_node-2] [INFO] [1795333414.645007395] [controller_manager]: Activating controllers: [ gripper_controller ]
+[ros2_control_node-2] [WARN] [1795333414.645115498] [controller_manager]: Unable to activate controller 'gripper_controller' since the command interface 'finger_left/position' is not available.
+[ros2_control_node-2] [INFO] [1795333415.371868540] [controller_manager]: Loading controller : 'gripper_force_controller' of type 'forward_command_controller/ForwardCommandController'
+[ros2_control_node-2] [INFO] [1795333415.371950997] [controller_manager]: Loading controller 'gripper_force_controller'
+[ros2_control_node-2] [ERROR] [1795333415.372054382] [controller_manager]: A controller named 'gripper_force_controller' was already loaded inside the controller manager
+[ros2_control_node-2] [INFO] [1795333924.628784451] [controller_manager]: Received robot description from topic.
+[ros2_control_node-2] [WARN] [1795333924.628900608] [controller_manager]: ResourceManager has already loaded a urdf and is initialized. Ignoring attempt to reload a robot description.
+[ros2_control_node-2] [INFO] [1795333925.422209269] [controller_manager]: Configuring controller: 'joint_state_broadcaster'
+[ros2_control_node-2] [INFO] [1795333925.422357839] [joint_state_broadcaster]: 'joints' or 'interfaces' parameter is empty. Will try to publish all available state interfaces of the URDF joints.
+[ros2_control_node-2] [INFO] [1795333925.438793586] [controller_manager]: Activating controllers: [ joint_state_broadcaster ]
+[ros2_control_node-2] [INFO] [1795333925.445123549] [controller_manager]: Requested controller switch from non-realtime loop
+[ros2_control_node-2] [ERROR] [1795333925.445176865] [joint_state_broadcaster]: No state interfaces found to publish.
+[ros2_control_node-2] [ERROR] [1795333925.445231857] [joint_state_broadcaster]: Error initializing joint data. JointStateBroadcaster will not run.
+[ros2_control_node-2] [WARN] [1795333925.445250749] [joint_state_broadcaster]: Callback returned ERROR during the transition: activate
+[ros2_control_node-2] [ERROR] [1795333925.445261873] [controller_manager]: After activation, controller 'joint_state_broadcaster' is in state 'unconfigured' (1), expected 'active' (3). Releasing interfaces!
+[ros2_control_node-2] [ERROR] [1795333925.445273873] [controller_manager]: At least one controller failed to be activated. Releasing all interfaces and stopping all activated controllers because the switch strictness is set to STRICT.
+[ros2_control_node-2] [ERROR] [1795333925.445294042] [controller_manager]: Could not activate controller : 'joint_state_broadcaster'
+[ros2_control_node-2] [ERROR] [1795333925.445305037] [controller_manager]: Failed switching controllers.... 
+[ros2_control_node-2] [ERROR] [1795333925.445316516] [controller_manager]: Unable to activate controllers: [ joint_state_broadcaster  ]
+[ros2_control_node-2] [INFO] [1795333927.152694100] [controller_manager]: Activating controllers: [ gripper_force_controller ]
+[ros2_control_node-2] [WARN] [1795333927.152835888] [controller_manager]: Unable to activate controller 'gripper_force_controller' since the command interface 'finger_left/effort' is not available.
+[ros2_control_node-2] [INFO] [1795333928.645903675] [controller_manager]: Activating controllers: [ arm_controller ]
+[ros2_control_node-2] [WARN] [1795333928.646046500] [controller_manager]: Unable to activate controller 'arm_controller' since the command interface 'joint1/position' is not available.
+[move_group-8] [INFO] [1795333965.875556277] [move_group.moveit.moveit.ros.move_group.clear_octomap_service]: Execution request received
+[move_group-8] [INFO] [1795333965.875703568] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 2 controllers in list
+[move_group-8] [INFO] [1795333965.875735524] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 2 controllers in list
+[move_group-8] [INFO] [1795333965.875843735] [move_group.moveit.moveit.ros.trajectory_execution_manager]: Validating trajectory with allowed_start_tolerance 0.1
+[move_group-8] [INFO] [1795333966.876106265] [move_group.moveit.moveit.ros.current_state_monitor]: Didn't receive robot state (joint angles) with recent timestamp within 1.000000 seconds. Requested time 1795333965.875861, but latest received state has time 1795333847.044325.
+[move_group-8] Check clock synchronization if your are running ROS across multiple machines!
+[move_group-8] [WARN] [1795333966.876334144] [move_group.moveit.moveit.ros.trajectory_execution_manager]: Failed to validate trajectory: couldn't receive full current joint state within 1s
+[move_group-8] [INFO] [1795333966.876428049] [move_group.moveit.moveit.ros.move_group.clear_octomap_service]: Execution completed: ABORTED
+[move_group-8] [WARN] [1795333966.876723291] [rclcpp_action]: publish_feedback() called on a goal handle not in executing state, ignoring
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[INFO] [move_group-8]: sending signal 'SIGINT' to process[move_group-8]
+[INFO] [static_transform_publisher-7]: sending signal 'SIGINT' to process[static_transform_publisher-7]
+[INFO] [ros2_control_node-2]: sending signal 'SIGINT' to process[ros2_control_node-2]
+[move_group-8] [INFO] [1795334083.252165963] [rclcpp]: signal_handler(signum=2)
+[static_transform_publisher-7] [INFO] [1795334083.253411906] [rclcpp]: signal_handler(signum=2)
+[ros2_control_node-2] [INFO] [1795334083.255237922] [rclcpp]: signal_handler(signum=2)
+[ros2_control_node-2] [INFO] [1795334083.255332038] [controller_manager]: Shutdown request received....
+[ros2_control_node-2] [INFO] [1795334083.255387912] [controller_manager]: Shutting down all controllers in the controller manager.
+[ros2_control_node-2] [INFO] [1795334083.255413448] [controller_manager]: Shutting down controller 'gripper_force_controller'
+[ros2_control_node-2] [INFO] [1795334083.255655255] [controller_manager]: Shutting down controller 'arm_controller'
+[ros2_control_node-2] [INFO] [1795334083.255777015] [controller_manager]: Shutting down controller 'gripper_controller'
+[ros2_control_node-2] [INFO] [1795334083.255842344] [controller_manager]: Shutting down controller 'joint_state_broadcaster'
+[ros2_control_node-2] [INFO] [1795334083.255887316] [resource_manager]: 'shutdown' hardware 'DmArmxSystem' 
+[ros2_control_node-2] [INFO] [1795334083.255907408] [resource_manager]: Successful 'shutdown' of hardware 'DmArmxSystem'
+[ros2_control_node-2] [WARN] [1795334083.255913065] [controller_manager]: (hardware 'DmArmxSystem'): 'joint6/position' command interface not in available list. This should not happen (hint: multiple cleanup calls).
+[ros2_control_node-2] [WARN] [1795334083.255923186] [controller_manager]: (hardware 'DmArmxSystem'): 'joint5/effort' command interface not in available list. This should not happen (hint: multiple cleanup calls).
+[ros2_control_node-2] [WARN] [1795334083.255929616] [controller_manager]: (hardware 'DmArmxSystem'): 'joint4/position' command interface not in available list. This should not happen (hint: multiple cleanup calls).
+[ros2_control_node-2] [WARN] [1795334083.255935562] [controller_manager]: (hardware 'DmArmxSystem'): 'finger_left/effort' command interface not in available list. This should not happen (hint: multiple cleanup calls).
+[ros2_control_node-2] [WARN] [1795334083.255943003] [controller_manager]: (hardware 'DmArmxSystem'): 'joint6/effort' command interface not in available list. This should not happen (hint: multiple cleanup calls).
+[ros2_control_node-2] [WARN] [1795334083.255949280] [controller_manager]: (hardware 'DmArmxSystem'): 'joint4/effort' command interface not in available list. This should not happen (hint: multiple cleanup calls).
+[ros2_control_node-2] [WARN] [1795334083.255956040] [controller_manager]: (hardware 'DmArmxSystem'): 'joint1/effort' command interface not in available list. This should not happen (hint: multiple cleanup calls).
+[ros2_control_node-2] [WARN] [1795334083.255962402] [controller_manager]: (hardware 'DmArmxSystem'): 'joint3/position' command interface not in available list. This should not happen (hint: multiple cleanup calls).
+[ros2_control_node-2] [WARN] [1795334083.255975574] [controller_manager]: (hardware 'DmArmxSystem'): 'joint2/position' command interface not in available list. This should not happen (hint: multiple cleanup calls).
+[ros2_control_node-2] [WARN] [1795334083.255983058] [controller_manager]: (hardware 'DmArmxSystem'): 'joint2/effort' command interface not in available list. This should not happen (hint: multiple cleanup calls).
+[ros2_control_node-2] [WARN] [1795334083.255988983] [controller_manager]: (hardware 'DmArmxSystem'): 'finger_left/position' command interface not in available list. This should not happen (hint: multiple cleanup calls).
+[ros2_control_node-2] [WARN] [1795334083.255995789] [controller_manager]: (hardware 'DmArmxSystem'): 'joint5/position' command interface not in available list. This should not happen (hint: multiple cleanup calls).
+[ros2_control_node-2] [WARN] [1795334083.256001429] [controller_manager]: (hardware 'DmArmxSystem'): 'joint1/position' command interface not in available list. This should not happen (hint: multiple cleanup calls).
+[ros2_control_node-2] [WARN] [1795334083.256010421] [controller_manager]: (hardware 'DmArmxSystem'): 'joint3/effort' command interface not in available list. This should not happen (hint: multiple cleanup calls).
+[ros2_control_node-2] [WARN] [1795334083.256019063] [controller_manager]: (hardware 'DmArmxSystem'): 'finger_left/effort' state interface not in available list. This should not happen (hint: multiple cleanup calls).
+[ros2_control_node-2] [WARN] [1795334083.256025277] [controller_manager]: (hardware 'DmArmxSystem'): 'finger_left/velocity' state interface not in available list. This should not happen (hint: multiple cleanup calls).
+[ros2_control_node-2] [WARN] [1795334083.256030611] [controller_manager]: (hardware 'DmArmxSystem'): 'joint6/effort' state interface not in available list. This should not happen (hint: multiple cleanup calls).
+[ros2_control_node-2] [WARN] [1795334083.256115879] [controller_manager]: (hardware 'DmArmxSystem'): 'joint2/effort' state interface not in available list. This should not happen (hint: multiple cleanup calls).
+[ros2_control_node-2] [WARN] [1795334083.256133959] [controller_manager]: (hardware 'DmArmxSystem'): 'joint3/position' state interface not in available list. This should not happen (hint: multiple cleanup calls).
+[ros2_control_node-2] [WARN] [1795334083.256140889] [controller_manager]: (hardware 'DmArmxSystem'): 'joint2/position' state interface not in available list. This should not happen (hint: multiple cleanup calls).
+[ros2_control_node-2] [WARN] [1795334083.256147211] [controller_manager]: (hardware 'DmArmxSystem'): 'joint1/effort' state interface not in available list. This should not happen (hint: multiple cleanup calls).
+[ros2_control_node-2] [WARN] [1795334083.256152545] [controller_manager]: (hardware 'DmArmxSystem'): 'joint4/effort' state interface not in available list. This should not happen (hint: multiple cleanup calls).
+[ros2_control_node-2] [WARN] [1795334083.256163449] [controller_manager]: (hardware 'DmArmxSystem'): 'joint2/velocity' state interface not in available list. This should not happen (hint: multiple cleanup calls).
+[ros2_control_node-2] [WARN] [1795334083.256169335] [controller_manager]: (hardware 'DmArmxSystem'): 'joint3/effort' state interface not in available list. This should not happen (hint: multiple cleanup calls).
+[ros2_control_node-2] [WARN] [1795334083.256175118] [controller_manager]: (hardware 'DmArmxSystem'): 'joint3/velocity' state interface not in available list. This should not happen (hint: multiple cleanup calls).
+[ros2_control_node-2] [WARN] [1795334083.256180455] [controller_manager]: (hardware 'DmArmxSystem'): 'joint1/position' state interface not in available list. This should not happen (hint: multiple cleanup calls).
+[ros2_control_node-2] [WARN] [1795334083.256185964] [controller_manager]: (hardware 'DmArmxSystem'): 'joint1/velocity' state interface not in available list. This should not happen (hint: multiple cleanup calls).
+[ros2_control_node-2] [WARN] [1795334083.256191197] [controller_manager]: (hardware 'DmArmxSystem'): 'joint4/position' state interface not in available list. This should not happen (hint: multiple cleanup calls).
+[ros2_control_node-2] [WARN] [1795334083.256197610] [controller_manager]: (hardware 'DmArmxSystem'): 'finger_left/position' state interface not in available list. This should not happen (hint: multiple cleanup calls).
+[ros2_control_node-2] [WARN] [1795334083.256203425] [controller_manager]: (hardware 'DmArmxSystem'): 'joint4/velocity' state interface not in available list. This should not happen (hint: multiple cleanup calls).
+[ros2_control_node-2] [WARN] [1795334083.256214274] [controller_manager]: (hardware 'DmArmxSystem'): 'joint6/velocity' state interface not in available list. This should not happen (hint: multiple cleanup calls).
+[ros2_control_node-2] [WARN] [1795334083.256219963] [controller_manager]: (hardware 'DmArmxSystem'): 'joint5/position' state interface not in available list. This should not happen (hint: multiple cleanup calls).
+[ros2_control_node-2] [WARN] [1795334083.256225594] [controller_manager]: (hardware 'DmArmxSystem'): 'joint5/velocity' state interface not in available list. This should not happen (hint: multiple cleanup calls).
+[ros2_control_node-2] [WARN] [1795334083.256230995] [controller_manager]: (hardware 'DmArmxSystem'): 'joint6/position' state interface not in available list. This should not happen (hint: multiple cleanup calls).
+[ros2_control_node-2] [WARN] [1795334083.256240063] [controller_manager]: (hardware 'DmArmxSystem'): 'joint5/effort' state interface not in available list. This should not happen (hint: multiple cleanup calls).
+[ros2_control_node-2] [INFO] [1795334083.256283842] [controller_manager]: Shutting down the controller manager.
+[ros2_control_node-2] [INFO] [1795334083.266193860] [controller_manager.pal_statistics]: Async messages lost 0
+[ros2_control_node-2] [INFO] [1795334083.266218619] [controller_manager.pal_statistics]: publish_async_failures_ 0
+[ros2_control_node-2] [INFO] [1795334083.268534054] [controller_manager.pal_statistics]: Async messages lost 0
+[ros2_control_node-2] [INFO] [1795334083.268556063] [controller_manager.pal_statistics]: publish_async_failures_ 0
+[move_group-8] [INFO] [1795334083.295051613] [move_group.moveit.moveit.ros.moveit_cpp]: Deleting MoveItCpp
+[move_group-8] [INFO] [1795334083.316122467] [move_group.moveit.moveit.ros.planning_scene_monitor]: Stopped publishing maintained planning scene.
+[move_group-8] [INFO] [1795334083.317215934] [move_group.moveit.moveit.ros.planning_scene_monitor]: Stopping world geometry monitor
+[move_group-8] [INFO] [1795334083.317843408] [move_group.moveit.moveit.ros.planning_scene_monitor]: Stopping planning scene monitor
+[INFO] [static_transform_publisher-7]: process has finished cleanly [pid 211262]
+[INFO] [ros2_control_node-2]: process has finished cleanly [pid 211252]
+[INFO] [move_group-8]: process has finished cleanly [pid 211264]
