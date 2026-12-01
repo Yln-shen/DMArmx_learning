@@ -18,8 +18,10 @@ import rclpy
 from rclpy.node import Node
 from rclpy.qos import qos_profile_sensor_data
 
-from geometry_msgs.msg import PoseStamped
+from geometry_msgs.msg import PoseStamped, Point, TransformStamped
 from sensor_msgs.msg import CameraInfo
+from visualization_msgs.msg import Marker
+import tf2_ros
 
 from dm_armx_interfaces.msg import CubesMsg
 
@@ -35,6 +37,36 @@ def quat_to_matrix(x, y, z, w):
         [2 * (x * y + z * w), 1 - 2 * (x * x + z * z), 2 * (y * z - x * w)],
         [2 * (x * z - y * w), 2 * (y * z + x * w), 1 - 2 * (x * x + y * y)],
     ])
+
+
+def matrix_to_quat(R):
+    """3x3 旋转矩阵 → xyzw 四元数（发布静态 TF 用）。"""
+    tr = R[0, 0] + R[1, 1] + R[2, 2]
+    if tr > 0.0:
+        s = math.sqrt(tr + 1.0) * 2.0
+        w = 0.25 * s
+        x = (R[2, 1] - R[1, 2]) / s
+        y = (R[0, 2] - R[2, 0]) / s
+        z = (R[1, 0] - R[0, 1]) / s
+    elif R[0, 0] > R[1, 1] and R[0, 0] > R[2, 2]:
+        s = math.sqrt(1.0 + R[0, 0] - R[1, 1] - R[2, 2]) * 2.0
+        w = (R[2, 1] - R[1, 2]) / s
+        x = 0.25 * s
+        y = (R[0, 1] + R[1, 0]) / s
+        z = (R[0, 2] + R[2, 0]) / s
+    elif R[1, 1] > R[2, 2]:
+        s = math.sqrt(1.0 + R[1, 1] - R[0, 0] - R[2, 2]) * 2.0
+        w = (R[0, 2] - R[2, 0]) / s
+        x = (R[0, 1] + R[1, 0]) / s
+        y = 0.25 * s
+        z = (R[1, 2] + R[2, 1]) / s
+    else:
+        s = math.sqrt(1.0 + R[2, 2] - R[0, 0] - R[1, 1]) * 2.0
+        w = (R[1, 0] - R[0, 1]) / s
+        x = (R[0, 2] + R[2, 0]) / s
+        y = (R[1, 2] + R[2, 1]) / s
+        z = 0.25 * s
+    return x, y, z, w
 
 
 class VisionBridge(Node):
@@ -78,6 +110,98 @@ class VisionBridge(Node):
             f'z_plane={0.5 * self.cube_size:.4f} '
             f't_he={self.t_he.round(4).tolist()}')
 
+        # 把相机位姿也画到 RViz：静态 TF + 视锥 Marker。
+        # 两者与上面的换算用同一份手眼矩阵，不存在"显示一套、算另一套"。
+        self._publish_camera_tf()
+        self._publish_camera_marker()
+
+    # ---------------- 相机可视化 ----------------
+    def _publish_camera_tf(self):
+        """base_link → camera_optical_frame（静态 TF，RViz 的 TF 显示可见）。"""
+        x, y, z, w = matrix_to_quat(self.R_he)
+        tf = TransformStamped()
+        tf.header.stamp = self.get_clock().now().to_msg()
+        tf.header.frame_id = 'base_link'
+        tf.child_frame_id = 'camera_optical_frame'
+        tf.transform.translation.x = float(self.t_he[0])
+        tf.transform.translation.y = float(self.t_he[1])
+        tf.transform.translation.z = float(self.t_he[2])
+        tf.transform.rotation.x = float(x)
+        tf.transform.rotation.y = float(y)
+        tf.transform.rotation.z = float(z)
+        tf.transform.rotation.w = float(w)
+        self._static_tf = tf2_ros.StaticTransformBroadcaster(self)
+        self._static_tf.sendTransform(tf)
+        self.get_logger().info(
+            '已发布静态 TF base_link → camera_optical_frame '
+            f'({self.t_he.round(3).tolist()})')
+
+    def _publish_camera_marker(self):
+        """相机视锥（LINE_LIST）：4 条棱 + 底边矩形 + 顶点小球，一次发布、latched。"""
+        from rclpy.qos import DurabilityPolicy, QoSProfile
+
+        depth = 0.18          # 视锥长度（m），只为示意朝向，不是真实靶面
+        half_w = depth * math.tan(math.radians(30.0))
+        half_h = half_w * 0.75
+
+        # 相机系下的点：光轴为 +Z，x 右、y 下
+        corners = [
+            np.array([-half_w, -half_h, depth]),
+            np.array([half_w, -half_h, depth]),
+            np.array([half_w, half_h, depth]),
+            np.array([-half_w, half_h, depth]),
+        ]
+        apex = np.zeros(3)
+
+        def to_base(p_cam):
+            return self.t_he + self.R_he @ p_cam
+
+        pts = []
+        for c in corners:                      # 顶点 → 四角
+            pts.append((to_base(apex), to_base(c)))
+        for i in range(4):                     # 底边矩形
+            pts.append((to_base(corners[i]), to_base(corners[(i + 1) % 4])))
+
+        marker = Marker()
+        marker.header.frame_id = 'base_link'
+        marker.header.stamp = self.get_clock().now().to_msg()
+        marker.ns = 'camera'
+        marker.id = 0
+        marker.type = Marker.LINE_LIST
+        marker.action = Marker.ADD
+        marker.scale.x = 0.004
+        marker.color.r, marker.color.g, marker.color.b, marker.color.a = 1.0, 0.6, 0.0, 0.9
+        for a, b in pts:
+            marker.points.append(Point(x=float(a[0]), y=float(a[1]), z=float(a[2])))
+            marker.points.append(Point(x=float(b[0]), y=float(b[1]), z=float(b[2])))
+
+        text = Marker()
+        text.header = marker.header
+        text.ns = 'camera'
+        text.id = 1
+        text.type = Marker.TEXT_VIEW_FACING
+        text.action = Marker.ADD
+        text.pose.position.x = float(self.t_he[0])
+        text.pose.position.y = float(self.t_he[1])
+        text.pose.position.z = float(self.t_he[2] + 0.05)
+        text.scale.z = 0.025
+        text.color.r = text.color.g = text.color.b = 1.0
+        text.color.a = 0.9
+        text.text = 'camera'
+
+        latched = QoSProfile(depth=1, durability=DurabilityPolicy.TRANSIENT_LOCAL)
+        self._marker_pub = self.create_publisher(Marker, '~/camera_marker', latched)
+        self._camera_markers = [marker, text]
+        self._marker_pub.publish(marker)
+        self._marker_pub.publish(text)
+        # 1 Hz 重发：后开的 RViz 用默认 volatile 订阅也能收到
+        self.create_timer(1.0, self._republish_markers)
+
+    def _republish_markers(self):
+        for m in self._camera_markers:
+            m.header.stamp = self.get_clock().now().to_msg()
+            self._marker_pub.publish(m)
+
     # ---------------- 回调 ----------------
     def _on_camera_info(self, msg: CameraInfo):
         k = np.array(msg.k, dtype=np.float64).reshape(3, 3)
@@ -100,8 +224,8 @@ class VisionBridge(Node):
 
     def _on_cubes(self, msg: CubesMsg):
         if self.K is None:
-            self.get_logger().warn('还没有有效的 camera_info，跳过本帧',
-                                   throttle_duration_sec=2.0)
+            self.get_logger().warning('还没有有效的 camera_info，跳过本帧',
+                                      throttle_duration_sec=2.0)
             return
 
         best = None

@@ -449,3 +449,36 @@ ros2 service call /pick_place/run dm_armx_interfaces/srv/PickPlace \
 3. 当前这台 "Generic USB Webcam" 是否就是标定（内参 + 手眼）用的那台？
 
 任一为「是」，就需要**重做手眼标定**（`手眼标定_runbook.md`），之后同一条命令即可复跑 M4。
+
+---
+
+## 13. 真机全链路跑通（2026-12-01）
+
+`检测 → bridge → orchestrator → /pick_place/run → MTC 18 段 → 真机抓放 → 回 home`
+全部完成，`success=1 message=ok`，耗时 111 s。
+
+关键证据：`close gripper: 夹到物体后停住 (final_pos=0.0146)` ⇒ 两指间距 29.2 mm = 3 cm 方块。
+抓完后原位置绿色像素 600+ → 47，方块确实被搬到了 `place`。
+
+### 13.1 之前「抓不到的」真正原因（三层，逐个修掉）
+
+| # | 问题 | 现象 | 修法 |
+|---|---|---|---|
+| 1 | **joint1 offset 差 90°** | 初始姿态就与 RViz 不符；用户俯视判断"整体需逆时针转 90°" | 滑块标定时把 joint1 拖到 −90°，而真机是 0°（两者都"与轴对齐"）⇒ `offset −= π/2` → `−1.092647` |
+| 2 | **改 offset 后没同步 2π 展开窗口** | joint6 报 **−6.126**（URDF 限位 ±3.14），JTC 要转一整圈才"到位" ⇒ 反复 `PATH_TOLERANCE_VIOLATED(-4)`、`descend` 直接失败 | `unwrap_min/max` 全部按 `新 offset − 旧 offset` 平移；joint6 变 `[−0.3544, 5.8956]` |
+| 3 | `Rviz` 里底座外形转 90° | 纯外观（用户确认"只有底座外形转了"） | `base_link` 的 3 个 visual + collision 加 `rpy="0 0 1.5708"` |
+
+> 教训：**改 offset 必须同时改 unwrap 窗口**，否则单圈绝对编码器的分支选择会错 2π，
+> 表现是"初始位置对、一运动就废"，且 JTC 报的是 `-4`（路径容差）而不是明显的越界错误。
+
+### 13.2 新增：相机在 RViz 里可见
+
+`vision_bridge` 启动时发布（与换算同源，避免"显示一套、算一套"）：
+- 静态 TF `base_link → camera_optical_frame`；
+- 橙色视锥 + "camera" 标签 Marker，1 Hz 重发（`/vision_bridge/camera_marker`）。
+- `moveit.rviz` 增加 TF 与 CameraMarker 两个显示。
+
+### 13.3 遗留
+
+- 多段报「执行后姿态没完全到位（继续）」：`waitForState` 的容差判据偏紧，不影响完成，可后续调。
+- `place` 仍是高位松手（TCP z=0.056，离桌约 4 cm），用户此前决定先观察。

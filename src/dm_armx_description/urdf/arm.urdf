@@ -56,28 +56,28 @@
       <inertia ixx="0.00133040" ixy="0.00000001" ixz="0.00000000" iyy="0.00213119" iyz="0.00000000" izz="0.00275877" /> <!-- 惯性张量 6 个分量 -->
     </inertial>                                                      <!-- 惯性参数块结束 -->
     <visual name="base_link_silver_trim">                            <!-- 可视化元素：银色装饰部分 -->
-      <origin xyz="0 0 0" rpy="0 0 0" />                             <!-- 相对 link 原点无平移无旋转 -->
+      <origin xyz="0 0 0" rpy="0 0 1.5708" />                             <!-- 2026-12-01：真机底座与模型外形差 90°（俯视逆时针），网格绕 Z 转 1.5708；运动学不变 -->
       <geometry>                                                     <!-- 几何形状块开始 -->
         <mesh filename="package://dm_armx_description/meshes/visual/colored_base_link_silver_trim.stl" /> <!-- 加载银色 STL 网格 -->
       </geometry>                                                    <!-- 几何形状块结束 -->
       <material name="silver_trim" />                                <!-- 使用 silver_trim 材质 -->
     </visual>                                                        <!-- 可视化元素结束 -->
     <visual name="base_link_hardware_black">                         <!-- 可视化元素：五金件黑色部分 -->
-      <origin xyz="0 0 0" rpy="0 0 0" />                             <!-- 相对 link 原点无变换 -->
+      <origin xyz="0 0 0" rpy="0 0 1.5708" />                             <!-- 相对 link 原点无变换 -->
       <geometry>                                                     <!-- 几何形状块开始 -->
         <mesh filename="package://dm_armx_description/meshes/visual/colored_base_link_hardware_black.stl" /> <!-- 加载五金黑 STL 网格 -->
       </geometry>                                                    <!-- 几何形状块结束 -->
       <material name="hardware_black" />                             <!-- 使用 hardware_black 材质 -->
     </visual>                                                        <!-- 可视化元素结束 -->
     <visual name="base_link_matte_black">                            <!-- 可视化元素：哑光黑部分 -->
-      <origin xyz="0 0 0" rpy="0 0 0" />                             <!-- 相对 link 原点无变换 -->
+      <origin xyz="0 0 0" rpy="0 0 1.5708" />                             <!-- 相对 link 原点无变换 -->
       <geometry>                                                     <!-- 几何形状块开始 -->
         <mesh filename="package://dm_armx_description/meshes/visual/colored_base_link_matte_black.stl" /> <!-- 加载哑光黑 STL 网格 -->
       </geometry>                                                    <!-- 几何形状块结束 -->
       <material name="matte_black" />                                <!-- 使用 matte_black 材质 -->
     </visual>                                                        <!-- 可视化元素结束 -->
     <collision>                                                      <!-- 碰撞体定义块开始 -->
-      <origin xyz="0 0 0" rpy="0 0 0" />                             <!-- 碰撞体相对 link 原点无变换 -->
+      <origin xyz="0 0 0" rpy="0 0 1.5708" />                             <!-- 碰撞体相对 link 原点无变换 -->
       <geometry>                                                     <!-- 几何形状块开始 -->
         <mesh filename="package://dm_armx_description/meshes/collision/base_link.STL" />        <!-- 加载碰撞检测用 STL 网格 -->
       </geometry>                                                    <!-- 几何形状块结束 -->
