@@ -18,7 +18,14 @@ import os
 
 from ament_index_python.packages import get_package_share_directory
 from launch import LaunchDescription
-from launch.actions import DeclareLaunchArgument, IncludeLaunchDescription
+from launch.actions import (
+    DeclareLaunchArgument,
+    EmitEvent,
+    IncludeLaunchDescription,
+    RegisterEventHandler,
+)
+from launch.event_handlers import OnProcessExit
+from launch.events import Shutdown
 from launch.launch_description_sources import AnyLaunchDescriptionSource
 from launch.substitutions import LaunchConfiguration
 from launch_ros.actions import Node
@@ -70,4 +77,15 @@ def generate_launch_description():
         parameters=[vis_params],
     )
 
-    return LaunchDescription([camera_index, device_path, arm, camera, detector, bridge])
+    # 相机节点一旦退出（找不到设备 / 运行中掉线 / 被 Ctrl-C），整条 launch 一起收工。
+    # 否则 detector、vision_bridge 会对着没有图像流的输入空转，也容易掩盖故障。
+    shutdown_on_camera_exit = RegisterEventHandler(
+        OnProcessExit(
+            target_action=camera,
+            on_exit=[EmitEvent(event=Shutdown(reason='usb_camera_node 已退出'))],
+        )
+    )
+
+    return LaunchDescription([
+        camera_index, device_path, arm, camera, detector, bridge, shutdown_on_camera_exit,
+    ])

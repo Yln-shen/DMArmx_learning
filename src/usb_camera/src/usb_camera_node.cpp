@@ -11,6 +11,7 @@
 #include <unistd.h>            // close()
 #include <atomic>              // std::atomic
 #include <cerrno>              // errno
+#include <chrono>              // std::chrono::milliseconds
 #include <cmath>               // std::abs
 #include <cstring>             // memset, memcpy
 #include <memory>              // std::make_shared
@@ -78,6 +79,18 @@ public:
             }
         }
 
+        // ===== 设备存在性检查 =====
+        // 找不到设备就立刻以非零码退出：绝不能让节点在"死设备"上继续跑，
+        // 否则 cap_.read() 会一直失败，配合 launch 的日志重定向能在几分钟内写出几 GB。
+        resolved_device_ = device_name();
+        if (access(resolved_device_.c_str(), F_OK) != 0) {
+            RCLCPP_FATAL(this->get_logger(),
+                "找不到视频设备 %s（device_path=%s, camera_index=%d），节点退出",
+                resolved_device_.c_str(), device_path_.c_str(), camera_index_);
+            throw std::runtime_error("video device not found: " + resolved_device_);
+        }
+        RCLCPP_INFO(this->get_logger(), "使用视频设备: %s", resolved_device_.c_str());
+
         // ===== V4L2 硬设置 =====
         // 在 Open 之前配置底层格式，确保带宽协商正确
         configure_v4l2();
@@ -120,6 +133,8 @@ public:
 
         // 启动独立采帧线程 (替换掉旧的 create_timer)
         capture_thread_ = std::thread(&USBCameraNode::capture_loop, this);
+        // 看门狗：设备节点一消失（USB 掉线/被拔）就退出，不指望阻塞中的 cap_.read() 及时返回
+        watchdog_thread_ = std::thread(&USBCameraNode::device_watchdog, this);
 
         RCLCPP_INFO(this->get_logger(),
             "相机确认工作参数: %dx%d @ %.2f FPS, 格式: %s, 曝光: %s, 增益: %d",
@@ -133,6 +148,9 @@ public:
     ~USBCameraNode() override
     {
         running_ = false;
+        if (watchdog_thread_.joinable()) {
+            watchdog_thread_.join();
+        }
         if (capture_thread_.joinable()) {
             capture_thread_.join();
         }
@@ -161,8 +179,8 @@ private:
 
     void configure_v4l2()
     {
-        // 1. 构造设备路径
-        std::string device = device_name();
+        // 1. 设备路径（构造函数里已解析并校验过存在性）
+        const std::string device = resolved_device_.empty() ? device_name() : resolved_device_;
 
         // 2. 底层打开设备
         int fd = open(device.c_str(), O_RDWR);
@@ -234,11 +252,9 @@ private:
         // 注意：部分摄像头在 close(fd) 后会重置设置。
         // 如果发现 OpenCV 打开后配置失效，需要在 OpenCV 打开后再用 cap_.set() 重新设定一遍。
         RCLCPP_INFO(this->get_logger(), "底层配置完毕，移交 OpenCV 打开...");
-        if (device_path_.empty()) {
-            cap_.open(camera_index_, cv::CAP_V4L2);
-        } else {
-            cap_.open(device_path_, cv::CAP_V4L2);
-        }
+        // 用解析后的路径：device_path_ 可能因为 by-id 链接不存在而需要退回 /dev/videoN，
+        // 直接拿 device_path_ 去 open 会在 by-id 不存在的机器上必失败
+        cap_.open(device, cv::CAP_V4L2);
 
         if (!cap_.isOpened()) {
             RCLCPP_ERROR(this->get_logger(), "cv::VideoCapture 初始化失败！");
@@ -362,15 +378,40 @@ private:
     // ========== 独立线程死循环采帧 ==========
     void capture_loop()
     {
+        int fail_streak = 0;   // 连续采帧失败次数
         while (rclcpp::ok() && running_.load()) {
             cv::Mat frame;
             
             // cap_.read() 是底层的阻塞调用
             // 只要硬件缓冲区有一帧新图像，就会立刻返回，保证零延迟
             if (!cap_.read(frame)) {
-                RCLCPP_WARN(this->get_logger(), "捕获帧失败 (Frame Dropped or Timeout)");
-                continue;  // 失败不退出，继续尝试下一帧
+                ++fail_streak;
+
+                // 情况一：设备节点本身没了（USB 被拔/掉线）——立刻退出，不再重试
+                if (access(resolved_device_.c_str(), F_OK) != 0) {
+                    RCLCPP_ERROR(this->get_logger(),
+                        "视频设备 %s 已消失（USB 掉线？），节点退出", resolved_device_.c_str());
+                    request_exit();
+                    break;
+                }
+
+                // 情况二：设备还在，但连续约 10 s 一帧都读不到（被别的进程占用/带宽不足）
+                if (fail_streak > 1000) {
+                    RCLCPP_ERROR(this->get_logger(),
+                        "连续 %d 次采帧失败（约 10 s），判定相机不可用，节点退出", fail_streak);
+                    request_exit();
+                    break;
+                }
+
+                // 采帧失败时如果既不限流也不让出 CPU，本循环会以每秒数万次的速度空转，
+                // 每条 WARN 都会被 ros2 launch 写进 ~/.ros/log/<node>_<pid>_<ts>.log，
+                // 几分钟就能写出几个 GB（2026-12-09 实测：4.2 GB / 14 min，约 5.4 万行/秒）。
+                RCLCPP_WARN_THROTTLE(this->get_logger(), *this->get_clock(), 2000,
+                                     "捕获帧失败 (Frame Dropped or Timeout)");
+                std::this_thread::sleep_for(std::chrono::milliseconds(10));
+                continue;
             }
+            fail_streak = 0;
 
             auto stamp = this->now();
             std_msgs::msg::Header header;
@@ -394,6 +435,34 @@ private:
         }
     }
 
+    // 统一的"请求退出"：停掉采集循环并让 main 里的 spin 返回
+    void request_exit()
+    {
+        running_ = false;
+        if (rclcpp::ok()) {
+            rclcpp::shutdown();
+        }
+    }
+
+    // ========== 看门狗：设备节点消失就退出 ==========
+    // 只靠 cap_.read() 的返回值发现掉线并不可靠（有的驱动会让 read 一直阻塞），
+    // 所以单独用一条线程按 0.5 s 粒度检查设备节点是否还在。
+    void device_watchdog()
+    {
+        while (rclcpp::ok() && running_.load()) {
+            std::this_thread::sleep_for(std::chrono::milliseconds(500));
+            if (!running_.load()) {
+                break;
+            }
+            if (access(resolved_device_.c_str(), F_OK) != 0) {
+                RCLCPP_ERROR(this->get_logger(),
+                    "视频设备 %s 已消失（USB 掉线？），节点退出", resolved_device_.c_str());
+                request_exit();
+                return;
+            }
+        }
+    }
+
     // 成员
     cv::VideoCapture cap_;
     rclcpp::Publisher<sensor_msgs::msg::Image>::SharedPtr image_pub_;
@@ -403,6 +472,7 @@ private:
 
     int camera_index_;
     std::string device_path_;   // 非空时优先于 camera_index_（稳定 by-id 路径）
+    std::string resolved_device_;   // 构造时解析出的实际设备节点，如 /dev/video4
     int frame_width_;
     int frame_height_;
     double fps_;
@@ -416,6 +486,7 @@ private:
     std::string encoding_str_;
     // 新增：独立线程与控制标志
     std::thread capture_thread_;
+    std::thread watchdog_thread_;
     std::atomic<bool> running_{true};
     // bool web_cam_;
     // std::string web_cam_url_;
@@ -424,7 +495,17 @@ private:
 int main(int argc, char * argv[])
 {
     rclcpp::init(argc, argv);
-    rclcpp::spin(std::make_shared<USBCameraNode>());
+
+    // 构造失败（比如找不到 /dev/video*）时不要让它抛到 std::terminate：
+    // 那会 abort 并触发 apport 生成 core dump，遇到反复重启还会再写一堆盘。
+    int exit_code = 0;
+    try {
+        rclcpp::spin(std::make_shared<USBCameraNode>());
+    } catch (const std::exception & e) {
+        RCLCPP_FATAL(rclcpp::get_logger("usb_camera_node"), "节点启动失败: %s", e.what());
+        exit_code = 1;
+    }
+
     rclcpp::shutdown();
-    return 0;
+    return exit_code;
 }
