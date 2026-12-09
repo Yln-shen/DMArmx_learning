@@ -1,6 +1,0 @@
-[INFO] [launch]: All log files can be found below /home/ylnn/DMArmx_learning/.run/log/2026-11-22-15-09-55-846921-ylnn-ThinkBook-16-G8-IPH-154
-[INFO] [launch]: Default logging verbosity is set to INFO
-[INFO] [mtc_tutorial-1]: process started with pid [172]
-[INFO] [gripper_grasp_server-2]: process started with pid [174]
-[gripper_grasp_server-2] [INFO] [1795331396.397534815] [gripper_grasp_server]: gripper_grasp_server 就绪：joint=finger_left stall=0.300s
-[mtc_tutorial-1] [INFO] [1795331396.790490281] [mtc_tutorial]: 参数: cube=(-0.044,-0.318,0.015) size=0.030 approach=0.050 lift=0.040 place=0.050 tcp=0.16539 yaw=1.571 force=10.0 vel=0.10 open=0.050 close=0.000

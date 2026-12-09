@@ -1,0 +1,4 @@
+[submodule "src/moveit_calibration"]
+	path = src/moveit_calibration
+	url = https://github.com/moveit/moveit_calibration.git
+	branch = ros2
