@@ -28,6 +28,8 @@ public:
         // this->declare_parameter<std::string>("web_cam_url", "http://127.0.0.1:4090/video");
 
         this->declare_parameter<int>("camera_index", 4);
+        // 稳定设备路径（by-id）：非空且存在时优先于 camera_index
+        this->declare_parameter<std::string>("device_path", "");
         this->declare_parameter<bool>("exposure_auto", true);
         this->declare_parameter<int>("exposure_time", 800);
         this->declare_parameter<double>("fps", 120.0);
@@ -49,6 +51,9 @@ public:
 
         // 其他参数（允许动态修改）
         this->get_parameter_or("camera_index", camera_index_, 4);
+        // 稳定设备路径（如 /dev/v4l/by-id/usb-...-video-index0）：
+        // 非空时优先用它，避免 USB 重新枚举后 /dev/videoN 变化导致打不开
+        this->get_parameter_or("device_path", device_path_, std::string(""));
         this->get_parameter_or("fps", fps_, 120.0);
         this->get_parameter_or("exposure_auto", exposure_auto_, true);
         this->get_parameter_or("exposure_time", exposure_time_, 800);
@@ -139,10 +144,25 @@ public:
 
 private:
     // ========== V4L2 配置 ==========
+    // 设备路径：device_path 参数优先，否则退回 /dev/video<index>
+    std::string device_name() const
+    {
+        // by-id 链接可能在相机未插/换型号时不存在 → 退回索引
+        if (!device_path_.empty() && access(device_path_.c_str(), F_OK) == 0) {
+            return device_path_;
+        }
+        if (!device_path_.empty()) {
+            RCLCPP_WARN_THROTTLE(this->get_logger(), *this->get_clock(), 5000,
+                "稳定路径 %s 不存在，退回 /dev/video%d",
+                device_path_.c_str(), camera_index_);
+        }
+        return "/dev/video" + std::to_string(camera_index_);
+    }
+
     void configure_v4l2()
     {
         // 1. 构造设备路径
-        std::string device = "/dev/video" + std::to_string(camera_index_);
+        std::string device = device_name();
 
         // 2. 底层打开设备
         int fd = open(device.c_str(), O_RDWR);
@@ -214,7 +234,11 @@ private:
         // 注意：部分摄像头在 close(fd) 后会重置设置。
         // 如果发现 OpenCV 打开后配置失效，需要在 OpenCV 打开后再用 cap_.set() 重新设定一遍。
         RCLCPP_INFO(this->get_logger(), "底层配置完毕，移交 OpenCV 打开...");
-        cap_.open(camera_index_, cv::CAP_V4L2);
+        if (device_path_.empty()) {
+            cap_.open(camera_index_, cv::CAP_V4L2);
+        } else {
+            cap_.open(device_path_, cv::CAP_V4L2);
+        }
 
         if (!cap_.isOpened()) {
             RCLCPP_ERROR(this->get_logger(), "cv::VideoCapture 初始化失败！");
@@ -226,7 +250,7 @@ private:
     // ========== V4L2 控制 ==========
     void set_v4l2_control(int control_id, int value)
     {
-        std::string device = "/dev/video" + std::to_string(camera_index_);
+        std::string device = device_name();
         int fd = open(device.c_str(), O_RDWR);
         if (fd < 0) {
             RCLCPP_ERROR(this->get_logger(), "无法打开设备 %s", device.c_str());
@@ -378,6 +402,7 @@ private:
     rclcpp::node_interfaces::OnSetParametersCallbackHandle::SharedPtr callback_handle_;
 
     int camera_index_;
+    std::string device_path_;   // 非空时优先于 camera_index_（稳定 by-id 路径）
     int frame_width_;
     int frame_height_;
     double fps_;

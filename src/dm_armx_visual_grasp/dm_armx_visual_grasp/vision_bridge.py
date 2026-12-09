@@ -81,6 +81,9 @@ class VisionBridge(Node):
         # 相机系 = optical frame（x 右、y 下、z 前），与 CameraInfo 一致
         self.R_he = quat_to_matrix(*[float(v) for v in q])
 
+        # 方块 Marker 的默认位置（相机没检测到时显示它）
+        self.declare_parameter('cube_marker_xyz', [-0.044, -0.318, 0.015])
+
         self.declare_parameter('cube_topic', '/detector/cube_info')
         self.declare_parameter('camera_info_topic', '/camera_info')
         self.declare_parameter('target_topic', '/vision/target')
@@ -191,16 +194,43 @@ class VisionBridge(Node):
 
         latched = QoSProfile(depth=1, durability=DurabilityPolicy.TRANSIENT_LOCAL)
         self._marker_pub = self.create_publisher(Marker, '~/camera_marker', latched)
+
+        # 方块 Marker：有检测就跟随检测位置，没有就停在 cube_marker_xyz 参数（默认原抓取点）
+        cube = Marker()
+        cube.header.frame_id = 'base_link'
+        cube.header.stamp = self.get_clock().now().to_msg()
+        cube.ns = 'cube'
+        cube.id = 2
+        cube.type = Marker.CUBE
+        cube.action = Marker.ADD
+        cube.scale.x = cube.scale.y = cube.scale.z = float(self.cube_size)
+        cube.color.r, cube.color.g, cube.color.b, cube.color.a = 0.0, 0.8, 1.0, 0.85
+        p = self.get_parameter('cube_marker_xyz').value
+        cube.pose.position.x, cube.pose.position.y, cube.pose.position.z = map(float, p)
+        cube.pose.orientation.w = 1.0
+        self._cube_marker = cube
+
         self._camera_markers = [marker, text]
         self._marker_pub.publish(marker)
         self._marker_pub.publish(text)
+        self._marker_pub.publish(cube)
         # 1 Hz 重发：后开的 RViz 用默认 volatile 订阅也能收到
         self.create_timer(1.0, self._republish_markers)
+
+    def _update_cube_marker(self, x, y, z, yaw):
+        m = self._cube_marker
+        m.pose.position.x = float(x)
+        m.pose.position.y = float(y)
+        m.pose.position.z = float(z)
+        m.pose.orientation.z = float(math.sin(0.5 * yaw))
+        m.pose.orientation.w = float(math.cos(0.5 * yaw))
 
     def _republish_markers(self):
         for m in self._camera_markers:
             m.header.stamp = self.get_clock().now().to_msg()
             self._marker_pub.publish(m)
+        self._cube_marker.header.stamp = self.get_clock().now().to_msg()
+        self._marker_pub.publish(self._cube_marker)
 
     # ---------------- 回调 ----------------
     def _on_camera_info(self, msg: CameraInfo):
@@ -259,6 +289,7 @@ class VisionBridge(Node):
         out.pose.orientation.z = math.sin(0.5 * yaw)
         out.pose.orientation.w = math.cos(0.5 * yaw)
         self.pub.publish(out)
+        self._update_cube_marker(x, y, 0.5 * self.cube_size, yaw)
 
     # ---------------- 几何 ----------------
     def _pixel_to_base(self, u, v):

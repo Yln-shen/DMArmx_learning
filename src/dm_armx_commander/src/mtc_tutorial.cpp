@@ -29,6 +29,7 @@
 #include <map>
 #include <mutex>
 #include <rclcpp_action/rclcpp_action.hpp>
+#include <control_msgs/action/follow_joint_trajectory.hpp>
 
 #include <dm_armx_interfaces/action/gripper_grasp.hpp>
 #include <dm_armx_interfaces/srv/pick_place.hpp>
@@ -227,7 +228,9 @@ private:
   rclcpp::CallbackGroup::SharedPtr srv_cb_group_;
   std::mutex run_mtx_;          // 一次只允许一条任务
   std::string last_message_{ "ok" };
-  rclcpp_action::Client<moveit_msgs::action::ExecuteTrajectory>::SharedPtr exec_client_;
+  // 直接把每段轨迹发给 arm_controller，不经过 move_group 的 /execute_trajectory
+  // （那一层转发反复出现 rclcpp_action 幽灵响应，见 runbook §16）
+  rclcpp_action::Client<control_msgs::action::FollowJointTrajectory>::SharedPtr exec_client_;
   bool dry_run_{ false };  // true = 只打印分段，不执行
   rclcpp::Subscription<sensor_msgs::msg::JointState>::SharedPtr js_sub_;
   mutable std::mutex js_mtx_;
@@ -247,7 +250,8 @@ MTCTaskNode::MTCTaskNode(const rclcpp::NodeOptions& options)
   : node_{ std::make_shared<rclcpp::Node>("mtc_node", options) }
 {
   loadMtcParams(node_);
-  exec_client_ = rclcpp_action::create_client<moveit_msgs::action::ExecuteTrajectory>(node_, "/execute_trajectory");
+  exec_client_ = rclcpp_action::create_client<control_msgs::action::FollowJointTrajectory>(
+      node_, "/arm_controller/follow_joint_trajectory");
   js_sub_ = node_->create_subscription<sensor_msgs::msg::JointState>(
       "/joint_states", 10, [this](sensor_msgs::msg::JointState::SharedPtr msg) {
         std::lock_guard<std::mutex> lock(js_mtx_);
@@ -517,41 +521,43 @@ bool MTCTaskNode::runSubTrajectory(const mtc::SolutionBase& solution)
 
   if (!exec_client_->wait_for_action_server(std::chrono::seconds(3)))
   {
-    RCLCPP_ERROR(LOGGER, "/execute_trajectory action server 不可用（move_group 没起？）");
+    RCLCPP_ERROR(LOGGER, "/arm_controller/follow_joint_trajectory 不可用（控制器没起？）");
     return false;
   }
 
-  moveit_msgs::action::ExecuteTrajectory::Goal goal;
-  sub->trajectory()->getRobotTrajectoryMsg(goal.trajectory);
+  moveit_msgs::msg::RobotTrajectory rt;
+  sub->trajectory()->getRobotTrajectoryMsg(rt);
+  control_msgs::action::FollowJointTrajectory::Goal goal;
+  goal.trajectory = rt.joint_trajectory;
 
-  auto promise = std::make_shared<std::promise<bool>>();
-  auto options = rclcpp_action::Client<moveit_msgs::action::ExecuteTrajectory>::SendGoalOptions();
-  options.goal_response_callback =
-      [promise](const rclcpp_action::Client<moveit_msgs::action::ExecuteTrajectory>::GoalHandle::SharedPtr& gh) {
-        if (!gh)
-        {
-          RCLCPP_ERROR(LOGGER, "  /execute_trajectory 拒绝了 goal");
-          try { promise->set_value(false); } catch (...) {}
-        }
-      };
-  options.result_callback = [promise](
-                                const rclcpp_action::Client<moveit_msgs::action::ExecuteTrajectory>::WrappedResult& r) {
-    RCLCPP_INFO(LOGGER, "  轨迹结果 code=%d error_code=%d", static_cast<int>(r.code),
-                r.result ? r.result->error_code.val : -1);
-    try { promise->set_value(r.code == rclcpp_action::ResultCode::SUCCEEDED); } catch (...) {}
-  };
-
+  // 用 goal handle 绑定结果：不再用 promise + 广播式回调。
+  // 否则任何一条不属于本次 goal 的 result（rclcpp_action 会报 unknown result
+  // response）都会把 promise 提前置值 → "轨迹其实成功了却报失败"（runbook §16）。
   const auto t_send = std::chrono::steady_clock::now();
-  exec_client_->async_send_goal(goal, options);
+  auto gh_future = exec_client_->async_send_goal(goal);
+  if (gh_future.wait_for(std::chrono::seconds(5)) != std::future_status::ready)
+  {
+    RCLCPP_ERROR(LOGGER, "发送 /execute_trajectory goal 超时");
+    return false;
+  }
+  auto gh = gh_future.get();
+  if (!gh)
+  {
+    RCLCPP_ERROR(LOGGER, "  /execute_trajectory 拒绝了 goal");
+    return false;
+  }
 
-  auto future = promise->get_future();
-  if (future.wait_for(std::chrono::seconds(120)) != std::future_status::ready)
+  auto res_future = exec_client_->async_get_result(gh);
+  if (res_future.wait_for(std::chrono::seconds(120)) != std::future_status::ready)
   {
     RCLCPP_ERROR(LOGGER, "等轨迹执行结果超时");
     return false;
   }
+  const auto wrapped = res_future.get();
   const double dt = std::chrono::duration<double>(std::chrono::steady_clock::now() - t_send).count();
-  const bool ok = future.get();
+  const bool ok = wrapped.code == rclcpp_action::ResultCode::SUCCEEDED;
+  RCLCPP_INFO(LOGGER, "  轨迹结果 code=%d error_code=%d", static_cast<int>(wrapped.code),
+              wrapped.result ? wrapped.result->error_code : -1);
   RCLCPP_INFO(LOGGER, "  轨迹结果 ok=%d 用了 %.2f s", ok, dt);
   return ok;
 }

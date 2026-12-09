@@ -33,11 +33,19 @@ public:
         gripper_ = std::make_shared<MoveGroupInterface>(node_, "gripper");
     }
 
-    // 1. 前往 SRDF 中保存的命名姿态，例如 pose_1、home
-    void goToNamedTarget(const std::string& name)
+    // 1. 前往 SRDF 中保存的命名姿态（home / ready / place ...）
+    //    vel_scale 默认 0.3：这是给人看姿态/试位姿用的，不需要跑满速
+    void goToNamedTarget(const std::string& name, double vel_scale = 0.3)
     {
+        arm_->setMaxVelocityScalingFactor(vel_scale);
+        arm_->setMaxAccelerationScalingFactor(vel_scale);
         arm_->setStartStateToCurrentState();
         arm_->setNamedTarget(name);
+
+        RCLCPP_INFO(
+            node_->get_logger(),
+            "前往命名姿态 '%s'（速度缩放 %.2f）",
+            name.c_str(), vel_scale);
 
         planAndExecute(arm_);
     }
@@ -202,8 +210,11 @@ int main(int argc, char** argv)
 
         // 一次只保留一种测试方式，其他先注释掉
 
-        // 方式 1：前往命名姿态
-        commander.goToNamedTarget("pose_1");
+        // 方式 1：前往命名姿态（由参数 target 指定，默认 home）
+        //   ros2 run dm_armx_commander moveit --ros-args -p target:=ready
+        const auto target = node->declare_parameter<std::string>("target", "home");
+        const auto vel_scale = node->declare_parameter<double>("vel_scale", 0.3);
+        commander.goToNamedTarget(target, vel_scale);
 
         // 方式 2：前往指定关节角度
         // commander.goToJointTarget({1.5, 0.5, 0.0, 1.5, 0.0, -0.7});

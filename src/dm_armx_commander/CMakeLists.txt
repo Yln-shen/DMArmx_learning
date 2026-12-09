@@ -44,6 +44,7 @@ target_link_libraries(gripper_grasp_server
 target_link_libraries(mtc_tutorial
   rclcpp::rclcpp
   rclcpp_action::rclcpp_action
+  control_msgs::control_msgs
   dm_armx_interfaces::dm_armx_interfaces
   moveit_ros_planning_interface::moveit_ros_planning_interface
   moveit_task_constructor_core::moveit_task_constructor_core

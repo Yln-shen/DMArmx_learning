@@ -37,6 +37,8 @@ install(
   RUNTIME DESTINATION bin
 )
 install(DIRECTORY include/ DESTINATION include)
+# 检测参数（色窗等），launch 里按 share 路径读取
+install(DIRECTORY config/ DESTINATION share/${PROJECT_NAME}/config)
 
 ament_export_targets(export_detector HAS_LIBRARY_TARGET)
 
