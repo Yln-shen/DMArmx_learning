@@ -8,6 +8,15 @@
     这样相机 11.2° 的倾斜和 roll 自动被吸收
 
 只回答"方块在哪、朝哪"，不负责"夹爪怎么摆"。
+
+生命周期（lifecycle 节点，不是普通节点）
+----------------------------------------
+    unconfigured --configure--> inactive --activate--> active
+* configure 建发布端 + 静态 TF；
+* **activate 才订阅** camera_info / cube_info —— 被 deactivate 后不再消费数据、
+  不再输出，管理器因此可以"先确认相机和检测在出数据，再放行视觉桥"。
+直接 `ros2 run` 起来会停在 unconfigured，需要 lifecycle_manager 或手动：
+    ros2 lifecycle set /vision_bridge configure && ros2 lifecycle set /vision_bridge activate
 """
 
 import math
@@ -15,8 +24,8 @@ import math
 import cv2
 import numpy as np
 import rclpy
-from rclpy.node import Node
-from rclpy.qos import qos_profile_sensor_data
+from rclpy.lifecycle import LifecycleNode, TransitionCallbackReturn
+from rclpy.qos import DurabilityPolicy, QoSProfile, qos_profile_sensor_data
 
 from geometry_msgs.msg import PoseStamped, Point, TransformStamped
 from sensor_msgs.msg import CameraInfo
@@ -69,21 +78,27 @@ def matrix_to_quat(R):
     return x, y, z, w
 
 
-class VisionBridge(Node):
+class VisionBridge(LifecycleNode):
+    """视觉桥（lifecycle 节点）。
+
+        unconfigured --configure--> inactive --activate--> active
+
+    * configure：读参数、建发布端（target / marker）、发静态 TF；
+    * activate ：才订阅 camera_info / cube_info —— inactive 时不消费数据、不输出，
+      这样"节点在跑"和"节点在干活"是两件事，管理器可以按顺序放行；
+    * deactivate：退订阅、停 1 Hz Marker 重发；
+    * cleanup：销毁发布端、清掉内参与 Marker。
+    """
+
     def __init__(self):
         super().__init__('vision_bridge')
 
-        self.cube_size = float(self.declare_parameter('cube_size', 0.03).value)
-
-        t = self.declare_parameter('he_translation', [0.0, 0.0, 0.0]).value
-        q = self.declare_parameter('he_quaternion', [0.0, 0.0, 0.0, 1.0]).value
-        self.t_he = np.array(t, dtype=np.float64)
-        # 相机系 = optical frame（x 右、y 下、z 前），与 CameraInfo 一致
-        self.R_he = quat_to_matrix(*[float(v) for v in q])
-
+        # 参数在 __init__ 里声明：这样 `ros2 param list` 在 configure 之前就能看到
+        self.declare_parameter('cube_size', 0.03)
+        self.declare_parameter('he_translation', [0.0, 0.0, 0.0])
+        self.declare_parameter('he_quaternion', [0.0, 0.0, 0.0, 1.0])
         # 方块 Marker 的默认位置（相机没检测到时显示它）
         self.declare_parameter('cube_marker_xyz', [-0.044, -0.318, 0.015])
-
         self.declare_parameter('cube_topic', '/detector/cube_info')
         self.declare_parameter('camera_info_topic', '/camera_info')
         self.declare_parameter('target_topic', '/vision/target')
@@ -93,30 +108,93 @@ class VisionBridge(Node):
         # yaw 取第二个像素点时沿边方向的步长（像素）
         self.declare_parameter('yaw_step_px', 10.0)
 
+        self.cube_size = 0.0
+        self.t_he = np.zeros(3)
+        self.R_he = np.eye(3)
         self.K = None
         self.D = None
         self._warned_no_info = False
         self._info_ready = False
 
-        self.pub = self.create_publisher(
-            PoseStamped, self.get_parameter('target_topic').value, 10)
+        self._pub = None
+        self._marker_pub = None
+        self._camera_markers = []
+        self._cube_marker = None
+        self._sub_info = None
+        self._sub_cubes = None
+        self._marker_timer = None
 
-        self.create_subscription(
+        # 静态 TF 广播器只建一次（configure/cleanup 循环里不重复创建发布端）
+        self._static_tf = tf2_ros.StaticTransformBroadcaster(self)
+        self.get_logger().info(
+            'vision_bridge 已创建（unconfigured）：等 lifecycle_manager 或 '
+            '`ros2 lifecycle set /vision_bridge configure`')
+
+    # ---------------- lifecycle ----------------
+    def on_configure(self, _state):
+        self.cube_size = float(self.get_parameter('cube_size').value)
+
+        t = self.get_parameter('he_translation').value
+        q = self.get_parameter('he_quaternion').value
+        self.t_he = np.array(t, dtype=np.float64)
+        # 相机系 = optical frame（x 右、y 下、z 前），与 CameraInfo 一致
+        self.R_he = quat_to_matrix(*[float(v) for v in q])
+
+        self._pub = self.create_publisher(
+            PoseStamped, self.get_parameter('target_topic').value, 10)
+        self._setup_markers()
+        self._publish_camera_tf()
+
+        self.get_logger().info(
+            f'configure 完成: cube_size={self.cube_size:.3f} '
+            f'z_plane={0.5 * self.cube_size:.4f} '
+            f't_he={self.t_he.round(4).tolist()}')
+        return TransitionCallbackReturn.SUCCESS
+
+    def on_activate(self, _state):
+        self._sub_info = self.create_subscription(
             CameraInfo, self.get_parameter('camera_info_topic').value,
             self._on_camera_info, qos_profile_sensor_data)
-        self.create_subscription(
+        self._sub_cubes = self.create_subscription(
             CubesMsg, self.get_parameter('cube_topic').value,
             self._on_cubes, qos_profile_sensor_data)
 
-        self.get_logger().info(
-            f'vision_bridge 启动: cube_size={self.cube_size:.3f} '
-            f'z_plane={0.5 * self.cube_size:.4f} '
-            f't_he={self.t_he.round(4).tolist()}')
+        self._republish_markers()
+        # 1 Hz 重发：后开的 RViz 用默认 volatile 订阅也能收到
+        self._marker_timer = self.create_timer(1.0, self._republish_markers)
+        self.get_logger().info('activate 完成: 开始消费 camera_info / cube_info')
+        return TransitionCallbackReturn.SUCCESS
 
-        # 把相机位姿也画到 RViz：静态 TF + 视锥 Marker。
-        # 两者与上面的换算用同一份手眼矩阵，不存在"显示一套、算另一套"。
-        self._publish_camera_tf()
-        self._publish_camera_marker()
+    def on_deactivate(self, _state):
+        if self._marker_timer is not None:
+            self.destroy_timer(self._marker_timer)
+            self._marker_timer = None
+        if self._sub_info is not None:
+            self.destroy_subscription(self._sub_info)
+            self._sub_info = None
+        if self._sub_cubes is not None:
+            self.destroy_subscription(self._sub_cubes)
+            self._sub_cubes = None
+        self.get_logger().info('deactivate 完成: 停止消费检测结果')
+        return TransitionCallbackReturn.SUCCESS
+
+    def on_cleanup(self, _state):
+        if self._pub is not None:
+            self.destroy_publisher(self._pub)
+            self._pub = None
+        if self._marker_pub is not None:
+            self.destroy_publisher(self._marker_pub)
+            self._marker_pub = None
+        self._camera_markers = []
+        self._cube_marker = None
+        self.K = None
+        self.D = None
+        self._info_ready = False
+        self.get_logger().info('cleanup 完成')
+        return TransitionCallbackReturn.SUCCESS
+
+    def on_shutdown(self, _state):
+        return TransitionCallbackReturn.SUCCESS
 
     # ---------------- 相机可视化 ----------------
     def _publish_camera_tf(self):
@@ -133,16 +211,13 @@ class VisionBridge(Node):
         tf.transform.rotation.y = float(y)
         tf.transform.rotation.z = float(z)
         tf.transform.rotation.w = float(w)
-        self._static_tf = tf2_ros.StaticTransformBroadcaster(self)
         self._static_tf.sendTransform(tf)
         self.get_logger().info(
             '已发布静态 TF base_link → camera_optical_frame '
             f'({self.t_he.round(3).tolist()})')
 
-    def _publish_camera_marker(self):
-        """相机视锥（LINE_LIST）：4 条棱 + 底边矩形 + 顶点小球，一次发布、latched。"""
-        from rclpy.qos import DurabilityPolicy, QoSProfile
-
+    def _setup_markers(self):
+        """建 Marker 发布端和三个 Marker 对象（发布与定时器留给 on_activate）。"""
         depth = 0.18          # 视锥长度（m），只为示意朝向，不是真实靶面
         half_w = depth * math.tan(math.radians(30.0))
         half_h = half_w * 0.75
@@ -211,11 +286,6 @@ class VisionBridge(Node):
         self._cube_marker = cube
 
         self._camera_markers = [marker, text]
-        self._marker_pub.publish(marker)
-        self._marker_pub.publish(text)
-        self._marker_pub.publish(cube)
-        # 1 Hz 重发：后开的 RViz 用默认 volatile 订阅也能收到
-        self.create_timer(1.0, self._republish_markers)
 
     def _update_cube_marker(self, x, y, z, yaw):
         m = self._cube_marker
@@ -288,7 +358,7 @@ class VisionBridge(Node):
         # 只承载绕 Z 的 yaw
         out.pose.orientation.z = math.sin(0.5 * yaw)
         out.pose.orientation.w = math.cos(0.5 * yaw)
-        self.pub.publish(out)
+        self._pub.publish(out)
         self._update_cube_marker(x, y, 0.5 * self.cube_size, yaw)
 
     # ---------------- 几何 ----------------

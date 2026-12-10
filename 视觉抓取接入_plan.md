@@ -219,7 +219,6 @@ yaw = ((yaw + π/4) mod (π/2)) − π/4
 | `src/dm_armx_visual_grasp/dm_armx_visual_grasp/vision_bridge.py` | §4 全部算法 | ~150 行 |
 | `src/dm_armx_visual_grasp/dm_armx_visual_grasp/pick_place_orchestrator.py` | 稳定判定 + 服务调用 | ~110 行 |
 | `src/dm_armx_visual_grasp/config/visual_grasp.yaml` | §3.5 + §3.6 | ~25 行 |
-| `src/dm_armx_visual_grasp/launch/visual_pick_place.launch.py` | 起 bridge + orchestrator | ~30 行 |
 
 > 包名 `dm_armx_visual_grasp` 是提议，可改（改的话只影响这一处清单）。
 
@@ -410,8 +409,11 @@ ros2 launch dm_armx_bringup dm_armx.launch.xml
 # 4. MTC 服务端（常驻，不再自动规划）
 ros2 launch dm_armx_bringup pick_place_demo.launch.py execute:=false
 
-# 5. 视觉桥 + 编排（一次运行，成功退出码 0）
-ros2 launch dm_armx_visual_grasp visual_pick_place.launch.py
+# 5. 视觉桥（常驻）+ 编排（一次运行，成功退出码 0）
+ros2 run dm_armx_visual_grasp vision_bridge --ros-args \
+  --params-file src/dm_armx_visual_grasp/config/visual_grasp.yaml
+ros2 run dm_armx_visual_grasp pick_place_orchestrator --ros-args \
+  --params-file src/dm_armx_visual_grasp/config/visual_grasp.yaml
 
 # 手动单步调试（不经 orchestrator）
 ros2 service call /pick_place/run dm_armx_interfaces/srv/PickPlace \
@@ -482,3 +484,19 @@ ros2 service call /pick_place/run dm_armx_interfaces/srv/PickPlace \
 
 - 多段报「执行后姿态没完全到位（继续）」：`waitForState` 的容差判据偏紧，不影响完成，可后续调。
 - `place` 仍是高位松手（TCP z=0.056，离桌约 4 cm），用户此前决定先观察。
+
+## 13. 生命周期化改造（2026-12-10）
+
+启动顺序从"固定延时 + 编排器探针"改成"lifecycle_manager 按依赖顺序激活"。要点：
+
+* 新包 `dm_armx_lifecycle`：`lifecycle_manager`（有序 configure/activate、preflight
+  探针、1 Hz 健康轮询、逆序停止）+ `readiness.py`（探针库，支持从 ROS graph 反查类型）。
+* lifecycle 节点：`detector`、`vision_bridge`、`gripper_grasp_server`、`mtc_tutorial`、
+  `pick_place_orchestrator`；`usb_camera` 保持普通节点（手眼标定 runbook 依赖它
+  `ros2 run` 即用），由 `topic:/camera_info` 探针门控。
+* `mtc_tutorial` 采用"门面"方案：进程内 `mtc_node`（普通 Node，MTC 本体）+ `mtc_tutorial`
+  （LifecycleNode，只做状态门面），因为 MTC 的 `loadRobotModel/PipelinePlanner`
+  硬编码要求 `rclcpp::Node::SharedPtr`，而本发行版的 `LifecycleNode` 不是它的子类。
+* 删除 `visual_pick_place.launch.py`；新增 `vision_nodes` / `vision_only` / `pick_place_nodes` /
+  `grasp_once` 四个 launch，`pick_place_full` 改成单一管理器拓扑。
+* 运维手册见 `lifecycle_运维_runbook.md`。

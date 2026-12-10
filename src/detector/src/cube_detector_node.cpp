@@ -1,5 +1,7 @@
 #include "detector/cube_detector_node.hpp"
 
+#include <rclcpp/executors/single_threaded_executor.hpp>
+
 using namespace std::chrono_literals;
 
 namespace DM_ARMX_VISION {
@@ -12,33 +14,65 @@ const char* RESET = "\033[0m";
 }
 
 CubeDetectorNode::CubeDetectorNode(const rclcpp::NodeOptions& options)
-    : Node("detector", options)
+    : rclcpp_lifecycle::LifecycleNode("detector", options)
 {
     // ---------------- 参数声明 ----------------
     // 色窗（HSV）：旧的单参数 binary_val 只能给色相下限、且饱和/明度固定在 100，
     // 绿色方块（实测 H≈90, S≈82）会被直接排除，所以拆成四项。
+    // 声明放在构造函数：configure 之前 `ros2 param get` 也能看到。
     this->declare_parameter<int>("hue_min", 100);
     this->declare_parameter<int>("hue_max", 180);
     this->declare_parameter<int>("sat_min", 100);
     this->declare_parameter<int>("val_min", 100);
     this->declare_parameter<int>("print_period_ms", 1000);
 
-    hue_min_         = get_required_param<int>("hue_min");
-    hue_max_         = get_required_param<int>("hue_max");
-    sat_min_         = get_required_param<int>("sat_min");
-    val_min_         = get_required_param<int>("val_min");
-    print_period_ms_ = get_required_param<int>("print_period_ms");
+    RCLCPP_INFO(this->get_logger(),
+                "Cube Detector Node 已创建（unconfigured）：等 lifecycle_manager 或 "
+                "`ros2 lifecycle set /detector configure`");
+}
 
-    // ---------------- Detector 初始化 ----------------
+// ---------------- lifecycle ----------------
+CubeDetectorNode::CallbackReturn
+CubeDetectorNode::on_configure(const rclcpp_lifecycle::State&)
+{
+    try {
+        hue_min_         = get_required_param<int>("hue_min");
+        hue_max_         = get_required_param<int>("hue_max");
+        sat_min_         = get_required_param<int>("sat_min");
+        val_min_         = get_required_param<int>("val_min");
+        print_period_ms_ = get_required_param<int>("print_period_ms");
+    }
+    catch (const std::exception& e) {
+        RCLCPP_ERROR(this->get_logger(), "参数读取失败: %s", e.what());
+        return CallbackReturn::FAILURE;
+    }
+
     DetectorParams dp;   // 可在此从参数服务器读取更多
     dp.lower = cv::Scalar(hue_min_, sat_min_, val_min_);
     dp.upper = cv::Scalar(hue_max_, 255, 255);
     detector_ = std::make_unique<CubeDetector>(dp);
 
-    // ---------------- QoS ----------------
     auto sensor_qos = rclcpp::SensorDataQoS();
+    publisher_cubes_ = this->create_publisher<dm_armx_interfaces::msg::CubesMsg>(
+        "/detector/cube_info", sensor_qos);
+    publisher_mask_ = this->create_publisher<sensor_msgs::msg::Image>(
+        "/detector/mask_img", sensor_qos);
 
-    // ---------------- 订阅 ----------------
+    RCLCPP_INFO(this->get_logger(),
+                "configure 完成: HSV=[%d,%d,%d,%d] print_period=%dms",
+                hue_min_, hue_max_, sat_min_, val_min_, print_period_ms_);
+    return CallbackReturn::SUCCESS;
+}
+
+CubeDetectorNode::CallbackReturn
+CubeDetectorNode::on_activate(const rclcpp_lifecycle::State&)
+{
+    if (!detector_ || !publisher_cubes_) {
+        RCLCPP_ERROR(this->get_logger(), "activate 失败：还没 configure");
+        return CallbackReturn::FAILURE;
+    }
+
+    auto sensor_qos = rclcpp::SensorDataQoS();
     sub_image_ = this->create_subscription<sensor_msgs::msg::Image>(
         "/image_raw", sensor_qos,
         std::bind(&CubeDetectorNode::image_callback, this, std::placeholders::_1));
@@ -47,25 +81,63 @@ CubeDetectorNode::CubeDetectorNode(const rclcpp::NodeOptions& options)
         "/camera_info", sensor_qos,
         std::bind(&CubeDetectorNode::camera_info_callback, this, std::placeholders::_1));
 
-    // ---------------- 发布 ----------------
-    publisher_cubes_ = this->create_publisher<dm_armx_interfaces::msg::CubesMsg>(
-        "/detector/cube_info", sensor_qos);
+    start_worker();
+    RCLCPP_INFO(this->get_logger(), "activate 完成: 开始处理 /image_raw");
+    return CallbackReturn::SUCCESS;
+}
 
-    publisher_mask_ = this->create_publisher<sensor_msgs::msg::Image>(
-        "/detector/mask_img", sensor_qos);
+CubeDetectorNode::CallbackReturn
+CubeDetectorNode::on_deactivate(const rclcpp_lifecycle::State&)
+{
+    stop_worker();          // 先停消费者，再退订阅
+    sub_image_.reset();
+    sub_camera_info_.reset();
+    {
+        std::lock_guard<std::mutex> lock(frame_mtx_);
+        latest_frame_.reset();
+    }
+    RCLCPP_INFO(this->get_logger(), "deactivate 完成: 已停止处理，话题不再更新");
+    return CallbackReturn::SUCCESS;
+}
 
-    // ---------------- 工作线程 ----------------
+CubeDetectorNode::CallbackReturn
+CubeDetectorNode::on_cleanup(const rclcpp_lifecycle::State&)
+{
+    publisher_cubes_.reset();
+    publisher_mask_.reset();
+    detector_.reset();
+    RCLCPP_INFO(this->get_logger(), "cleanup 完成");
+    return CallbackReturn::SUCCESS;
+}
+
+CubeDetectorNode::CallbackReturn
+CubeDetectorNode::on_shutdown(const rclcpp_lifecycle::State&)
+{
+    stop_worker();
+    return CallbackReturn::SUCCESS;
+}
+
+void CubeDetectorNode::start_worker()
+{
+    if (worker_.joinable()) {
+        return;             // 已经在跑
+    }
     running_.store(true);
     worker_ = std::thread(&CubeDetectorNode::processing_loop, this);
+}
 
-    RCLCPP_INFO(this->get_logger(), "Cube Detector Node has been started.");
+void CubeDetectorNode::stop_worker()
+{
+    running_.store(false);
+    new_frame_cv_.notify_all();
+    if (worker_.joinable()) {
+        worker_.join();
+    }
 }
 
 CubeDetectorNode::~CubeDetectorNode()
 {
-    running_.store(false);
-    new_frame_cv_.notify_all();
-    if (worker_.joinable()) worker_.join();
+    stop_worker();
 }
 
 // ---------------- 图像回调（生产者） ----------------
@@ -151,7 +223,7 @@ void CubeDetectorNode::processing_loop()
         (void)detection_error;
 
         // ========== 发布 mask ==========
-        if (!mask.empty()) {
+        if (publisher_mask_ && !mask.empty()) {
             auto mask_msg = cv_bridge::CvImage(
                 frame_ptr->header, sensor_msgs::image_encodings::MONO8, mask)
                 .toImageMsg();
@@ -172,7 +244,9 @@ void CubeDetectorNode::processing_loop()
             cubes_msg.cubes[i].length = cubes[i].length;
             cubes_msg.cubes[i].angle  = cubes[i].angle;
         }
-        publisher_cubes_->publish(cubes_msg);
+        if (publisher_cubes_) {
+            publisher_cubes_->publish(cubes_msg);
+        }
 
         // ========== 打印 / FPS ==========
         auto now = clock::now();
@@ -213,8 +287,13 @@ void CubeDetectorNode::processing_loop()
 int main(int argc, char** argv)
 {
     rclcpp::init(argc, argv);
+    // lifecycle 节点：起来停在 unconfigured，由 lifecycle_manager 拉起来。
+    // 注意这个 ROS 版本的 rclcpp_lifecycle::LifecycleNode 不再是 rclcpp::Node 的子类，
+    // 所以不能写 rclcpp::spin(node)，要显式把 node base interface 交给 executor。
     auto node = std::make_shared<DM_ARMX_VISION::CubeDetectorNode>(rclcpp::NodeOptions{});
-    rclcpp::spin(node);
+    rclcpp::executors::SingleThreadedExecutor executor;
+    executor.add_node(node->get_node_base_interface());
+    executor.spin();
     rclcpp::shutdown();
     return 0;
 }

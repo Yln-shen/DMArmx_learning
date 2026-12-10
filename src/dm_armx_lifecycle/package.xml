@@ -1,0 +1,25 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<package format="3">
+  <name>dm_armx_lifecycle</name>
+  <version>0.0.0</version>
+  <description>生命周期基础设施：lifecycle_manager（有序 configure/activate + 健康轮询）与就绪探测（readiness probe）</description>
+  <maintainer email="3432607998@qq.com">Yln-shen</maintainer>
+  <license>Apache-2.0</license>
+
+  <buildtool_depend>ament_python</buildtool_depend>
+
+  <depend>rclpy</depend>
+  <depend>lifecycle_msgs</depend>
+  <depend>std_msgs</depend>
+  <depend>std_srvs</depend>
+  <!-- planning_scene 探针需要；只在 check_planning_scene:=true 时 import -->
+  <exec_depend>moveit_msgs</exec_depend>
+
+  <test_depend>ament_lint_auto</test_depend>
+  <test_depend>ament_lint_common</test_depend>
+
+  <export>
+    <build_type>ament_python</build_type>
+  </export>
+</package>

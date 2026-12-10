@@ -11,6 +11,7 @@
 // 判成功后立刻 cancel JTC goal，避免它等 goal_time 后报 abort。
 
 #include <algorithm>
+#include <atomic>
 #include <deque>
 #include <utility>
 #include <chrono>
@@ -19,6 +20,7 @@
 #include <thread>
 
 #include <rclcpp/rclcpp.hpp>
+#include <rclcpp_lifecycle/lifecycle_node.hpp>
 #include <rclcpp_action/rclcpp_action.hpp>
 
 #include <control_msgs/action/follow_joint_trajectory.hpp>
@@ -32,10 +34,13 @@ using namespace std::chrono_literals;
 using GripperGrasp = dm_armx_interfaces::action::GripperGrasp;
 using FollowJointTrajectory = control_msgs::action::FollowJointTrajectory;
 
-class GripperGraspServer : public rclcpp::Node
+class GripperGraspServer : public rclcpp_lifecycle::LifecycleNode
 {
 public:
-  GripperGraspServer() : Node("gripper_grasp_server")
+  using CallbackReturn =
+      rclcpp_lifecycle::node_interfaces::LifecycleNodeInterface::CallbackReturn;
+
+  GripperGraspServer() : rclcpp_lifecycle::LifecycleNode("gripper_grasp_server")
   {
     joint_ = declare_parameter<std::string>("joint", "finger_left");
     reach_tol_ = declare_parameter<double>("reach_tol", 0.002);
@@ -47,9 +52,29 @@ public:
     move_force_n_ = declare_parameter<double>("move_force_n", 45.0);
 
     cb_group_ = create_callback_group(rclcpp::CallbackGroupType::Reentrant);
+    RCLCPP_INFO(get_logger(),
+                "gripper_grasp_server 已创建（unconfigured）：等 lifecycle_manager 或 "
+                "`ros2 lifecycle set /gripper_grasp_server configure`");
+  }
 
+  // ---------------- lifecycle ----------------
+  CallbackReturn on_configure(const rclcpp_lifecycle::State&) override
+  {
     force_pub_ = create_publisher<std_msgs::msg::Float64MultiArray>(
         "/gripper_force_controller/commands", 10);
+    jtc_client_ = rclcpp_action::create_client<FollowJointTrajectory>(
+        this, "/gripper_controller/follow_joint_trajectory", cb_group_);
+    RCLCPP_INFO(get_logger(), "configure 完成: joint=%s stall=%.3fs", joint_.c_str(),
+                stall_time_);
+    return CallbackReturn::SUCCESS;
+  }
+
+  CallbackReturn on_activate(const rclcpp_lifecycle::State&) override
+  {
+    if (!force_pub_ || !jtc_client_) {
+      RCLCPP_ERROR(get_logger(), "activate 失败：还没 configure");
+      return CallbackReturn::FAILURE;
+    }
 
     rclcpp::SubscriptionOptions sub_opt;
     sub_opt.callback_group = cb_group_;
@@ -57,9 +82,6 @@ public:
         "/joint_states", 10,
         [this](sensor_msgs::msg::JointState::SharedPtr msg) { onJointState(*msg); },
         sub_opt);
-
-    jtc_client_ = rclcpp_action::create_client<FollowJointTrajectory>(
-        this, "/gripper_controller/follow_joint_trajectory", cb_group_);
 
     server_ = rclcpp_action::create_server<GripperGrasp>(
         this, "~/grasp",
@@ -70,11 +92,50 @@ public:
           return rclcpp_action::CancelResponse::ACCEPT;
         },
         [this](const std::shared_ptr<rclcpp_action::ServerGoalHandle<GripperGrasp>> gh) {
-          std::thread([this, gh] { run(gh); }).detach();
+          active_goals_.fetch_add(1);
+          std::thread([this, gh] {
+            // 保证无论 run() 怎么退出，计数都会减回来
+            struct Guard {
+              std::atomic<int>& c;
+              ~Guard() { c.fetch_sub(1); }
+            } guard{ active_goals_ };
+            run(gh);
+          }).detach();
         });
 
-    RCLCPP_INFO(get_logger(), "gripper_grasp_server 就绪：joint=%s stall=%.3fs", joint_.c_str(),
-                stall_time_);
+    RCLCPP_INFO(get_logger(), "activate 完成: 开始接受 /gripper_grasp_server/grasp");
+    return CallbackReturn::SUCCESS;
+  }
+
+  CallbackReturn on_deactivate(const rclcpp_lifecycle::State&) override
+  {
+    // 动作执行中不许被停：否则 detached 的 run() 线程会拿着已经销毁的 goal handle
+    if (active_goals_.load() > 0) {
+      RCLCPP_ERROR(get_logger(),
+                   "还有 %d 个夹爪 goal 在执行，拒绝 deactivate（等它结束或先 cancel）",
+                   active_goals_.load());
+      return CallbackReturn::FAILURE;
+    }
+    server_.reset();
+    js_sub_.reset();
+    RCLCPP_INFO(get_logger(), "deactivate 完成: 不再接受新 goal");
+    return CallbackReturn::SUCCESS;
+  }
+
+  CallbackReturn on_cleanup(const rclcpp_lifecycle::State&) override
+  {
+    jtc_client_.reset();
+    force_pub_.reset();
+    RCLCPP_INFO(get_logger(), "cleanup 完成");
+    return CallbackReturn::SUCCESS;
+  }
+
+  CallbackReturn on_shutdown(const rclcpp_lifecycle::State&) override
+  {
+    if (active_goals_.load() > 0) {
+      RCLCPP_WARN(get_logger(), "shutdown 时还有 %d 个 goal 在执行", active_goals_.load());
+    }
+    return CallbackReturn::SUCCESS;
   }
 
 private:
@@ -258,6 +319,7 @@ private:
   mutable std::mutex mtx_;
   double last_pos_{ 0.0 };
   bool have_pos_{ false };
+  std::atomic<int> active_goals_{ 0 };
 };
 
 int main(int argc, char** argv)
@@ -265,7 +327,8 @@ int main(int argc, char** argv)
   rclcpp::init(argc, argv);
   auto node = std::make_shared<GripperGraspServer>();
   rclcpp::executors::MultiThreadedExecutor executor;
-  executor.add_node(node);
+  // 这个 ROS 版本的 LifecycleNode 不是 rclcpp::Node 的子类，只能加 node base interface
+  executor.add_node(node->get_node_base_interface());
   executor.spin();
   rclcpp::shutdown();
   return 0;

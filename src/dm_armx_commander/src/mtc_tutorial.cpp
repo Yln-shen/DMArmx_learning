@@ -1,6 +1,7 @@
 #include <thread>
 
 #include <rclcpp/rclcpp.hpp>
+#include <rclcpp_lifecycle/lifecycle_node.hpp>
 #include <moveit/planning_scene/planning_scene.hpp>
 #include <moveit/planning_scene_interface/planning_scene_interface.hpp>
 #include <moveit/task_constructor/task.h>
@@ -205,6 +206,11 @@ public:
 
   bool doTask();
 
+  // lifecycle 门面调用：服务的创建/撤销。构造时不再建服务。
+  void start();
+  void stop();
+  bool busy() const;
+
   // 规划场景里的方块必须与本次目标同源，否则碰撞检查用的是"幽灵方块"
   void setupPlanningScene(const geometry_msgs::msg::PoseStamped& target, double size);
 
@@ -226,7 +232,7 @@ private:
   // 服务与 /joint_states 必须分属不同回调组：服务回调会阻塞几十秒，
   // 而 executeChain() 靠 /joint_states 判到位，同组会让每段都超时
   rclcpp::CallbackGroup::SharedPtr srv_cb_group_;
-  std::mutex run_mtx_;          // 一次只允许一条任务
+  mutable std::mutex run_mtx_;  // 一次只允许一条任务（const 的 busy() 也要能 try_lock）
   std::string last_message_{ "ok" };
   // 直接把每段轨迹发给 arm_controller，不经过 move_group 的 /execute_trajectory
   // （那一层转发反复出现 rclcpp_action 幽灵响应，见 runbook §16）
@@ -261,12 +267,37 @@ MTCTaskNode::MTCTaskNode(const rclcpp::NodeOptions& options)
 
   // 服务放独立回调组（见 srv_cb_group_ 的注释）
   srv_cb_group_ = node_->create_callback_group(rclcpp::CallbackGroupType::MutuallyExclusive);
+  // 服务不在这里建：由 lifecycle 门面在 on_activate 里调 start() 创建，
+  // 这样"节点在跑"和"能接任务"是两件事。
+  RCLCPP_INFO(LOGGER, "mtc_node 已创建（未激活）：等服务门面激活后才会 /pick_place/run");
+}
+
+void MTCTaskNode::start()
+{
+  if (pick_place_srv_) {
+    return;
+  }
   pick_place_srv_ = node_->create_service<dm_armx_interfaces::srv::PickPlace>(
       "/pick_place/run",
       std::bind(&MTCTaskNode::handlePickPlace, this,
                 std::placeholders::_1, std::placeholders::_2),
       rclcpp::ServicesQoS(), srv_cb_group_);
-  RCLCPP_INFO(LOGGER, "已就绪：等待 /pick_place/run（不再于启动时规划）");
+  RCLCPP_INFO(LOGGER, "已就绪：等待 /pick_place/run");
+}
+
+void MTCTaskNode::stop()
+{
+  if (!pick_place_srv_) {
+    return;
+  }
+  pick_place_srv_.reset();
+  RCLCPP_INFO(LOGGER, "服务已撤销：/pick_place/run 不再接受请求");
+}
+
+bool MTCTaskNode::busy() const
+{
+  std::unique_lock<std::mutex> lock(run_mtx_, std::try_to_lock);
+  return !lock.owns_lock();
 }
 
 // 此类方法用于设置示例中使用的规划场景。
@@ -721,6 +752,73 @@ mtc::Task MTCTaskNode::createTask()
   return task;
 }
 
+// ============================================================================
+// MTCServiceFacade：MTC 的 lifecycle 门面
+//
+// 为什么需要它：这个 ROS 版本的 rclcpp_lifecycle::LifecycleNode 不再是 rclcpp::Node
+// 的子类，而 MoveIt Task Constructor 的 Task::loadRobotModel() 和
+// solvers::PipelinePlanner() 都硬编码要求 rclcpp::Node::SharedPtr。所以做不到
+// "让 MTC 直接跑在 LifecycleNode 里"。
+//
+// 做法：一个进程里放两个节点
+//   * mtc_node     （普通 rclcpp::Node）—— MTC 全部逻辑，/pick_place/run 服务在这里
+//   * mtc_tutorial （LifecycleNode）   —— 只做状态门面，被 lifecycle_manager 托管
+// 门面 on_activate 时才让 mtc_node 建服务；on_deactivate 时先确认没在跑再撤销服务
+// （执行中拒绝被停，避免服务被删了任务还在动）。
+// ============================================================================
+class MTCServiceFacade : public rclcpp_lifecycle::LifecycleNode
+{
+public:
+  using CallbackReturn =
+      rclcpp_lifecycle::node_interfaces::LifecycleNodeInterface::CallbackReturn;
+
+  explicit MTCServiceFacade(std::shared_ptr<MTCTaskNode> task)
+    : rclcpp_lifecycle::LifecycleNode("mtc_tutorial"), task_(std::move(task))
+  {
+    RCLCPP_INFO(get_logger(),
+                "mtc_tutorial 已创建（unconfigured）：等 lifecycle_manager 或 "
+                "`ros2 lifecycle set /mtc_tutorial configure`");
+  }
+
+  CallbackReturn on_configure(const rclcpp_lifecycle::State&) override
+  {
+    RCLCPP_INFO(get_logger(), "configure 完成");
+    return CallbackReturn::SUCCESS;
+  }
+
+  CallbackReturn on_activate(const rclcpp_lifecycle::State&) override
+  {
+    task_->start();
+    RCLCPP_INFO(get_logger(), "activate 完成: /pick_place/run 已开放");
+    return CallbackReturn::SUCCESS;
+  }
+
+  CallbackReturn on_deactivate(const rclcpp_lifecycle::State&) override
+  {
+    if (task_->busy()) {
+      RCLCPP_ERROR(get_logger(),
+                   "任务执行中，拒绝 deactivate（等它跑完或先 cancel 当前请求）");
+      return CallbackReturn::FAILURE;
+    }
+    task_->stop();
+    RCLCPP_INFO(get_logger(), "deactivate 完成");
+    return CallbackReturn::SUCCESS;
+  }
+
+  CallbackReturn on_cleanup(const rclcpp_lifecycle::State&) override
+  {
+    return CallbackReturn::SUCCESS;
+  }
+
+  CallbackReturn on_shutdown(const rclcpp_lifecycle::State&) override
+  {
+    return CallbackReturn::SUCCESS;
+  }
+
+private:
+  std::shared_ptr<MTCTaskNode> task_;
+};
+
 int main(int argc, char** argv)
 {
   rclcpp::init(argc, argv);
@@ -729,16 +827,14 @@ int main(int argc, char** argv)
   options.automatically_declare_parameters_from_overrides(true);
 
   auto mtc_task_node = std::make_shared<MTCTaskNode>(options);
+  auto facade = std::make_shared<MTCServiceFacade>(mtc_task_node);
+
   rclcpp::executors::MultiThreadedExecutor executor;
+  executor.add_node(mtc_task_node->getNodeBaseInterface());
+  // LifecycleNode 不是 rclcpp::Node 的子类，只能加 node base interface
+  executor.add_node(facade->get_node_base_interface());
+  executor.spin();
 
-  auto spin_thread = std::make_unique<std::thread>([&executor, &mtc_task_node]() {
-    executor.add_node(mtc_task_node->getNodeBaseInterface());
-    executor.spin();
-    executor.remove_node(mtc_task_node->getNodeBaseInterface());
-  });
-
-  // 不再在启动时规划：由 /pick_place/run 携带目标触发（视觉链路）
-  spin_thread->join();
   rclcpp::shutdown();
   return 0;
 }

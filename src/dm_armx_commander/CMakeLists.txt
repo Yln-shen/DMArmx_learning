@@ -15,6 +15,7 @@ find_package(moveit_msgs REQUIRED)
 find_package(tf2 REQUIRED)
 find_package(tf2_eigen REQUIRED)
 find_package(rclcpp_action REQUIRED)
+find_package(rclcpp_lifecycle REQUIRED)
 find_package(control_msgs REQUIRED)
 find_package(sensor_msgs REQUIRED)
 find_package(std_msgs REQUIRED)
@@ -33,6 +34,7 @@ add_executable(gripper_grasp_server src/gripper_grasp_server.cpp)
 
 target_link_libraries(gripper_grasp_server
   rclcpp::rclcpp
+  rclcpp_lifecycle::rclcpp_lifecycle
   rclcpp_action::rclcpp_action
   control_msgs::control_msgs
   sensor_msgs::sensor_msgs

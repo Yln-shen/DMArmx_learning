@@ -12,6 +12,7 @@
   <depend>libopencv-dev</depend>
   <!-- 检测节点（src/cube_detector_node.cpp）的依赖 -->
   <depend>rclcpp</depend>
+  <depend>rclcpp_lifecycle</depend>
   <depend>sensor_msgs</depend>
   <depend>cv_bridge</depend>
   <depend>dm_armx_interfaces</depend>

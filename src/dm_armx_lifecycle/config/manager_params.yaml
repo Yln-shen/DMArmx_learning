@@ -1,0 +1,37 @@
+# lifecycle_manager 配置。
+#
+# 激活顺序 = managed_nodes 的顺序 = 依赖顺序（先上游、后下游）。
+# preflight 描述的是"不是 lifecycle 的那些依赖"，任何节点激活之前必须先全绿。
+
+lifecycle_manager:
+  ros__parameters:
+    autostart: true
+    startup_timeout: 60.0      # 等 preflight 全绿 / 等托管节点出现 的上限（s）
+    transition_timeout: 15.0   # 单次 configure/activate/deactivate 的上限（s）
+    health_period: 1.0         # 1 Hz 轮询每个节点的 get_state
+    shutdown_on_terminal_exit: false   # 编排器（terminal）跑完是否整栈收工
+    # 说明：管理器在序列结束时总会退出（失败=1，正常 stop=0），不留进程空转。
+
+    # 托管节点（必须真的是 rclcpp_lifecycle / rclpy_lifecycle 节点）
+    managed_nodes:
+      - detector
+      - vision_bridge
+      - gripper_grasp_server
+      - mtc_tutorial
+      - pick_place_orchestrator
+
+    # 一次性的节点：退出属于正常收尾，不算故障
+    terminal_nodes:
+      - pick_place_orchestrator
+
+    # 非 lifecycle 依赖。语法 kind:name
+    #   service          服务存在即可
+    #   action           action server 存在即可
+    #   topic            至少收到一帧
+    #   planning_scene   真调一次 GetPlanningScene，确认 move_group 能给出机器人状态
+    preflight:
+      - planning_scene:/get_planning_scene
+      - action:/arm_controller/follow_joint_trajectory
+      - action:/gripper_controller/follow_joint_trajectory
+      - topic:/joint_states
+      - topic:/camera_info

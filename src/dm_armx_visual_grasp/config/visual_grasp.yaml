@@ -23,12 +23,21 @@ vision_bridge:
 
 pick_place_orchestrator:
   ros__parameters:
+    # —— 它消费的接口
     target_topic: /vision/target
     service_name: /pick_place/run
+    state_topic: /pick_place/state      # ros2 topic echo 看当前阶段
 
+    # 依赖就绪（move_group / 控制器 / 相机 …）不在这里判断：
+    # 由 dm_armx_lifecycle 的 lifecycle_manager 用 preflight 探针统一门控，
+    # 见 src/dm_armx_lifecycle/config/manager_params.yaml
+
+    # —— 目标稳定判定（从"被激活"开始计时）
     stable_frames: 5
     stable_pos_tol: 0.005     # m，五帧内的位置散布上限
     stable_yaw_tol: 0.087     # rad（5°）
 
-    wait_timeout: 10.0        # 等目标稳定的总超时（s）
-    service_wait: 120.0       # 预留：等 MTC 结果的超时（当前由 MTC 侧决定）
+    # —— 超时
+    target_timeout: 30.0      # 激活后等目标稳定的上限
+    result_timeout: 600.0     # 等 MTC 返回的上限（整条任务约 4 min）
+    tick_period: 0.2          # 状态机节拍
