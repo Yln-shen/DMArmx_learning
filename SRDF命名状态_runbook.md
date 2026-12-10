@@ -34,9 +34,8 @@
 
 ```bash
 cd /home/ylnn/DMArmx_learning
-PORT=/dev/serial/by-id/usb-HDSC_CDC_Device_00000000050C-if00
 pixi run ros2 launch dm_armx_bringup test_mit.launch.xml \
-  arm_kp:=0.0 arm_kd:=2.5 serial_port:="$PORT"
+  arm_kp:=0.0 arm_kd:=2.5 serial_port:="/dev/ttyACM0"
 
 # 另一个终端：重力前馈 + 牵绳
 pixi run python src/test/gravity_feedforward_test.py \

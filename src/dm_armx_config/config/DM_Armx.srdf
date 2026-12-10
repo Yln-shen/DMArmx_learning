@@ -29,23 +29,23 @@
          2026-11-15 实测：把臂摆成该姿态后，用 src/test/snapshot_srdf_state.py 读出
          （参数 name=home），不要手抄。换姿态后必须重新快照。 -->
     <group_state name="home" group="arm">
-        <joint name="joint1" value="0.07658"/>
-        <joint name="joint2" value="-0.00627"/>
-        <joint name="joint3" value="0.00074"/>
-        <joint name="joint4" value="0.01376"/>
-        <joint name="joint5" value="-0.06904"/>
-        <joint name="joint6" value="-3.08842"/>
+        <joint name="joint1" value="0.0000"/>
+        <joint name="joint2" value="-0.00016"/>
+        <joint name="joint3" value="-0.00498"/>
+        <joint name="joint4" value="0.01490"/>
+        <joint name="joint5" value="0.01373"/>
+        <joint name="joint6" value="-2.98047"/>
     </group_state>
     <!-- ready = 相机观察 / 待抓预备位（工具轴朝下约 -78°，笔尖离底座竖轴 0.19 m、
          离 base_link 平面约 42 mm）。
          2026-11-15 实测快照，不要手抄。 -->
     <group_state name="ready" group="arm">
-        <joint name="joint1" value="-2.63027"/>
-        <joint name="joint2" value="-1.08454"/>
-        <joint name="joint3" value="-0.60655"/>
-        <joint name="joint4" value="0.91173"/>
-        <joint name="joint5" value="-0.12093"/>
-        <joint name="joint6" value="0.21267"/>
+        <joint name="joint1" value="-1.54049"/>
+        <joint name="joint2" value="-1.15870"/>
+        <joint name="joint3" value="-0.52226"/>
+        <joint name="joint4" value="0.86559"/>
+        <joint name="joint5" value="-0.15908"/>
+        <joint name="joint6" value="-2.84886"/>
     </group_state>
     <!-- place = 放置区上方释放位（工具轴朝下约 -80°，笔尖离底座竖轴 0.43 m、
          离 base_link 平面约 55 mm）。
@@ -53,12 +53,12 @@
          joint1 放宽到 ±2.95（机械行程要先确认）。
          2026-11-15 实测快照，不要手抄。 -->
     <group_state name="place" group="arm">
-        <joint name="joint1" value="-2.88586"/>
-        <joint name="joint2" value="-2.04891"/>
-        <joint name="joint3" value="-1.62814"/>
-        <joint name="joint4" value="0.99222"/>
-        <joint name="joint5" value="-0.06332"/>
-        <joint name="joint6" value="0.65061"/>
+        <joint name="joint1" value="-1.78425"/>
+        <joint name="joint2" value="-2.13642"/>
+        <joint name="joint3" value="-1.77579"/>
+        <joint name="joint4" value="1.08379"/>
+        <joint name="joint5" value="-0.02289"/>
+        <joint name="joint6" value="-3.05448"/>
     </group_state>
     <!-- 夹爪命名状态：两指网格在 q=0 时贴合(=闭合)，q=0.05 时张开 5cm。
          右指是 mimic(multiplier=-1)，不需要写值。 -->
