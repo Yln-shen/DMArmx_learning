@@ -7,9 +7,9 @@ vision_bridge:
   ros__parameters:
     cube_size: 0.03           # 方块边长（m）；目标中心 z = cube_size/2
 
-    # 手眼：dm_armx_handeye_fixed_corrected.calib（2026-11-12）
+    # 手眼：dm_armx_handeye_fixed_corrected.calib（2026-12-10）
     # T_base_camera_optical，相机系 = optical frame（x 右 / y 下 / z 前）
-    he_translation: [0.14915930999143573, -0.4325509616685196, 0.6747890949987367]
+    he_translation: [0.16736767117558884, -0.4243895117736227, 0.6764703559185169]
     he_quaternion: [0.9951319669951081, -0.009391715041287121, -0.09333913617231916, -0.030198834607242542]
 
     cube_topic: /detector/cube_info
